@@ -3,8 +3,26 @@ import { supabase } from "../config/supabase.js";
 // GET all recipes
 export const getAllRecipes = async (req, res) => {
   try {
-    const { data, error } = await supabase.from("recipes").select("*");
+    let query = supabase.from("recipes").select("*");
+
+    // 1. Filter by dietary tag
+    if (req.query.dietary) {
+      query = query.contains("dietary_tags", [req.query.dietary]);
+    }
+
+    // 2. Filter by cuisine
+    if (req.query.cuisine) {
+      query = query.ilike("cuisine", `%${req.query.cuisine}%`);
+    }
+
+    // 3. Filter by time
+    if (req.query.maxTime) {
+      query = query.lte("time_minutes", parseInt(req.query.maxTime));
+    }
+
+    const { data, error } = await query;
     if (error) throw error;
+
     res.json(data);
   } catch (error) {
     res.status(500).json({ error: error.message });
