@@ -41,4 +41,41 @@ export const createRecipe = async (req, res) => {
   }
 };
 
+// GET recipes by ingredients (The Fridge-to-Recipe Algorithm)
+export const getRecipesByIngredients = async (req, res) => {
+  try {
+    const { ingredients } = req.query;
 
+    if (!ingredients) {
+      return res
+        .status(400)
+        .json({ error: "Please provide ingredients to search for." });
+    }
+
+    // Convert comma-separated string to array
+    const ingredientArray = ingredients.split(",").map((item) => item.trim());
+
+    // Find recipes that have AT LEAST ONE of these ingredients
+    const { data, error } = await supabase
+      .from("recipes")
+      .select("*")
+      .overlaps("ingredients", ingredientArray);
+
+    if (error) throw error;
+
+    // Sort by most matches (so recipes using more of their ingredients appear first)
+    const sortedData = data.sort((a, b) => {
+      const aMatches = a.ingredients.filter((ing) =>
+        ingredientArray.includes(ing),
+      ).length;
+      const bMatches = b.ingredients.filter((ing) =>
+        ingredientArray.includes(ing),
+      ).length;
+      return bMatches - aMatches;
+    });
+
+    res.json(sortedData);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
