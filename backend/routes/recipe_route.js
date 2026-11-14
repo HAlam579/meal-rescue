@@ -1,9 +1,10 @@
 import express from 'express';
-import {getAllRecipes, getRecipeById} from '../controllers/recipe_controller.js';
+import {getAllRecipes, getRecipeById, createRecipe} from '../controllers/recipe_controller.js';
 
 const router = express.Router();
 
 router.get('/', getAllRecipes);
 router.get('/:id', getRecipeById);
+router.post('/', createRecipe);
 
 export default router;
