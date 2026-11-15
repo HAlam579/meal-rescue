@@ -97,3 +97,45 @@ export const getRecipesByIngredients = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// POST Mock Social Media Importer
+export const importSocialMediaRecipe = async (req, res) => {
+  try {
+    const { url } = req.body;
+
+    if (!url) {
+      return res.status(400).json({ error: "Please provide a link" });
+    }
+
+    // Simulate a 2-second delay to look like it's "scraping" the web
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    // Return a fake recipe (mocking a TikTok import)
+    const mockRecipe = {
+      name: "Viral TikTok Feta Pasta",
+      ingredients: [
+        "Feta Cheese",
+        "Cherry Tomatoes",
+        "Pasta",
+        "Olive Oil",
+        "Garlic",
+      ],
+      dietary_tags: ["vegetarian"],
+      instructions:
+        "1. Place block of feta and tomatoes in a baking dish. Drizzle with olive oil.\n2. Bake at 400F for 30 mins.\n3. Mash together and mix with cooked pasta.",
+      cuisine: "Greek",
+      time_minutes: 35,
+      servings: 2,
+      image_url:
+        "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
+    };
+
+    res.json({
+      success: true,
+      recipe: mockRecipe,
+      message: "Recipe imported successfully!",
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
