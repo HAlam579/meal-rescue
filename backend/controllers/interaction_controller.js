@@ -30,16 +30,87 @@ export const toggleFavourite = async (req, res) => {
 export const getUserFavourites = async (req, res) => {
   try {
     const { userId } = req.params;
-    
+
     const { data, error } = await supabase
-      .from('favourites')
-      .select('recipe_id, recipes (*)')
-      .eq('user_id', userId);
+      .from("favourites")
+      .select("recipe_id, recipes (*)")
+      .eq("user_id", userId);
 
     if (error) throw error;
-    
-    const favouriteRecipes = data.map(fav => fav.recipes);
+
+    const favouriteRecipes = data.map((fav) => fav.recipes);
     res.json(favouriteRecipes);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// RATINGS
+// Add or Update Rating
+
+export const rateRecipe = async (req, res) => {
+  try {
+    const { user_id, recipe_id, rating } = req.body;
+
+    // Check if it exists 
+    const { data: existing } = await supabase
+      .from('ratings')
+      .select('id')
+      .eq('user_id', user_id)
+      .eq('recipe_id', recipe_id)
+      .maybeSingle();
+
+    if (existing) {
+      // Update
+      const { data, error } = await supabase
+        .from('ratings')
+        .update({ rating })
+        .eq('id', existing.id)
+        .select();
+      
+      if (error) throw error;
+      return res.json({ message: "Rating updated", rating: data[0] });
+    } else {
+      // Insert
+      const { data, error } = await supabase
+        .from('ratings')
+        .insert([{ user_id, recipe_id, rating }])
+        .select();
+      
+      if (error) throw error;
+      return res.json({ message: "Rating saved", rating: data[0] });
+    }
+  } catch (error) {
+    console.error("Backend Error:", error); // This will print to your VS Code terminal!
+    res.status(500).json({ error: error.message });
+  }
+};
+
+
+
+// Get Average Rating for a Recipe
+export const getRecipeRating = async (req, res) => {
+  try {
+    const { recipeId } = req.params;
+    
+    // Fetch all ratings for this recipe
+    const { data, error } = await supabase
+      .from('ratings')
+      .select('rating')
+      .eq('recipe_id', recipeId);
+
+    if (error) throw error;
+
+    // If no one has rated it yet
+    if (data.length === 0) {
+      return res.json({ average: 0, count: 0 });
+    }
+
+    // Calculate the average
+    const sum = data.reduce((acc, curr) => acc + curr.rating, 0);
+    const average = (sum / data.length).toFixed(1); // Rounds to 1 decimal place (e.g., 4.5)
+
+    res.json({ average: parseFloat(average), count: data.length });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
