@@ -3,7 +3,8 @@ import { supabase } from "../config/supabase.js";
 // Favourites
 export const toggleFavourite = async (req, res) => {
   try {
-    const { user_id, recipe_id } = req.body;
+    const { recipe_id } = req.body;
+    const user_id = req.user.id; // User ID from token
 
     const { data: existing } = await supabase
       .from("favourites")
@@ -29,12 +30,12 @@ export const toggleFavourite = async (req, res) => {
 
 export const getUserFavourites = async (req, res) => {
   try {
-    const { userId } = req.params;
+    const user_id = req.user.id; // User ID from token
 
     const { data, error } = await supabase
       .from("favourites")
       .select("recipe_id, recipes (*)")
-      .eq("user_id", userId);
+      .eq("user_id", user_id);
 
     if (error) throw error;
 
@@ -47,10 +48,10 @@ export const getUserFavourites = async (req, res) => {
 
 // RATINGS
 // Add or Update Rating
-
 export const rateRecipe = async (req, res) => {
   try {
-    const { user_id, recipe_id, rating } = req.body;
+    const { recipe_id, rating } = req.body;
+    const user_id = req.user.id; // User ID from token
 
     // Check if it exists 
     const { data: existing } = await supabase
@@ -85,8 +86,6 @@ export const rateRecipe = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-
-
 
 // Get Average Rating for a Recipe
 export const getRecipeRating = async (req, res) => {

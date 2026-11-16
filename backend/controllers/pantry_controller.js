@@ -4,9 +4,11 @@ import { supabase } from "../config/supabase.js";
 export const addPantryItem = async (req, res) => {
   try {
     const { ingredient_name, expiry_date } = req.body;
+    const user_id = req.user.id; // User ID from token
+
     const { data, error } = await supabase
       .from("pantry")
-      .insert([{ ingredient_name, expiry_date }])
+      .insert([{ ingredient_name, expiry_date, user_id }])
       .select();
 
     if (error) throw error;
@@ -19,6 +21,8 @@ export const addPantryItem = async (req, res) => {
 // "Eat Me First" Expiration Reminder Logic
 export const getEatMeFirstRecipes = async (req, res) => {
   try {
+    const user_id = req.user.id; 
+
     // Calculate the date 3 days from today
     const today = new Date();
     const threeDaysFromNow = new Date(today);
@@ -27,10 +31,11 @@ export const getEatMeFirstRecipes = async (req, res) => {
     // Format as YYYY-MM-DD
     const targetDate = threeDaysFromNow.toISOString().split("T")[0];
 
-    // Find pantry items expiring on or before the target date
+    // Only get pantry items for this user
     const { data: expiringItems, error: pantryError } = await supabase
       .from("pantry")
       .select("ingredient_name, expiry_date")
+      .eq("user_id", user_id)
       .lte("expiry_date", targetDate); // Less than or equal to 3 days from now
 
     if (pantryError) throw pantryError;

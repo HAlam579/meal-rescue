@@ -47,9 +47,17 @@ export const getRecipeById = async (req, res) => {
 // POST a new recipe
 export const createRecipe = async (req, res) => {
   try {
+    const user_id = req.user.id; // User ID from token
+
+    // Add to recipe data
+    const recipeData = {
+      ...req.body,
+      created_by: user_id
+    }
+
     const { data, error } = await supabase
       .from("recipes")
-      .insert([req.body])
+      .insert([recipeData])
       .select();
 
     if (error) throw error;

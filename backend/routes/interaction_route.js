@@ -1,14 +1,15 @@
 import express from 'express';
 import { toggleFavourite, getUserFavourites, rateRecipe, getRecipeRating } from '../controllers/interaction_controller.js';
+import { requireAuth } from '../middleware/auth_middleware.js';
 
 const router = express.Router();
 
-// Favourites
-router.post('/favourites/toggle', toggleFavourite);
-router.get('/favourites/:userId', getUserFavourites);
+// Favourites - protected
+router.post('/favourites/toggle', requireAuth, toggleFavourite);
+router.get('/favourites/:userId', requireAuth, getUserFavourites);
 
-// Ratings
-router.post('/ratings', rateRecipe);
-router.get('/ratings/:recipeId', getRecipeRating);
+// Ratings - view is public
+router.post('/ratings', requireAuth, rateRecipe);
+router.get('/ratings/:recipeId',  getRecipeRating);
 
 export default router;
