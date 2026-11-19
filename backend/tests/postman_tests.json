@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Meal Rescue API Tests",
+    "_postman_id": "meal-rescue-collection-001",
+    "description": "Full test suite for the Meal Rescue API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "supabaseUrl", "value": "https://mpuqglzynijcgibayluf.supabase.co", "type": "string" },
+    { "key": "supabaseKey", "value": "sb_publishable_xDTZbK_4P4ZPQYTqwxL-8g_wT3kzqQp", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Pre-requisite: Get Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.access_token) {",
+              "  pm.collectionVariables.set('accessToken', res.access_token);",
+              "  console.log('Token saved');",
+              "} else {",
+              "  console.log('No access_token in response');",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{supabaseKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"test@mealrescue.com\",\"password\":\"password123\"}"
+        },
+        "url": {
+          "raw": "{{supabaseUrl}}/auth/v1/token?grant_type=password",
+          "host": ["{{supabaseUrl}}"],
+          "path": ["auth", "v1", "token"],
+          "query": [{ "key": "grant_type", "value": "password" }]
+        }
+      }
+    },
+    {
+      "name": "1. Get All Recipes",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "2. Get Recipes (Halal)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes?dietary=halal",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"],
+          "query": [{ "key": "dietary", "value": "halal" }]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "3. Get Recipes (Italian)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes?cuisine=italian",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"],
+          "query": [{ "key": "cuisine", "value": "italian" }]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "4. Get One Recipe",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/recipes/1", "host": ["{{baseUrl}}"], "path": ["api", "recipes", "1"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "5. Fridge-to-Recipe Match",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/match?ingredients=Eggs,Spinach",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "match"],
+          "query": [{ "key": "ingredients", "value": "Eggs,Spinach" }]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "6. Get Recipe Rating",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/ratings/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "interactions", "ratings", "1"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "7. Add New Recipe (Locked)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test Recipe\",\"ingredients\":[\"Test 1\",\"Test 2\"],\"dietary_tags\":[\"vegan\"],\"instructions\":\"1. Test step\",\"cuisine\":\"Test\",\"time_minutes\":10,\"servings\":1,\"image_url\":\"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800\"}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "8. Import from Social (Locked)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"url\":\"https://tiktok.com/@foodie/video/123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/import-social",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "import-social"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "9. Add to Pantry (Locked)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ingredient_name\":\"Milk\",\"expiry_date\":\"2024-11-20\"}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/pantry", "host": ["{{baseUrl}}"], "path": ["api", "pantry"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "10. Eat Me First (Locked)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/pantry/eat-me-first",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pantry", "eat-me-first"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "11. Toggle Favourite (Locked)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"recipe_id\":1}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/favourites/toggle",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "interactions", "favourites", "toggle"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "12. Get My Favourites (Locked)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/favourites/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "interactions", "favourites", "me"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "13. Rate a Recipe (Locked)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"recipe_id\":1,\"rating\":4}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/ratings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "interactions", "ratings"]
+        }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    }
+  ]
+}
