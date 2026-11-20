@@ -1,34 +1,45 @@
-import { useEffect, useState } from 'react'
-import { supabase } from './supabaseClient'
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { supabase } from './supabaseClient';
+import Login from './pages/Login';
+import Home from './pages/Home';
+import Profile from './pages/Profile';
 
 function App() {
-  const [recipes, setRecipes] = useState([])
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function getRecipes() {
-      const { data, error } = await supabase.from('recipes').select('*')
-      
-      if (error) {
-        console.error('Error fetching data: ', error)
-      } else {
-        console.log('Success! Data loaded from Supabase:', data)
-        setRecipes(data)
-      }
-    }
-    getRecipes()
-  }, [])
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setLoading(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (loading) return <h2 style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</h2>;
 
   return (
-    <div>
-      <h1>Meal Rescue</h1>
-      <p>Database connection test:</p>
-      <ul>
-        {recipes.map(recipe => (
-          <li key={recipe.id}>{recipe.name}</li>
-        ))}
-      </ul>
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={!session ? <Login /> : <Navigate to="/" />} />
+        <Route path="/profile" element={session ? <Profile /> : <Navigate to="/login" />} />
+        
+        {/* Main App */}
+        <Route path="/" element={session ? <Home /> : <Navigate to="/login" />} />
+        
+        {/* Placeholder Routes for the TabBar */}
+        <Route path="/recipes" element={session ? <div style={{ padding: '20px' }}><h1>Recipes</h1><p>Coming soon...</p></div> : <Navigate to="/login" />} />
+        <Route path="/plan" element={session ? <div style={{ padding: '20px' }}><h1>Plan</h1><p>Coming soon...</p></div> : <Navigate to="/login" />} />
+        <Route path="/profile" element={session ? <div style={{ padding: '20px' }}><h1>Profile</h1><button onClick={() => supabase.auth.signOut()} className="btn-primary">Sign Out</button></div> : <Navigate to="/login" />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
