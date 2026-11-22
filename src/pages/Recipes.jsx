@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
+import AddRecipeModal from '../components/AddRecipeModal';
 
 const DIETARY_FILTERS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'high-protein', 'quick'];
 
@@ -11,6 +12,7 @@ export default function Recipes() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('');
+  const [showAddModal, setShowAddModal] = useState(false);
 
   useEffect(() => {
     async function fetchRecipes() {
@@ -128,6 +130,29 @@ export default function Recipes() {
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
+      )}
+
+      <button 
+        onClick={() => setShowAddModal(true)}
+        style={{ position: 'fixed', bottom: '100px', right: '20px',
+          zIndex: 900, width: '60px', height: '60px', borderRadius: '50%',
+          backgroundColor: 'var(--terracotta-700)', color: 'white', border: '2px solid var(--aubergine-900)',
+          fontSize: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center',
+          cursor: 'pointer', boxShadow: '0 4px 0 var(--aubergine-900)', paddingBottom: '5px'
+        }}>
+        +
+      </button>
+
+      {/* Add Recipe Modal */}
+      {showAddModal && (
+        <AddRecipeModal 
+          onClose={() => setShowAddModal(false)}
+          onRecipeAdded={(newRecipe) => {
+            setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
+            setSearchQuery('');
+            setActiveFilter('');
+          }}
+        />
       )}
 
       <TabBar />

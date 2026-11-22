@@ -61,24 +61,31 @@ export default function RecipeDetails() {
     <div style={{ paddingBottom: '100px', backgroundColor: 'var(--oat-100)', minHeight: '100vh' }}>
       
       {/* Top Image Section */}
-      <div style={{ position: 'relative', height: '300px', width: '100%' }}>
-        <img 
-          src={recipe.image_url} 
-          alt={recipe.name} 
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-        />
-        
+      <div style={{ position: 'relative', height: recipe.image_url?.trim() ? '300px' : '70px', width: '100%' }}>
+        {recipe.image_url?.trim() && (
+          <img 
+            src={recipe.image_url}
+            alt={recipe.name}
+            onError={(e) => {
+              e.target.style.display = 'none';
+            }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        )}
+
         {/* Back Button */}
-        <button 
-          onClick={() => navigate(-1)} 
-          style={{ position: 'absolute', top: '20px', left: '20px', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--oat-50)', border: '1px solid var(--aubergine-900)', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '20px', cursor: 'pointer', boxShadow: '0 4px 10px rgba(0,0,0,0.1)' }}
-        >
+        <button onClick={() => navigate(-1)} 
+          style={{
+            position: 'absolute', top: '20px', left: '20px', width: '40px', height: '40px',
+            borderRadius: '50%', backgroundColor: 'var(--oat-50)', border: '1px solid var(--aubergine-900)',
+            display: 'flex', justifyContent: 'center', alignItems: 'center',
+            fontSize: '20px', cursor: 'pointer', boxShadow: '0 4px 10px rgba(0,0,0,0.1)'
+          }} >
           ←
         </button>
       </div>
 
       {/* Content Section */}
-      <div style={{ padding: '20px', backgroundColor: 'var(--oat-100)', borderTopLeftRadius: '30px', borderTopRightRadius: '30px', marginTop: '-30px', position: 'relative', zIndex: 10 }}>
+      <div style={{ padding: '20px', backgroundColor: 'var(--oat-100)', borderTopLeftRadius: '30px', borderTopRightRadius: '30px', marginTop: recipe.image_url?.trim() ? '-30px' : '0px', position: 'relative', zIndex: 10 }}>
         
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', lineHeight: '1.2', marginBottom: '10px', color: 'var(--aubergine-900)' }}>
           {recipe.name}
