@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
@@ -51,6 +52,7 @@ function getExpiryMessage(days) {
 
 
 export default function Home() {
+  const navigate = useNavigate();
   const [userName, setUserName] = useState('there');
   const [userAvatar, setUserAvatar] = useState('🍳');
   const [expiringItems, setExpiringItems] = useState([]);
@@ -108,9 +110,20 @@ export default function Home() {
           <p style={{ color: 'var(--aubergine-700)', fontSize: '14px' }}>{getGreeting()}</p>
           <h2 style={{ fontFamily: 'var(--font-heading)', textTransform: 'capitalize', fontSize: '24px' }}>{userName}</h2>
         </div>
-        <div style={{ width: '45px', height: '45px', borderRadius: '50%', backgroundColor: 'var(--aubergine-100)', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '24px', border: '2px solid var(--aubergine-900)' }}>
+
+        <button 
+          onClick={() => navigate('/profile')}
+          style={{ 
+            width: '45px', height: '45px', borderRadius: '50%', 
+            backgroundColor: 'var(--aubergine-100)', display: 'flex', 
+            justifyContent: 'center', alignItems: 'center', fontSize: '24px', 
+            border: '2px solid var(--aubergine-900)', cursor: 'pointer',
+            padding: 0
+          }}
+        >
           {userAvatar}
-        </div>
+        </button>
+
       </div>
 
       {/* Main Title */}
@@ -126,6 +139,13 @@ export default function Home() {
           placeholder="Add your ingredients" 
           style={{ width: '100%', padding: '16px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none', color: 'var(--aubergine-900)' }}
         />
+
+        <div style={{ textAlign: 'center', marginTop: '15px' }}>
+          <p onClick={() => navigate('/fridge')} 
+          style={{ color: 'var(--terracotta-700)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
+            Or find recipes with what I have →
+          </p>
+        </div>
       </div>
 
       {/* Use Soon Section */}

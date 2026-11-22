@@ -18,6 +18,23 @@ export const addPantryItem = async (req, res) => {
   }
 };
 
+// Get all pantry items for the authenticated user
+export const getPantryItems = async (req, res) => {
+  try {
+    const user_id = req.user.id;
+    const { data, error } = await supabase
+      .from("pantry")
+      .select("*")
+      .eq("user_id", user_id)
+      .order("expiry_date", { ascending: true });
+
+    if (error) throw error;
+    res.json(data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 // "Eat Me First" Expiration Reminder Logic
 export const getEatMeFirstRecipes = async (req, res) => {
   try {

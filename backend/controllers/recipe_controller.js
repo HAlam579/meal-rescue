@@ -75,32 +75,39 @@ export const getRecipesByIngredients = async (req, res) => {
     if (!ingredients) {
       return res
         .status(400)
-        .json({ error: "Please provide ingredients to search for." });
+        .json({ error: "Please provide ingredients" });
     }
 
     // Convert comma-separated string to array
-    const ingredientArray = ingredients.split(",").map((item) => item.trim());
+    const ingredientArray = ingredients.split(",").map((item) => item.trim().toLowerCase());
 
-    // Find recipes that have AT LEAST ONE of these ingredients
-    const { data, error } = await supabase
-      .from("recipes")
-      .select("*")
-      .overlaps("ingredients", ingredientArray);
-
+    // Fetch all recipes
+    const { data: recipes, error } = await supabase.from("recipes").select("*");
     if (error) throw error;
 
+    // Filter recipes that contain at least one of the user's ingredients
+    const matchedRecipes = recipes.filter((recipe) => {
+      return recipe.ingredients.some(recipeIngredient => {
+        const lowerRecipeIng = recipeIngredient.toLowerCase();
+
+        // Check if any of the user's ingredients are included in the recipe ingredient
+        return ingredientArray.some(userIng => lowerRecipeIng.includes(userIng));
+      });
+    });
+
     // Sort by most matches (so recipes using more of their ingredients appear first)
-    const sortedData = data.sort((a, b) => {
+    const sortedRecipes = matchedRecipes.sort((a, b) => {
       const aMatches = a.ingredients.filter((ing) =>
-        ingredientArray.includes(ing),
+        ingredientArray.some(userIng => ing.toLowerCase().includes(userIng))
       ).length;
       const bMatches = b.ingredients.filter((ing) =>
-        ingredientArray.includes(ing),
+        ingredientArray.some(userIng => ing.toLowerCase().includes(userIng)),
       ).length;
+
       return bMatches - aMatches;
     });
 
-    res.json(sortedData);
+    res.json(sortedRecipes);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

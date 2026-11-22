@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
@@ -10,6 +11,7 @@ const COMMON_INGREDIENTS = [
 ];
 
 export default function Fridge() {
+  const navigate = useNavigate();
   const [selected, setSelected] = useState([]);
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -41,12 +43,14 @@ export default function Fridge() {
 
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
-      
-      <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px', marginBottom: '10px' }}>
-        What's in your fridge?
-      </h1>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Fridge Matcher</h1>
+        <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>✕</button>
+      </div>
+
       <p style={{ color: 'var(--aubergine-700)', marginBottom: '20px', fontSize: '14px' }}>
-        Tap the ingredients you have, and we'll find recipes you can make right now.
+        Tap the ingredients you have, and we'll find recipes you can make right now
       </p>
 
       {/* Ingredient Selection */}
@@ -107,6 +111,12 @@ export default function Fridge() {
           </div>
         </div>
       )}
+      
+      <div style={{ textAlign: 'center', marginTop: '40px' }}>
+        <p onClick={() => navigate('/pantry')} style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
+          ← Back to Pantry
+        </p>
+      </div>
 
       <TabBar />
     </div>
