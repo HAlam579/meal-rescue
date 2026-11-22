@@ -53,6 +53,17 @@ export const rateRecipe = async (req, res) => {
     const { recipe_id, rating } = req.body;
     const user_id = req.user.id; // User ID from token
 
+    if (rating === 0) {
+      const { error } = await supabase
+        .from('ratings')
+        .delete()
+        .eq('user_id', user_id)
+        .eq('recipe_id', recipe_id);
+      
+      if (error) throw error;
+      return res.json({ message: "Rating removed" });
+    }
+
     // Check if it exists 
     const { data: existing } = await supabase
       .from('ratings')
@@ -62,7 +73,6 @@ export const rateRecipe = async (req, res) => {
       .maybeSingle();
 
     if (existing) {
-      // Update
       const { data, error } = await supabase
         .from('ratings')
         .update({ rating })
@@ -72,7 +82,6 @@ export const rateRecipe = async (req, res) => {
       if (error) throw error;
       return res.json({ message: "Rating updated", rating: data[0] });
     } else {
-      // Insert
       const { data, error } = await supabase
         .from('ratings')
         .insert([{ user_id, recipe_id, rating }])
@@ -82,7 +91,7 @@ export const rateRecipe = async (req, res) => {
       return res.json({ message: "Rating saved", rating: data[0] });
     }
   } catch (error) {
-    console.error("Backend Error:", error); // This will print to your VS Code terminal!
+    console.error("Backend Error:", error);
     res.status(500).json({ error: error.message });
   }
 };

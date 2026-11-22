@@ -37,8 +37,13 @@ export default function Login() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '100vh', padding: '20px', maxWidth: '400px', margin: '0 auto' }}>
       
-      <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '64px', color: 'var(--aubergine-900)', lineHeight: '0.9' }}>
+      <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+        <img 
+          src="/Logo.png" 
+          alt="Meal Rescue Logo" 
+          style={{ width: '150px', height: 'auto', marginBottom: '10px' }} 
+        />
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '48px', color: 'var(--aubergine-900)', lineHeight: '1' }}>
           Meal<br/>Rescue
         </h1>
       </div>

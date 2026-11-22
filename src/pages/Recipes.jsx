@@ -1,0 +1,136 @@
+import { useState, useEffect } from 'react';
+import { apiFetch } from '../api/api';
+import TabBar from '../components/TabBar';
+import RecipeCard from '../components/RecipeCard';
+
+const DIETARY_FILTERS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'high-protein', 'quick'];
+
+export default function Recipes() {
+  const [recipes, setRecipes] = useState([]);
+  const [filteredRecipes, setFilteredRecipes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState('');
+
+  useEffect(() => {
+    async function fetchRecipes() {
+      try {
+        const data = await apiFetch('/api/recipes');
+        setRecipes(data);
+        setFilteredRecipes(data);
+      } catch (err) {
+        console.error("Error fetching recipes:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchRecipes();
+  }, []);
+
+  // Handle search and filtering 
+  useEffect(() => {
+    let result = recipes;
+
+    // Dietary tag
+    if (activeFilter) {
+      result = result.filter(recipe => 
+        recipe.dietary_tags?.includes(activeFilter)
+      );
+    }
+
+    // Search query (name or cuisine)
+    if (searchQuery) {
+      const lowerQuery = searchQuery.toLowerCase();
+      result = result.filter(recipe => 
+        recipe.name.toLowerCase().includes(lowerQuery) || 
+        recipe.cuisine.toLowerCase().includes(lowerQuery)
+      );
+    }
+
+    if (activeFilter === 'quick') {
+      result = [...result].sort((a, b) => a.time_minutes - b.time_minutes);
+    }
+
+    setFilteredRecipes(result);
+  }, [searchQuery, activeFilter, recipes]);
+
+  if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading recipes...</p>;
+
+  return (
+    <div style={{ padding: '20px', paddingBottom: '100px', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
+      
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Recipes</h1>
+        <div style={{ padding: '10px', backgroundColor: 'var(--oat-50)', borderRadius: '50%', border: '1px solid var(--aubergine-900)' }}>
+          🔖
+        </div>
+      </div>
+
+      {/* Search Bar */}
+      <div style={{ position: 'relative', marginBottom: '20px' }}>
+        <input 
+          type="text" 
+          placeholder="Search recipes..." 
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          style={{ width: '100%', padding: '15px 15px 15px 45px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none' }}
+        />
+        <span style={{ position: 'absolute', left: '15px', top: '50%', transform: 'translateY(-50%)', fontSize: '18px' }}>🔍</span>
+      </div>
+
+      <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '10px', marginBottom: '20px', scrollbarWidth: 'none' }}>
+        <button
+          onClick={() => setActiveFilter('')}
+          style={{
+            padding: '8px 12px',
+            borderRadius: '20px',
+            border: '1px solid var(--aubergine-900)',
+            backgroundColor: activeFilter === '' ? 'var(--aubergine-900)' : 'transparent',
+            color: activeFilter === '' ? 'white' : 'var(--aubergine-900)',
+            fontWeight: 'bold',
+            whiteSpace: 'nowrap',
+            cursor: 'pointer'
+          }}
+        >
+          All
+        </button>
+        {DIETARY_FILTERS.map(filter => (
+          <button
+            key={filter}
+            onClick={() => setActiveFilter(filter)}
+            style={{
+              padding: '8px 16px',
+              borderRadius: '20px',
+              border: '1px solid var(--aubergine-900)',
+              backgroundColor: activeFilter === filter ? 'var(--aubergine-900)' : 'transparent',
+              color: activeFilter === filter ? 'white' : 'var(--aubergine-900)',
+              fontWeight: 'bold',
+              textTransform: 'capitalize',
+              whiteSpace: 'nowrap',
+              cursor: 'pointer'
+            }}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+
+      {/* Recipe Grid */}
+      {filteredRecipes.length === 0 ? (
+        <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
+          <p style={{ fontSize: '30px', marginBottom: '10px' }}>🔍</p>
+          <p style={{ fontWeight: 'bold' }}>No recipes found</p>
+          <p style={{ fontSize: '14px', color: 'var(--aubergine-700)' }}>Try a different search or filter.</p>
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+          {filteredRecipes.map(recipe => (
+            <RecipeCard key={recipe.id} recipe={recipe} />
+          ))}
+        </div>
+      )}
+
+      <TabBar />
+    </div>
+  );
+}

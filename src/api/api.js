@@ -26,3 +26,10 @@ export const apiFetch = async (endpoint, options = {}) => {
 
   return response.json();
 };
+
+export const toggleFavourite = async (recipeId) => {
+  return await apiFetch('/api/interactions/favourites/toggle', {
+    method: 'POST',
+    body: JSON.stringify({ recipe_id: recipeId })
+  });
+};

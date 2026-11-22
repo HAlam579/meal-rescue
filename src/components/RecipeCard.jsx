@@ -1,6 +1,62 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toggleFavourite, apiFetch } from '../api/api';
+
 export default function RecipeCard({ recipe }) {
+  const navigate = useNavigate();
+  const [isFavourited, setIsFavourited] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    async function checkFavourite() {
+      try {
+        const favourites = await apiFetch('/api/interactions/favourites/me');
+        
+        const isFav = favourites.some(fav => fav.id === recipe.id);
+        setIsFavourited(isFav);
+      } catch (err) {
+        console.error("Error checking favourite status:", err);
+      }
+    }
+    checkFavourite();
+  }, [recipe.id]);
+
+  const handleHeartClick = async (e) => {
+    e.stopPropagation();
+    if (loading) return;
+    
+    setLoading(true);
+    try {
+      const res = await toggleFavourite(recipe.id);
+      setIsFavourited(res.favourited);
+    } catch (err) {
+      console.error("Error toggling favourite:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="card" style={{ padding: '0', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+    <div 
+      className="card" 
+      onClick={() => navigate(`/recipe/${recipe.id}`)}
+      style={{ padding: '0', overflow: 'hidden', display: 'flex', flexDirection: 'column', cursor: 'pointer', position: 'relative' }}
+    >
+      <button 
+        onClick={handleHeartClick}
+        disabled={loading}
+        style={{
+          position: 'absolute', top: '10px', right: '10px', zIndex: 10,
+          width: '32px', height: '32px', borderRadius: '50%',
+          backgroundColor: 'rgba(255, 255, 255, 0.9)',
+          border: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center',
+          fontSize: '16px', cursor: 'pointer', boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+          opacity: loading ? 0.5 : 1
+        }}
+      >
+        {isFavourited ? '❤️' : '🤍'}
+      </button>
+
       <img 
         src={recipe.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800'} 
         alt={recipe.name} 
@@ -11,11 +67,6 @@ export default function RecipeCard({ recipe }) {
         <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', marginBottom: '8px' }}>
           {recipe.time_minutes} min, {recipe.servings} servings
         </p>
-        
-        {/* If it uses expiring items, show the tag */}
-        {recipe.isExpiringSoon && (
-          <span className="tag-use-soon">⚠️ Use soon</span>
-        )}
       </div>
     </div>
   );

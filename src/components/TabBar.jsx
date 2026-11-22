@@ -7,7 +7,8 @@ export default function TabBar() {
   const tabs = [
     { name: 'Home', path: '/', icon: '🏠' },
     { name: 'Recipes', path: '/recipes', icon: '🍳' },
-    { name: 'Plan', path: '/plan', icon: '📅' },
+    { name: 'Fridge', path: '/fridge', icon: '🥦' },
+    { name: 'Saved', path: '/saved', icon: '❤️' },
     { name: 'Profile', path: '/profile', icon: '👤' },
   ];
 
@@ -36,7 +37,7 @@ export default function TabBar() {
             style={{
               background: isActive ? 'var(--terracotta-100)' : 'transparent',
               border: 'none',
-              padding: '8px 16px',
+              padding: '8px 12px',
               borderRadius: '20px',
               display: 'flex',
               flexDirection: 'column',
@@ -45,7 +46,7 @@ export default function TabBar() {
               color: isActive ? 'var(--terracotta-700)' : 'var(--aubergine-700)',
               fontWeight: isActive ? 'bold' : 'normal',
               cursor: 'pointer',
-              fontSize: '12px',
+              fontSize: '10px',
               fontFamily: 'var(--font-body)'
             }}
           >
