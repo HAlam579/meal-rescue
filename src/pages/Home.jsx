@@ -4,6 +4,52 @@ import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 
+function getGreeting() {
+  const hour = new Date().getHours();
+
+  if (hour < 12) return 'Good morning,';
+  if (hour < 17) return 'Good afternoon,';
+  return 'Good evening,';
+}
+
+function getIngredientEmoji(name) {
+  const ingredient = name.toLowerCase();
+
+  if (ingredient.includes('milk')) return '🥛';
+  if (ingredient.includes('spinach')) return '🥬';
+  if (ingredient.includes('chicken')) return '🍗';
+  if (ingredient.includes('egg')) return '🥚';
+  if (ingredient.includes('cheese')) return '🧀';
+  if (ingredient.includes('bread')) return '🍞';
+  if (ingredient.includes('tomato')) return '🍅';
+  if (ingredient.includes('carrot')) return '🥕';
+  if (ingredient.includes('apple')) return '🍎';
+  if (ingredient.includes('banana')) return '🍌';
+  if (ingredient.includes('potato')) return '🥔';
+  if (ingredient.includes('fish')) return '🐟';
+
+  return '🍎';
+}
+
+function getDaysUntilExpiry(expiryDate) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const expiry = new Date(expiryDate + 'T00:00:00');
+  const diffTime = expiry - today;
+
+  return Math.round(diffTime / (1000 * 60 * 60 * 24));
+}
+
+function getExpiryMessage(days) {
+  if (days < 0) return 'Expired';
+  if (days === 0) return 'Expires today';
+  if (days === 1) return 'Expires tomorrow';
+
+  return `Expires in ${days} days`;
+}
+
+
 export default function Home() {
   const [userName, setUserName] = useState('there');
   const [userAvatar, setUserAvatar] = useState('🍳');
@@ -59,7 +105,7 @@ export default function Home() {
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div>
-          <p style={{ color: 'var(--aubergine-700)', fontSize: '14px' }}>Good afternoon,</p>
+          <p style={{ color: 'var(--aubergine-700)', fontSize: '14px' }}>{getGreeting()}</p>
           <h2 style={{ fontFamily: 'var(--font-heading)', textTransform: 'capitalize', fontSize: '24px' }}>{userName}</h2>
         </div>
         <div style={{ width: '45px', height: '45px', borderRadius: '50%', backgroundColor: 'var(--aubergine-100)', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '24px', border: '2px solid var(--aubergine-900)' }}>
@@ -95,18 +141,43 @@ export default function Home() {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {expiringItems.map((item, idx) => (
-              <div key={idx} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                  <span style={{ fontSize: '24px' }}>🥬</span>
-                  <div>
-                    <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>{item.ingredient_name}</p>
-                    <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>Expires {item.expiry_date}</p>
+
+            {expiringItems.map((item, idx) => {
+              const days = getDaysUntilExpiry(item.expiry_date);
+
+              return (
+                <div key={item.id || idx} className="card"
+                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px' }} >
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+
+                    {/* Ingredient Emoji */}
+                    <span style={{ fontSize: '24px' }}> {getIngredientEmoji(item.ingredient_name)} </span>
+
+                    <div>
+                      {/* Ingredient Name */}
+                      <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>
+                        {item.ingredient_name}
+                      </p>
+
+                      {/* Expiry Message */}
+                      <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
+                        {getExpiryMessage(days)}
+                      </p>
+                    </div>
                   </div>
+
+                  {/* Expiry Status Tag */}
+                  {days < 0 ? (
+                    <span className="tag-expired"> Expired </span>
+                  ) : days <= 2 ? (
+                    <span className="tag-use-soon"> ⚠️ Use soon </span>
+                  ) : (
+                    <span className="tag-fresh"> ✅ Fresh </span>
+                  )}
                 </div>
-                <span className="tag-use-soon">⚠️ Use soon</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
