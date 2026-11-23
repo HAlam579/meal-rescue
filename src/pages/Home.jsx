@@ -121,14 +121,14 @@ export default function Home() {
     async function loadData() {
       try {
         const { data: { user } } = await supabase.auth.getUser();
-        
+
         if (user) {
           // Profile Fetching
           const { data: profile, error } = await supabase
             .from('profiles')
             .select('display_name, avatar_emoji')
             .eq('id', user.id)
-            .maybeSingle(); 
+            .maybeSingle();
 
           if (error) console.error("Error fetching profile:", error);
 
@@ -147,7 +147,7 @@ export default function Home() {
 
         // Get recipes
         const recipeData = await apiFetch('/api/recipes');
-        setRecipes(recipeData.slice(0, 6)); 
+        setRecipes(recipeData.slice(0, 6));
 
       } catch (err) {
         console.error("Error loading dashboard:", err);
@@ -162,17 +162,17 @@ export default function Home() {
 
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
-      
+
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div>
           <p style={{ color: 'var(--aubergine-700)', fontSize: '14px' }}>{getGreeting()}</p>
           <h2 style={{ fontFamily: 'var(--font-heading)', textTransform: 'capitalize', fontSize: '24px' }}>{userName}</h2>
         </div>
 
-        <button 
+        <button
           onClick={() => navigate('/profile')}
           aria-label="View your profile"
-          style={{ 
+          style={{
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', gap: '3px', background: 'none', border: 'none',
             cursor: 'pointer', padding: '4px'
@@ -187,14 +187,14 @@ export default function Home() {
 
           </div>
 
-        <span style={{
-          fontSize: '12px',
-          fontWeight: 'bold',
-          color: 'var(--aubergine-900)'
-        }}>
-          Profile
-        </span>
-      </button>
+          <span style={{
+            fontSize: '12px',
+            fontWeight: 'bold',
+            color: 'var(--aubergine-900)'
+          }}>
+            Profile
+          </span>
+        </button>
 
       </div>
 
@@ -206,74 +206,75 @@ export default function Home() {
       {/* Add Ingredient Input */}
       <div style={{ marginBottom: '30px' }}>
         <p style={{ fontWeight: 'bold', marginBottom: '10px', fontSize: '14px' }}>Add to your kitchen</p>
-        
+
         <form
           onSubmit={handleQuickAdd}
           style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '600px' }}
         >
-        <input 
-          type="text" 
-          placeholder="Add an ingredient"
-          value={quickAddItem}
-          onChange={(e) => setQuickAddItem(e.target.value)}
-          required
-          style={{ padding: '16px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none', color: 'var(--aubergine-900)' }}
-        />
-
-        <div style={{ display: 'flex', gap: '10px' }}>
           <input
-            type="date"
-            value={quickAddDate}
-            onChange={(e) => setQuickAddDate(e.target.value)}
-            min={getTodayDate()}
+            type="text"
+            placeholder="Add an ingredient"
+            value={quickAddItem}
+            onChange={(e) => setQuickAddItem(e.target.value)}
             required
-            aria-label="Ingredient expiry date"
-            style={{
-              flex: 1,
-              minWidth: 0,
-              padding: '16px',
-              borderRadius: '15px',
-              border: '1px solid var(--oat-300)',
-              backgroundColor: 'var(--oat-50)',
-              fontSize: '16px',
-              outline: 'none',
-              color: 'var(--aubergine-900)'
-            }}
+            style={{ padding: '16px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none', color: 'var(--aubergine-900)' }}
           />
 
-        <button
-          type='submit'
-          disabled={isQuickAdding}
-          style={{ padding: '0 20px', borderRadius: '15px', backgroundColor: 'var(--terracotta-700)', color: 'white', 
-            border: '2px solid var(--aubergine-900)', fontWeight: 'bold', fontSize: '22px', 
-            cursor: isQuickAdding ? 'not-allowed' : 'pointer',
-            opacity: isQuickAdding ? 0.6 : 1
-          }}
-        >
-          {isQuickAdding ? '...' : '+'}
-        </button>
-        </div>
-      </form>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <input
+              type="date"
+              value={quickAddDate}
+              onChange={(e) => setQuickAddDate(e.target.value)}
+              min={getTodayDate()}
+              required
+              aria-label="Ingredient expiry date"
+              style={{
+                flex: 1,
+                minWidth: 0,
+                padding: '16px',
+                borderRadius: '15px',
+                border: '1px solid var(--oat-300)',
+                backgroundColor: 'var(--oat-50)',
+                fontSize: '16px',
+                outline: 'none',
+                color: 'var(--aubergine-900)'
+              }}
+            />
 
-      {successMessage && (
-        <p style={{ color: 'var(--aubergine-700)', fontSize: '14px', fontWeight: 'bold', marginTop: '10px'}}>
-          ✓ {successMessage}
-        </p>
-      )}
+            <button
+              type='submit'
+              disabled={isQuickAdding}
+              style={{
+                padding: '0 20px', borderRadius: '15px', backgroundColor: 'var(--terracotta-700)', color: 'white',
+                border: '2px solid var(--aubergine-900)', fontWeight: 'bold', fontSize: '22px',
+                cursor: isQuickAdding ? 'not-allowed' : 'pointer',
+                opacity: isQuickAdding ? 0.6 : 1
+              }}
+            >
+              {isQuickAdding ? '...' : '+'}
+            </button>
+          </div>
+        </form>
 
-      {errorMessage && (
-        <p role="alert"
-          style={{
-            color: 'var(--terracotta-700)', fontSize: '14px', marginTop: '10px'
-          }}
-        >
-          {errorMessage}
-        </p>
-      )}
+        {successMessage && (
+          <p style={{ color: 'var(--aubergine-700)', fontSize: '14px', fontWeight: 'bold', marginTop: '10px' }}>
+            ✓ {successMessage}
+          </p>
+        )}
+
+        {errorMessage && (
+          <p role="alert"
+            style={{
+              color: 'var(--terracotta-700)', fontSize: '14px', marginTop: '10px'
+            }}
+          >
+            {errorMessage}
+          </p>
+        )}
 
         <div style={{ textAlign: 'center', marginTop: '15px' }}>
-          <p onClick={() => navigate('/fridge')} 
-          style={{ color: 'var(--terracotta-700)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
+          <p onClick={() => navigate('/fridge')}
+            style={{ color: 'var(--terracotta-700)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
             Or find recipes with what I have →
           </p>
         </div>
@@ -285,7 +286,7 @@ export default function Home() {
           <h3 style={{ fontSize: '18px' }}>Use soon</h3>
           <span style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>See all</span>
         </div>
-        
+
         {expiringItems.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '20px', color: 'var(--aubergine-700)' }}>
             Your fridge is safe! No items expiring soon.
@@ -339,12 +340,12 @@ export default function Home() {
           <h3 style={{ fontSize: '18px' }}>Cook now</h3>
           <span
             onClick={() => navigate('/recipes')}
-            style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer'}}
-            >
-              See all →
-            </span>
+            style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
+          >
+            See all →
+          </span>
         </div>
-        
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px' }}>
           {recipes.map(recipe => (
             <RecipeCard key={recipe.id} recipe={recipe} />

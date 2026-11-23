@@ -5,8 +5,8 @@ import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 
 const COMMON_INGREDIENTS = [
-  'Eggs', 'Spinach', 'Chicken', 'Rice', 'Pasta', 'Tomatoes', 
-  'Garlic', 'Milk', 'Cheese', 'Butter', 'Onion', 'Broccoli', 
+  'Eggs', 'Spinach', 'Chicken', 'Rice', 'Pasta', 'Tomatoes',
+  'Garlic', 'Milk', 'Cheese', 'Butter', 'Onion', 'Broccoli',
   'Carrots', 'Tofu', 'Beef', 'Shrimp', 'Chickpeas', 'Lentils'
 ];
 
@@ -27,7 +27,7 @@ export default function Fridge() {
 
   const findRecipes = async () => {
     if (selected.length === 0) return;
-    
+
     setLoading(true);
     setHasSearched(true);
     try {
@@ -80,9 +80,9 @@ export default function Fridge() {
         })}
       </div>
 
-      <button 
-        onClick={findRecipes} 
-        className="btn-primary" 
+      <button
+        onClick={findRecipes}
+        className="btn-primary"
         style={{ width: '100%', marginBottom: '30px', opacity: selected.length === 0 ? 0.5 : 1 }}
         disabled={selected.length === 0 || loading}
       >
@@ -95,7 +95,7 @@ export default function Fridge() {
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>
             {recipes.length > 0 ? `We found ${recipes.length} recipes!` : 'No recipes found'}
           </h2>
-          
+
           {recipes.length === 0 && !loading && (
             <div className="card" style={{ textAlign: 'center', padding: '30px' }}>
               <p style={{ fontSize: '30px', marginBottom: '10px' }}>🥺</p>
@@ -111,7 +111,7 @@ export default function Fridge() {
           </div>
         </div>
       )}
-      
+
       <div style={{ textAlign: 'center', marginTop: '40px' }}>
         <p onClick={() => navigate('/pantry')} style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
           ← Back to Pantry

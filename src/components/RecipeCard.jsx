@@ -11,7 +11,7 @@ export default function RecipeCard({ recipe }) {
     async function checkFavourite() {
       try {
         const favourites = await apiFetch('/api/interactions/favourites/me');
-        
+
         const isFav = favourites.some(fav => fav.id === recipe.id);
         setIsFavourited(isFav);
       } catch (err) {
@@ -24,7 +24,7 @@ export default function RecipeCard({ recipe }) {
   const handleHeartClick = async (e) => {
     e.stopPropagation();
     if (loading) return;
-    
+
     setLoading(true);
     try {
       const res = await toggleFavourite(recipe.id);
@@ -37,12 +37,12 @@ export default function RecipeCard({ recipe }) {
   };
 
   return (
-    <div 
-      className="card" 
+    <div
+      className="card"
       onClick={() => navigate(`/recipe/${recipe.id}`)}
       style={{ padding: '0', overflow: 'hidden', display: 'flex', flexDirection: 'column', cursor: 'pointer', position: 'relative' }}
     >
-      <button 
+      <button
         onClick={handleHeartClick}
         disabled={loading}
         style={{
@@ -58,7 +58,7 @@ export default function RecipeCard({ recipe }) {
       </button>
 
       {recipe.image_url && (
-        <img 
+        <img
           src={recipe.image_url}
           alt={recipe.name}
           onError={(e) => {

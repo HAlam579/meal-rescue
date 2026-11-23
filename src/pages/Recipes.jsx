@@ -37,7 +37,7 @@ export default function Recipes() {
 
     // Dietary tag
     if (activeFilter) {
-      result = result.filter(recipe => 
+      result = result.filter(recipe =>
         recipe.dietary_tags?.includes(activeFilter)
       );
     }
@@ -45,8 +45,8 @@ export default function Recipes() {
     // Search query (name or cuisine)
     if (searchQuery) {
       const lowerQuery = searchQuery.toLowerCase();
-      result = result.filter(recipe => 
-        recipe.name.toLowerCase().includes(lowerQuery) || 
+      result = result.filter(recipe =>
+        recipe.name.toLowerCase().includes(lowerQuery) ||
         recipe.cuisine.toLowerCase().includes(lowerQuery)
       );
     }
@@ -62,16 +62,16 @@ export default function Recipes() {
 
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
-      
+
       <div style={{ marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Recipes</h1>
       </div>
 
       {/* Search Bar */}
       <div style={{ position: 'relative', marginBottom: '20px' }}>
-        <input 
-          type="text" 
-          placeholder="Search recipes..." 
+        <input
+          type="text"
+          placeholder="Search recipes..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           style={{ width: '100%', padding: '15px 15px 15px 45px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none' }}
@@ -134,7 +134,8 @@ export default function Recipes() {
       {/* Import Btn */}
       <button
         onClick={() => setShowImportModal(true)}
-        style={{ position: 'fixed', bottom: '180px', right: '20px',
+        style={{
+          position: 'fixed', bottom: '180px', right: '20px',
           zIndex: 900, width: '60px', height: '60px', borderRadius: '50%',
           backgroundColor: 'var(--aubergine-900)', color: 'white', border: '2px solid var(--oat-50)',
           fontSize: '24px', display: 'flex', justifyContent: 'center', alignItems: 'center',
@@ -144,9 +145,10 @@ export default function Recipes() {
       </button>
 
       {/* Add Recipe Btn */}
-      <button 
+      <button
         onClick={() => setShowAddModal(true)}
-        style={{ position: 'fixed', bottom: '100px', right: '20px',
+        style={{
+          position: 'fixed', bottom: '100px', right: '20px',
           zIndex: 900, width: '60px', height: '60px', borderRadius: '50%',
           backgroundColor: 'var(--terracotta-700)', color: 'white', border: '2px solid var(--aubergine-900)',
           fontSize: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center',
@@ -157,7 +159,7 @@ export default function Recipes() {
 
       {/* Add Recipe Modal */}
       {showAddModal && (
-        <AddRecipeModal 
+        <AddRecipeModal
           onClose={() => setShowAddModal(false)}
           onRecipeAdded={(newRecipe) => {
             setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
@@ -169,7 +171,7 @@ export default function Recipes() {
 
       {/* Import Social Recipe Modal */}
       {showImportModal && (
-        <ImportSocialModal 
+        <ImportSocialModal
           onClose={() => setShowImportModal(false)}
           onRecipeImported={(newRecipe) => {
             setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);

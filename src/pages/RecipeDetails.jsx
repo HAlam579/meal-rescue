@@ -59,11 +59,11 @@ export default function RecipeDetails() {
 
   return (
     <div style={{ paddingBottom: '100px', backgroundColor: 'var(--oat-100)', minHeight: '100vh' }}>
-      
+
       {/* Top Image Section */}
       <div style={{ position: 'relative', height: recipe.image_url?.trim() ? '300px' : '70px', width: '100%' }}>
         {recipe.image_url?.trim() && (
-          <img 
+          <img
             src={recipe.image_url}
             alt={recipe.name}
             onError={(e) => {
@@ -73,7 +73,7 @@ export default function RecipeDetails() {
         )}
 
         {/* Back Button */}
-        <button onClick={() => navigate(-1)} 
+        <button onClick={() => navigate(-1)}
           style={{
             position: 'absolute', top: '20px', left: '20px', width: '40px', height: '40px',
             borderRadius: '50%', backgroundColor: 'var(--oat-50)', border: '1px solid var(--aubergine-900)',
@@ -86,7 +86,7 @@ export default function RecipeDetails() {
 
       {/* Content Section */}
       <div style={{ padding: '20px', backgroundColor: 'var(--oat-100)', borderTopLeftRadius: '30px', borderTopRightRadius: '30px', marginTop: recipe.image_url?.trim() ? '-30px' : '0px', position: 'relative', zIndex: 10 }}>
-        
+
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', lineHeight: '1.2', marginBottom: '10px', color: 'var(--aubergine-900)' }}>
           {recipe.name}
         </h1>
@@ -99,11 +99,11 @@ export default function RecipeDetails() {
 
         {/* Rating Section */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-          <div style={{ display: 'flex', gap: '2px',  fontSize: '20px' }}>
+          <div style={{ display: 'flex', gap: '2px', fontSize: '20px' }}>
             {[1, 2, 3, 4, 5].map(star => {
               const displayRating = hasVoted ? userRating : Math.round(averageRating);
               return (
-                <button 
+                <button
                   key={star}
                   onClick={() => handleRating(star)}
                   disabled={isRating}
@@ -133,7 +133,7 @@ export default function RecipeDetails() {
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px' }}>Ingredients</h2>
           <span style={{ fontSize: '12px', color: 'var(--aubergine-700)' }}>For {recipe.servings} people</span>
         </div>
-        
+
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '30px' }}>
           {recipe.ingredients?.map((ing, idx) => (
             <div key={idx} className="card" style={{ padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>

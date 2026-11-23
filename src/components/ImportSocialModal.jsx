@@ -18,7 +18,7 @@ export default function ImportSocialModal({ onClose, onRecipeImported }) {
         body: JSON.stringify({ url })
       });
 
-      onRecipeImported(response.recipe); 
+      onRecipeImported(response.recipe);
       onClose();
     } catch (err) {
       console.error("Error importing recipe:", err);
@@ -35,12 +35,12 @@ export default function ImportSocialModal({ onClose, onRecipeImported }) {
       display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 2000,
       padding: '20px'
     }}>
-      <div style={{ 
-        backgroundColor: 'var(--oat-50)', 
-        width: '100%', maxWidth: '400px', 
-        borderRadius: '20px', padding: '25px', textAlign: 'center' 
+      <div style={{
+        backgroundColor: 'var(--oat-50)',
+        width: '100%', maxWidth: '400px',
+        borderRadius: '20px', padding: '25px', textAlign: 'center'
       }}>
-        
+
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px' }}>Import Recipe</h2>
           <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer' }}>✕</button>
@@ -54,9 +54,9 @@ export default function ImportSocialModal({ onClose, onRecipeImported }) {
 
         {!loading ? (
           <form onSubmit={handleImport} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            <input 
-              type="url" 
-              placeholder="https://tiktok.com/@foodie/video/..." 
+            <input
+              type="url"
+              placeholder="https://tiktok.com/@foodie/video/..."
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               required

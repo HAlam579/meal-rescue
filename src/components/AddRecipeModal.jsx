@@ -36,7 +36,7 @@ export default function AddRecipeModal({ onClose, onRecipeAdded }) {
 
     try {
       const ingredientsArray = formData.ingredients.split('\n').map(i => i.trim()).filter(i => i !== '');
-      
+
       const payload = {
         ...formData,
         cuisine: formData.cuisine === 'Other' ? formData.customCuisine.trim() : formData.cuisine,
@@ -69,16 +69,16 @@ export default function AddRecipeModal({ onClose, onRecipeAdded }) {
       display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 2000,
       padding: '20px'
     }}>
-      <div style={{ 
-        backgroundColor: 'var(--oat-50)', 
-        width: '100%', 
-        maxWidth: '400px', 
-        borderRadius: '20px', 
+      <div style={{
+        backgroundColor: 'var(--oat-50)',
+        width: '100%',
+        maxWidth: '400px',
+        borderRadius: '20px',
         padding: '20px',
         maxHeight: '90vh',
         overflowY: 'auto'
       }}>
-        
+
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
           <h2 style={{ fontFamily: 'var(--font-heading)' }}>Add a Recipe</h2>
           <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer' }}>✕</button>
@@ -87,121 +87,121 @@ export default function AddRecipeModal({ onClose, onRecipeAdded }) {
         {error && <p style={{ color: 'var(--berry-600)', marginBottom: '10px', fontSize: '14px' }}>{error}</p>}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-          
+
           <div>
             <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Recipe Name</label>
-            <input required 
-            name="name" 
-            value={formData.name} 
-            onChange={handleChange} 
-            placeholder="e.g. Creamy Tomato Pasta" 
-            style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
+            <input required
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="e.g. Creamy Tomato Pasta"
+              style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
           </div>
 
           <div>
             <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Cuisine</label>
             <select
-                name="cuisine"
-                value={formData.cuisine}
-                onChange={handleChange}
-                style={{
+              name="cuisine"
+              value={formData.cuisine}
+              onChange={handleChange}
+              style={{
                 width: '100%',
                 padding: '12px',
                 borderRadius: '10px',
                 border: '1px solid var(--oat-300)',
                 marginTop: '5px',
                 backgroundColor: 'white'
-                }}
+              }}
             >
-                <option value="">Select a cuisine (optional)</option>
-                <option value="British">British</option>
-                <option value="Italian">Italian</option>
-                <option value="Indian">Indian</option>
-                <option value="Chinese">Chinese</option>
-                <option value="Mexican">Mexican</option>
-                <option value="Japanese">Japanese</option>
-                <option value="Thai">Thai</option>
-                <option value="Mediterranean">Mediterranean</option>
-                <option value="Moroccan">Moroccan</option>
-                <option value="Other">Other</option>
+              <option value="">Select a cuisine (optional)</option>
+              <option value="British">British</option>
+              <option value="Italian">Italian</option>
+              <option value="Indian">Indian</option>
+              <option value="Chinese">Chinese</option>
+              <option value="Mexican">Mexican</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Thai">Thai</option>
+              <option value="Mediterranean">Mediterranean</option>
+              <option value="Moroccan">Moroccan</option>
+              <option value="Other">Other</option>
             </select>
-            </div>
+          </div>
 
-            {formData.cuisine === 'Other' && (
-                <div>
-                    <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Enter Cuisine (optional)</label>
-                    <input
-                    name="customCuisine"
-                    value={formData.customCuisine}
-                    onChange={handleChange}
-                    placeholder="e.g. Korean, Lebanese, Ethiopian"
-                    style={{width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px'}} />
-                </div>
-            )}
+          {formData.cuisine === 'Other' && (
+            <div>
+              <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Enter Cuisine (optional)</label>
+              <input
+                name="customCuisine"
+                value={formData.customCuisine}
+                onChange={handleChange}
+                placeholder="e.g. Korean, Lebanese, Ethiopian"
+                style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
+            </div>
+          )}
 
           <div>
             <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Ingredients (one per line)</label>
-            <textarea required 
-            name="ingredients" 
-            value={formData.ingredients} 
-            onChange={handleChange} 
-            placeholder="Pasta
+            <textarea required
+              name="ingredients"
+              value={formData.ingredients}
+              onChange={handleChange}
+              placeholder="Pasta
 Tomatoes
 Garlic
 Cheese"
-            rows="4"
-            style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
+              rows="4"
+              style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
           </div>
 
           <div>
             <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Instructions</label>
-            <textarea required 
-            name="instructions" 
-            value={formData.instructions} 
-            onChange={handleChange} 
-            placeholder="1. Boil pasta... 2. Fry garlic..." 
-            rows="4" 
-            style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px', fontFamily: 'var(--font-body)' }} />
+            <textarea required
+              name="instructions"
+              value={formData.instructions}
+              onChange={handleChange}
+              placeholder="1. Boil pasta... 2. Fry garlic..."
+              rows="4"
+              style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px', fontFamily: 'var(--font-body)' }} />
           </div>
 
           <div><label style={{ fontSize: '12px', fontWeight: 'bold' }}>Recipe Image URL (optional)</label>
-          <input
-                type="url"
-                name="image_url"
-                value={formData.image_url}
-                onChange={handleChange}
-                placeholder="Paste an image URL (optional)"
-                style={{
+            <input
+              type="url"
+              name="image_url"
+              value={formData.image_url}
+              onChange={handleChange}
+              placeholder="Paste an image URL (optional)"
+              style={{
                 width: '100%',
                 padding: '12px',
                 borderRadius: '10px',
                 border: '1px solid var(--oat-300)',
                 marginTop: '5px'
-                }}
+              }}
             />
             <p style={{ fontSize: '11px', color: 'var(--aubergine-700)', marginTop: '5px' }}>
-                Add a photo URL or leave blank to use the default image.
+              Add a photo URL or leave blank to use the default image.
             </p>
-            </div>
+          </div>
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <div style={{ flex: 1 }}>
               <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Time (mins)</label>
-              <input required 
-              type="number" 
-              name="time_minutes" 
-              value={formData.time_minutes} 
-              onChange={handleChange} 
-              style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
+              <input required
+                type="number"
+                name="time_minutes"
+                value={formData.time_minutes}
+                onChange={handleChange}
+                style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
             </div>
             <div style={{ flex: 1 }}>
               <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Servings</label>
-              <input required 
-              type="number" 
-              name="servings" 
-              value={formData.servings} 
-              onChange={handleChange} 
-              style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
+              <input required
+                type="number"
+                name="servings"
+                value={formData.servings}
+                onChange={handleChange}
+                style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)', marginTop: '5px' }} />
             </div>
           </div>
 

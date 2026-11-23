@@ -7,7 +7,7 @@ const EMOJIS = ['🍳', '🥗', '🍝', '🍱', '🥑', '🍎', '🍕', '🥘', 
 export default function Profile() {
   const [user, setUser] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  
+
   const [displayName, setDisplayName] = useState('');
   const [avatarEmoji, setAvatarEmoji] = useState('🍳');
   const [saving, setSaving] = useState(false);
@@ -35,7 +35,7 @@ export default function Profile() {
   const handleSave = async () => {
     setSaving(true);
     setMessage('');
-    
+
     const { error } = await supabase
       .from('profiles')
       .upsert({
@@ -59,12 +59,12 @@ export default function Profile() {
 
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
-      
+
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Your Profile</h1>
         {!isEditing && (
-          <button 
+          <button
             onClick={() => setIsEditing(true)}
             style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer' }}
           >
@@ -85,20 +85,20 @@ export default function Profile() {
             {displayName || 'Set your name'}
           </h2>
           <p style={{ color: 'var(--aubergine-700)' }}>{user.email}</p>
-          
+
           <div className="card" style={{ width: '100%', marginTop: '20px' }}>
             <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>Food Preferences</p>
             <p style={{ fontSize: '14px', color: 'var(--aubergine-700)' }}>Halal, Vegetarian (Coming soon)</p>
           </div>
         </div>
       ) : (
-        
+
         /* Edit Mode */
         <div>
           <div className="card" style={{ marginBottom: '20px' }}>
             <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>Display Name</p>
-            <input 
-              type="text" 
+            <input
+              type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="e.g. Sarah"

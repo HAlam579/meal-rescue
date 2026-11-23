@@ -10,7 +10,7 @@ export default function Pantry() {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [newItemName, setNewItemName] = useState('');
   const [newItemDate, setNewItemDate] = useState('');
   const [isAdding, setIsAdding] = useState(false);
@@ -53,7 +53,7 @@ export default function Pantry() {
         method: 'POST',
         body: JSON.stringify({ ingredient_name: ingredientName, expiry_date: newItemDate })
       });
-      
+
       setSuccessMessage(`${ingredientName} added to your pantry!`);
 
       setNewItemName('');
@@ -107,50 +107,50 @@ export default function Pantry() {
 
       setShowScanner(false);
       setTimeout(() => setSuccessMessage(''), 3000);
-      } catch (err) {
-        console.error('Error adding scanned items:', err);
+    } catch (err) {
+      console.error('Error adding scanned items:', err);
 
-        setErrorMessage(
-          addedCount > 0
-            ? `${addedCount} of ${scannedItems.length} items were added. Some items could not be saved.`
-            : 'Failed to add scanned items. Please try again.'
-        );
+      setErrorMessage(
+        addedCount > 0
+          ? `${addedCount} of ${scannedItems.length} items were added. Some items could not be saved.`
+          : 'Failed to add scanned items. Please try again.'
+      );
 
-        setShowScanner(false);
-      } finally {
-        setIsAdding(false);
-      }
-    };
-
-    const handleDeleteItem = async (id) => {
-      setSuccessMessage('');
-      setErrorMessage('');
-
-      try {
-        await apiFetch(`/api/pantry/${id}`, {
-          method: 'DELETE'
-        });
-
-        setItems((currentItems) =>
-          currentItems.filter((item) => item.id !== id)
-        );
-
-        setSuccessMessage('Item removed successfully!');
-        setItemToDelete(null);
-        setTimeout(() => setSuccessMessage(''), 3000);
-
-      } catch (err) {
-        console.error('Error deleting pantry item:', err);
-        setErrorMessage('Failed to delete item. Please try again.');
-        setItemToDelete(null);
-      }
+      setShowScanner(false);
+    } finally {
+      setIsAdding(false);
     }
+  };
+
+  const handleDeleteItem = async (id) => {
+    setSuccessMessage('');
+    setErrorMessage('');
+
+    try {
+      await apiFetch(`/api/pantry/${id}`, {
+        method: 'DELETE'
+      });
+
+      setItems((currentItems) =>
+        currentItems.filter((item) => item.id !== id)
+      );
+
+      setSuccessMessage('Item removed successfully!');
+      setItemToDelete(null);
+      setTimeout(() => setSuccessMessage(''), 3000);
+
+    } catch (err) {
+      console.error('Error deleting pantry item:', err);
+      setErrorMessage('Failed to delete item. Please try again.');
+      setItemToDelete(null);
+    }
+  }
 
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading pantry...</p>;
 
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
-      
+
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>My Pantry</h1>
         <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>✕</button>
@@ -158,8 +158,8 @@ export default function Pantry() {
 
       <div className="card" onClick={() => navigate('/fridge')} style={{ marginBottom: '20px', backgroundColor: 'var(--aubergine-100)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', margin: 0}}>What can I cook?</h3> 
-          <p style={{ fontSize: '12px', margin: 0, color: 'var(--aubergine-700)'}}>Use the Fridge Matcher to find recipes</p>
+          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', margin: 0 }}>What can I cook?</h3>
+          <p style={{ fontSize: '12px', margin: 0, color: 'var(--aubergine-700)' }}>Use the Fridge Matcher to find recipes</p>
         </div>
         <span style={{ fontSize: '20px' }}>➡️</span>
       </div>
@@ -189,32 +189,32 @@ export default function Pantry() {
 
       <div className="card" style={{ marginBottom: '30px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-        
+
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', margin: 0 }}>Add new item</h3>
 
           <button type='button'
-          onClick={() => setShowScanner(true)}
-          title="Scan a receipt"
-          aria-label="Scan a receipt"
-          style={{
-            background: 'var(--aubergine-100)', border: 'none', borderRadius: '10px',
-            padding: '8px 12px', fontSize: '20px', cursor: 'pointer'
-          }}>
+            onClick={() => setShowScanner(true)}
+            title="Scan a receipt"
+            aria-label="Scan a receipt"
+            style={{
+              background: 'var(--aubergine-100)', border: 'none', borderRadius: '10px',
+              padding: '8px 12px', fontSize: '20px', cursor: 'pointer'
+            }}>
             📷
           </button>
         </div>
-        
+
         <form onSubmit={handleAddItem} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <input 
-            type="text" 
-            placeholder="Item name (e.g. Milk)" 
+          <input
+            type="text"
+            placeholder="Item name (e.g. Milk)"
             value={newItemName}
             onChange={(e) => setNewItemName(e.target.value)}
             required
             style={{ padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)' }}
           />
-          <input 
-            type="date" 
+          <input
+            type="date"
             value={newItemDate}
             onChange={(e) => setNewItemDate(e.target.value)}
             required
@@ -227,7 +227,7 @@ export default function Pantry() {
       </div>
 
       <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>Your Ingredients</h2>
-      
+
       {items.length === 0 ? (
         <p style={{ color: 'var(--aubergine-700)' }}>Your pantry is empty. Add something above!</p>
       ) : (
@@ -251,36 +251,36 @@ export default function Pantry() {
             };
 
             return (
-                <div key={item.id || idx} className="card" style={{ padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <span style={{ fontSize: '24px' }}>{getEmoji(item.ingredient_name)}</span>
-                        <div>
-                            <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>{item.ingredient_name}</p>
-                            <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
-                                {diffDays < 0 ? `Expired` : diffDays === 0 ? 'Expires today' : diffDays === 1 ? 'Expires tomorrow' : `Expires in ${diffDays} day(s)`}
-                            </p>
-                        </div>
-                    </div>
+              <div key={item.id || idx} className="card" style={{ padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                  <span style={{ fontSize: '24px' }}>{getEmoji(item.ingredient_name)}</span>
+                  <div>
+                    <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>{item.ingredient_name}</p>
+                    <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
+                      {diffDays < 0 ? `Expired` : diffDays === 0 ? 'Expires today' : diffDays === 1 ? 'Expires tomorrow' : `Expires in ${diffDays} day(s)`}
+                    </p>
+                  </div>
+                </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      {diffDays < 0 ? (
-                          <span className="tag-expired">Expired</span>
-                      ) : diffDays <= 2 ? (
-                          <span className="tag-use-soon">⚠️ Use soon</span>
-                      ) : (
-                          <span className="tag-fresh">✅ Fresh</span>
-                      )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  {diffDays < 0 ? (
+                    <span className="tag-expired">Expired</span>
+                  ) : diffDays <= 2 ? (
+                    <span className="tag-use-soon">⚠️ Use soon</span>
+                  ) : (
+                    <span className="tag-fresh">✅ Fresh</span>
+                  )}
 
-                      <button
-                        type='button'
-                        onClick={() => setItemToDelete(item)}
-                        title="Remove from pantry"
-                        aria-label={`Remove ${item.ingredient_name} from pantry`}
-                        
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', padding: '5px' }}
-                      >
-                        🗑️
-                      </button>
+                  <button
+                    type='button'
+                    onClick={() => setItemToDelete(item)}
+                    title="Remove from pantry"
+                    aria-label={`Remove ${item.ingredient_name} from pantry`}
+
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', padding: '5px' }}
+                  >
+                    🗑️
+                  </button>
                 </div>
               </div>
             );
