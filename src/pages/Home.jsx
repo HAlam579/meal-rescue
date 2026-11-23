@@ -171,16 +171,30 @@ export default function Home() {
 
         <button 
           onClick={() => navigate('/profile')}
+          aria-label="View your profile"
           style={{ 
-            width: '45px', height: '45px', borderRadius: '50%', 
-            backgroundColor: 'var(--aubergine-100)', display: 'flex', 
-            justifyContent: 'center', alignItems: 'center', fontSize: '24px', 
-            border: '2px solid var(--aubergine-900)', cursor: 'pointer',
-            padding: 0
-          }}
-        >
-          {userAvatar}
-        </button>
+            display: 'flex', flexDirection: 'column',
+            alignItems: 'center', gap: '3px', background: 'none', border: 'none',
+            cursor: 'pointer', padding: '4px'
+          }}>
+
+          <div style={{
+            width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--aubergine-100)',
+            display: 'flex', justifyContent: 'center', alignItems: 'center',
+            fontSize: '25px', border: '2px solid var(--aubergine-900)'
+          }}>
+            {userAvatar}
+
+          </div>
+
+        <span style={{
+          fontSize: '12px',
+          fontWeight: 'bold',
+          color: 'var(--aubergine-900)'
+        }}>
+          Profile
+        </span>
+      </button>
 
       </div>
 

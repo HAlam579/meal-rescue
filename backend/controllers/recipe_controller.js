@@ -3,7 +3,7 @@ import { supabase } from "../config/supabase.js";
 // GET all recipes
 export const getAllRecipes = async (req, res) => {
   try {
-    let query = supabase.from("recipes").select("*");
+    let query = supabase.from("recipes").select("*").order("id", { ascending: false });
 
     // 1. Filter by dietary tag
     if (req.query.dietary) {
@@ -143,12 +143,21 @@ export const importSocialMediaRecipe = async (req, res) => {
       servings: 2,
       image_url:
         "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
+      created_by: req.user.id
     };
+
+    // Save to DB
+    const { data, error } = await supabase
+      .from('recipes')
+      .insert([mockRecipe])
+      .select();
+
+    if (error) throw error;
 
     res.json({
       success: true,
       recipe: mockRecipe,
-      message: "Recipe imported successfully!",
+      message: "Recipe imported and saved successfully!",
     });
   } catch (error) {
     res.status(500).json({ error: error.message });

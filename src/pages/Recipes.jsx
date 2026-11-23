@@ -3,6 +3,7 @@ import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 import AddRecipeModal from '../components/AddRecipeModal';
+import ImportSocialModal from '../components/ImportSocialModal';
 
 const DIETARY_FILTERS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'high-protein', 'quick'];
 
@@ -13,6 +14,7 @@ export default function Recipes() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
 
   useEffect(() => {
     async function fetchRecipes() {
@@ -61,11 +63,8 @@ export default function Recipes() {
   return (
     <div style={{ padding: '20px', paddingBottom: '100px', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
       
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Recipes</h1>
-        <div style={{ padding: '10px', backgroundColor: 'var(--oat-50)', borderRadius: '50%', border: '1px solid var(--aubergine-900)' }}>
-          🔖
-        </div>
       </div>
 
       {/* Search Bar */}
@@ -127,11 +126,24 @@ export default function Recipes() {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
           {filteredRecipes.map(recipe => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
+            <RecipeCard key={recipe.id || recipe.name} recipe={recipe} />
           ))}
         </div>
       )}
 
+      {/* Import Btn */}
+      <button
+        onClick={() => setShowImportModal(true)}
+        style={{ position: 'fixed', bottom: '180px', right: '20px',
+          zIndex: 900, width: '60px', height: '60px', borderRadius: '50%',
+          backgroundColor: 'var(--aubergine-900)', color: 'white', border: '2px solid var(--oat-50)',
+          fontSize: '24px', display: 'flex', justifyContent: 'center', alignItems: 'center',
+          cursor: 'pointer', boxShadow: '0 4px 0 var(--aubergine-900)'
+        }}>
+        📱
+      </button>
+
+      {/* Add Recipe Btn */}
       <button 
         onClick={() => setShowAddModal(true)}
         style={{ position: 'fixed', bottom: '100px', right: '20px',
@@ -148,6 +160,18 @@ export default function Recipes() {
         <AddRecipeModal 
           onClose={() => setShowAddModal(false)}
           onRecipeAdded={(newRecipe) => {
+            setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
+            setSearchQuery('');
+            setActiveFilter('');
+          }}
+        />
+      )}
+
+      {/* Import Social Recipe Modal */}
+      {showImportModal && (
+        <ImportSocialModal 
+          onClose={() => setShowImportModal(false)}
+          onRecipeImported={(newRecipe) => {
             setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
             setSearchQuery('');
             setActiveFilter('');
