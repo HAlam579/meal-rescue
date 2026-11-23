@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
+import DeleteItemModal from '../components/DeleteItemModal';
 
 export default function Pantry() {
   const navigate = useNavigate();
@@ -12,7 +13,10 @@ export default function Pantry() {
   const [newItemName, setNewItemName] = useState('');
   const [newItemDate, setNewItemDate] = useState('');
   const [isAdding, setIsAdding] = useState(false);
-  const [message, setMessage] = useState('');
+  const [itemToDelete, setItemToDelete] = useState(null);
+
+  const [successMessage, setSuccessMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   async function fetchPantry() {
     try {
@@ -31,29 +35,62 @@ export default function Pantry() {
 
   const handleAddItem = async (e) => {
     e.preventDefault();
-    if (!newItemName || !newItemDate) return;
+
+    const ingredientName = newItemName.trim();
+    if (!ingredientName || !newItemDate) {
+      setErrorMessage('Please enter an item name and expiry date.');
+      return;
+    }
 
     setIsAdding(true);
-    setMessage('');
+    setSuccessMessage('');
+    setErrorMessage('');
 
     try {
       await apiFetch('/api/pantry', {
         method: 'POST',
-        body: JSON.stringify({ ingredient_name: newItemName, expiry_date: newItemDate })
+        body: JSON.stringify({ ingredient_name: ingredientName, expiry_date: newItemDate })
       });
       
-      setMessage('Item added successfully!');
+      setSuccessMessage(`${ingredientName} added to your pantry!`);
+
       setNewItemName('');
       setNewItemDate('');
-      fetchPantry();
-      setTimeout(() => setMessage(''), 3000);
+
+      await fetchPantry();
+
+      setTimeout(() => setSuccessMessage(''), 3000);
     } catch (err) {
       console.error("Error adding item:", err);
-      setMessage('Failed to add item.');
+      setErrorMessage('Failed to add item. Please try again.');
     } finally {
       setIsAdding(false);
     }
   };
+
+  const handleDeleteItem = async (id) => {
+    setSuccessMessage('');
+    setErrorMessage('');
+
+    try {
+      await apiFetch(`/api/pantry/${id}`, {
+        method: 'DELETE'
+      });
+
+      setItems((currentItems) =>
+        currentItems.filter((item) => item.id !== id)
+      );
+
+      setSuccessMessage('Item removed successfully!');
+      setItemToDelete(null);
+      setTimeout(() => setSuccessMessage(''), 3000);
+
+    } catch (err) {
+      console.error('Error deleting pantry item:', err);
+      setErrorMessage('Failed to delete item. Please try again.');
+      setItemToDelete(null);
+    }
+  }
 
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading pantry...</p>;
 
@@ -73,7 +110,28 @@ export default function Pantry() {
         <span style={{ fontSize: '20px' }}>➡️</span>
       </div>
 
-      {message && <p style={{ color: message.includes('Failed') ? 'var(--berry-600)' : 'var(--olive-600)', fontWeight: 'bold', marginBottom: '15px' }}>{message}</p>}
+      {successMessage && (
+        <p
+          role="status"
+          style={{
+            color: 'var(--olive-600)', fontWeight: 'bold', fontSize: '14px', marginBottom: '15px'
+          }}
+        >
+          ✓ {successMessage}
+        </p>
+      )}
+
+      {errorMessage && (
+        <p
+          role="alert"
+          style={{
+            color: 'var(--berry-600)', fontWeight: 'bold', fontSize: '14px', marginBottom: '15px'
+          }}
+        >
+          {errorMessage}
+        </p>
+      )}
+
 
       <div className="card" style={{ marginBottom: '30px' }}>
         <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', marginBottom: '15px' }}>Add new item</h3>
@@ -135,18 +193,37 @@ export default function Pantry() {
                         </div>
                     </div>
 
-                    {diffDays < 0 ? (
-                        <span className="tag-expired">Expired</span>
-                    ) : diffDays <= 2 ? (
-                        <span className="tag-use-soon">⚠️ Use soon</span>
-                    ) : (
-                        <span className="tag-fresh">✅ Fresh</span>
-                    )}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      {diffDays < 0 ? (
+                          <span className="tag-expired">Expired</span>
+                      ) : diffDays <= 2 ? (
+                          <span className="tag-use-soon">⚠️ Use soon</span>
+                      ) : (
+                          <span className="tag-fresh">✅ Fresh</span>
+                      )}
+
+                      <button
+                        type='button'
+                        onClick={() => setItemToDelete(item)}
+                        title="Remove from pantry"
+                        aria-label={`Remove ${item.ingredient_name} from pantry`}
+                        
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', padding: '5px' }}
+                      >
+                        🗑️
+                      </button>
                 </div>
+              </div>
             );
           })}
         </div>
       )}
+
+      <DeleteItemModal
+        item={itemToDelete}
+        onClose={() => setItemToDelete(null)}
+        onConfirm={() => handleDeleteItem(itemToDelete.id)}
+      />
 
       <TabBar />
     </div>

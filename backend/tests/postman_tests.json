@@ -178,7 +178,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"ingredient_name\":\"Milk\",\"expiry_date\":\"2024-11-20\"}"
+          "raw": "{\"ingredient_name\":\"Milk\",\"expiry_date\":\"2026-11-30\"}"
         },
         "url": { "raw": "{{baseUrl}}/api/pantry", "host": ["{{baseUrl}}"], "path": ["api", "pantry"] }
       },
@@ -289,6 +289,32 @@
       },
       "event": [
         { "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "15. Delete Pantry Item (Locked)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/pantry/4",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pantry", "4"]
+        }
+      },
+      "event": [
+        { "listen": "test", 
+          "script": { 
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Success message returned', () => {",
+              "  pm.expect(data.message).to.eql('Item deleted successfully');",
+              "});"
+            ], 
+            "type": "text/javascript" } }
       ]
     }
   ]

@@ -98,3 +98,22 @@ export const getEatMeFirstRecipes = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// Delete pantry item
+export const deletePantryItem = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user_id = req.user.id; 
+
+    const { error } = await supabase
+      .from('pantry')
+      .delete()
+      .eq('id', id)
+      .eq('user_id', user_id);
+
+    if (error) throw error;
+    res.json({ message: "Item deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
