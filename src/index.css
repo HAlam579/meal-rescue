@@ -1,28 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Modak&family=Nunito:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Modak&family=Nunito:wght@400;600;700&display=swap");
 
 :root {
   /* Core Palette */
-  --terracotta-500: #E56A4A; 
-  --aubergine-900: #3A1D4A;
-  --oat-100: #F3E9DC;
-  --oat-50: #FFF9F2;
-  --olive-600: #6B7A3A;
-  --saffron-500: #E8BA4C;
-  --lime-500: #87E34A;
+  --terracotta-500: #e56a4a;
+  --aubergine-900: #3a1d4a;
+  --oat-100: #f3e9dc;
+  --oat-50: #fff9f2;
+  --olive-600: #6b7a3a;
+  --saffron-500: #e8ba4c;
+  --lime-500: #87e34a;
 
   /* Supporting Tones */
-  --terracotta-700: #B24E2C;
-  --terracotta-100: #FBE3DC;
-  --aubergine-700: #5B3C6E;
-  --aubergine-100: #EDE5F2;
-  --saffron-700: #A58A6A;
-  --berry-600: #B3263E;
-  --oat-300: #E6D3C2;
-  
+  --terracotta-700: #b24e2c;
+  --terracotta-100: #fbe3dc;
+  --aubergine-700: #5b3c6e;
+  --aubergine-100: #ede5f2;
+  --saffron-700: #a58a6a;
+  --berry-600: #b3263e;
+  --oat-300: #e6d3c2;
+
   /* Fonts */
-  --font-display: 'Modak', cursive;
-  --font-heading: 'Fredoka One', cursive;
-  --font-body: 'Nunito', sans-serif;
+  --font-display: "Modak", cursive;
+  --font-heading: "Fredoka One", cursive;
+  --font-body: "Nunito", sans-serif;
 }
 
 * {
@@ -38,7 +38,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-heading);
   font-weight: normal;
 }
@@ -49,7 +51,7 @@ h1, h2, h3 {
 .btn-primary {
   background-color: var(--terracotta-700);
   color: var(--oat-50);
-  border: 1px solid var(--aubergine-900); 
+  border: 1px solid var(--aubergine-900);
   border-radius: 30px;
   padding: 15px 24px;
   font-family: var(--font-heading);
@@ -86,7 +88,7 @@ h1, h2, h3 {
 
 /* Expiry Tags */
 .tag-fresh {
-  background-color: #EAF2D7;
+  background-color: #eaf2d7;
   color: var(--olive-600);
   padding: 6px 12px;
   border-radius: 20px;
@@ -95,7 +97,7 @@ h1, h2, h3 {
 }
 
 .tag-use-soon {
-  background-color: #FCF1D5;
+  background-color: #fcf1d5;
   color: var(--saffron-700);
   padding: 6px 12px;
   border-radius: 20px;
@@ -104,7 +106,7 @@ h1, h2, h3 {
 }
 
 .tag-expired {
-  background-color: #F9D7DE;
+  background-color: #f9d7de;
   color: var(--berry-600);
   padding: 6px 12px;
   border-radius: 20px;
@@ -119,4 +121,28 @@ h1, h2, h3 {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Accessibility and reading preferences */
+
+:root {
+  --reading-scale: 1;
+}
+
+/* Scale the main text throughout the app */
+body {
+  font-size: calc(16px * var(--reading-scale, 1));
+}
+
+/* Keep headings larger than body text */
+h1 {
+  font-size: calc(2rem * var(--reading-scale, 1)) !important;
+}
+
+h2 {
+  font-size: calc(1.5rem * var(--reading-scale, 1)) !important;
+}
+
+h3 {
+  font-size: calc(1.17rem * var(--reading-scale, 1)) !important;
 }

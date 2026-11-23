@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
 import TabBar from '../components/TabBar';
+import AccessibilityModal from '../components/AccessibilityModal';
 
 const EMOJIS = ['🍳', '🥗', '🍝', '🍱', '🥑', '🍎', '🍕', '🥘', '🧑‍🍳', '👩‍🍳'];
 
@@ -13,10 +14,14 @@ export default function Profile() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
 
+  const [showAccessibility, setShowAccessibility] = useState(false);
+
   useEffect(() => {
     async function loadProfile() {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
+
+      if (!user) return;
 
       const { data } = await supabase
         .from('profiles')
@@ -90,6 +95,15 @@ export default function Profile() {
             <p style={{ fontWeight: 'bold', marginBottom: '10px' }}>Food Preferences</p>
             <p style={{ fontSize: '14px', color: 'var(--aubergine-700)' }}>Halal, Vegetarian (Coming soon)</p>
           </div>
+
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setShowAccessibility(true)}
+            style={{ width: '100%', marginTop: '20px' }}
+          >
+            ⚙️ Accessibility & Reading Preferences
+          </button>
         </div>
       ) : (
 
@@ -112,7 +126,9 @@ export default function Profile() {
               {EMOJIS.map(emoji => (
                 <button
                   key={emoji}
+                  type='button'
                   onClick={() => setAvatarEmoji(emoji)}
+                  aria-pressed={avatarEmoji === emoji}
                   style={{
                     fontSize: '28px',
                     padding: '10px',
@@ -143,6 +159,11 @@ export default function Profile() {
           Sign Out
         </button>
       </div>
+
+      <AccessibilityModal
+        isOpen={showAccessibility}
+        onClose={() => setShowAccessibility(false)}
+      />
 
       <TabBar />
     </div>
