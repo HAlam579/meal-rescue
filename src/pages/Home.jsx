@@ -147,7 +147,7 @@ export default function Home() {
 
         // Get recipes
         const recipeData = await apiFetch('/api/recipes');
-        setRecipes(recipeData.slice(0, 4)); 
+        setRecipes(recipeData.slice(0, 6)); 
 
       } catch (err) {
         console.error("Error loading dashboard:", err);
@@ -161,7 +161,7 @@ export default function Home() {
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</p>;
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px' }}>
+    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div>
@@ -209,7 +209,7 @@ export default function Home() {
         
         <form
           onSubmit={handleQuickAdd}
-          style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
+          style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '600px' }}
         >
         <input 
           type="text" 
@@ -337,9 +337,15 @@ export default function Home() {
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
           <h3 style={{ fontSize: '18px' }}>Cook now</h3>
+          <span
+            onClick={() => navigate('/recipes')}
+            style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer'}}
+            >
+              See all →
+            </span>
         </div>
         
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px' }}>
           {recipes.map(recipe => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}

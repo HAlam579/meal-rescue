@@ -42,7 +42,7 @@ export default function Fridge() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
+    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Fridge Matcher</h1>

@@ -61,7 +61,7 @@ export default function Recipes() {
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading recipes...</p>;
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
+    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
       
       <div style={{ marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Recipes</h1>
@@ -124,7 +124,7 @@ export default function Recipes() {
           <p style={{ fontSize: '14px', color: 'var(--aubergine-700)' }}>Try a different search or filter.</p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px' }}>
           {filteredRecipes.map(recipe => (
             <RecipeCard key={recipe.id || recipe.name} recipe={recipe} />
           ))}

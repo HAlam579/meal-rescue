@@ -58,7 +58,7 @@ export default function Profile() {
   if (!user) return <p>Loading...</p>;
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px' }}>
+    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
       
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
