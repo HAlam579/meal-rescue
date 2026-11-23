@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import DeleteItemModal from '../components/DeleteItemModal';
+import ScannerModal from '../components/ScannerModal';
 
 export default function Pantry() {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export default function Pantry() {
   const [newItemDate, setNewItemDate] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
+  const [showScanner, setShowScanner] = useState(false);
 
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -68,29 +70,81 @@ export default function Pantry() {
     }
   };
 
-  const handleDeleteItem = async (id) => {
+  const handleScanComplete = async (scannedItems) => {
+    setIsAdding(true);
     setSuccessMessage('');
     setErrorMessage('');
 
-    try {
-      await apiFetch(`/api/pantry/${id}`, {
-        method: 'DELETE'
-      });
+    let addedCount = 0;
 
-      setItems((currentItems) =>
-        currentItems.filter((item) => item.id !== id)
+    try {
+      for (const item of scannedItems) {
+        const defaultExpiry = new Date();
+        defaultExpiry.setDate(defaultExpiry.getDate() + 5);
+
+        const year = defaultExpiry.getFullYear();
+        const month = String(defaultExpiry.getMonth() + 1).padStart(2, '0');
+        const day = String(defaultExpiry.getDate()).padStart(2, '0');
+
+        const dateString = `${year}-${month}-${day}`;
+
+        await apiFetch('/api/pantry', {
+          method: 'POST',
+          body: JSON.stringify({
+            ingredient_name: item,
+            expiry_date: dateString
+          })
+        });
+
+        addedCount++;
+      }
+
+      await fetchPantry();
+
+      setSuccessMessage(
+        `${addedCount} scanned items added to your pantry!`
       );
 
-      setSuccessMessage('Item removed successfully!');
-      setItemToDelete(null);
+      setShowScanner(false);
       setTimeout(() => setSuccessMessage(''), 3000);
+      } catch (err) {
+        console.error('Error adding scanned items:', err);
 
-    } catch (err) {
-      console.error('Error deleting pantry item:', err);
-      setErrorMessage('Failed to delete item. Please try again.');
-      setItemToDelete(null);
+        setErrorMessage(
+          addedCount > 0
+            ? `${addedCount} of ${scannedItems.length} items were added. Some items could not be saved.`
+            : 'Failed to add scanned items. Please try again.'
+        );
+
+        setShowScanner(false);
+      } finally {
+        setIsAdding(false);
+      }
+    };
+
+    const handleDeleteItem = async (id) => {
+      setSuccessMessage('');
+      setErrorMessage('');
+
+      try {
+        await apiFetch(`/api/pantry/${id}`, {
+          method: 'DELETE'
+        });
+
+        setItems((currentItems) =>
+          currentItems.filter((item) => item.id !== id)
+        );
+
+        setSuccessMessage('Item removed successfully!');
+        setItemToDelete(null);
+        setTimeout(() => setSuccessMessage(''), 3000);
+
+      } catch (err) {
+        console.error('Error deleting pantry item:', err);
+        setErrorMessage('Failed to delete item. Please try again.');
+        setItemToDelete(null);
+      }
     }
-  }
 
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading pantry...</p>;
 
@@ -134,7 +188,22 @@ export default function Pantry() {
 
 
       <div className="card" style={{ marginBottom: '30px' }}>
-        <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', marginBottom: '15px' }}>Add new item</h3>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+        
+          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', margin: 0 }}>Add new item</h3>
+
+          <button type='button'
+          onClick={() => setShowScanner(true)}
+          title="Scan a receipt"
+          aria-label="Scan a receipt"
+          style={{
+            background: 'var(--aubergine-100)', border: 'none', borderRadius: '10px',
+            padding: '8px 12px', fontSize: '20px', cursor: 'pointer'
+          }}>
+            📷
+          </button>
+        </div>
+        
         <form onSubmit={handleAddItem} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <input 
             type="text" 
@@ -224,6 +293,13 @@ export default function Pantry() {
         onClose={() => setItemToDelete(null)}
         onConfirm={() => handleDeleteItem(itemToDelete.id)}
       />
+
+      {showScanner && (
+        <ScannerModal
+          onClose={() => setShowScanner(false)}
+          onScanComplete={handleScanComplete}
+        />
+      )}
 
       <TabBar />
     </div>
