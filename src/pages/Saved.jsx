@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
+import ProfileButton from '../components/ProfileButton';
 
 export default function Saved() {
   const [favourites, setFavourites] = useState([]);
@@ -10,7 +11,7 @@ export default function Saved() {
   useEffect(() => {
     async function fetchFavourites() {
       try {
-        const data = await apiFetch('/api/interactions/favourites/me');
+        const data = await apiFetch('/api/interactions/favourites');
         setFavourites(data);
       } catch (err) {
         console.error("Error fetching favourites:", err);
@@ -28,6 +29,7 @@ export default function Saved() {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Saved Recipes</h1>
+        <ProfileButton />
       </div>
 
       {favourites.length === 0 ? (

@@ -4,6 +4,7 @@ import { supabase } from '../supabaseClient';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
+import ProfileButton from '../components/ProfileButton';
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -64,7 +65,6 @@ function getExpiryMessage(days) {
 export default function Home() {
   const navigate = useNavigate();
   const [userName, setUserName] = useState('there');
-  const [userAvatar, setUserAvatar] = useState('🍳');
   const [expiringItems, setExpiringItems] = useState([]);
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -134,7 +134,6 @@ export default function Home() {
 
           if (profile) {
             if (profile.display_name) setUserName(profile.display_name);
-            if (profile.avatar_emoji) setUserAvatar(profile.avatar_emoji);
           } else if (user?.email) {
             const name = user.email.split('@')[0];
             setUserName(name.charAt(0).toUpperCase() + name.slice(1));
@@ -169,32 +168,7 @@ export default function Home() {
           <h2 style={{ fontFamily: 'var(--font-heading)', textTransform: 'capitalize', fontSize: '24px' }}>{userName}</h2>
         </div>
 
-        <button
-          onClick={() => navigate('/profile')}
-          aria-label="View your profile"
-          style={{
-            display: 'flex', flexDirection: 'column',
-            alignItems: 'center', gap: '3px', background: 'none', border: 'none',
-            cursor: 'pointer', padding: '4px'
-          }}>
-
-          <div style={{
-            width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--aubergine-100)',
-            display: 'flex', justifyContent: 'center', alignItems: 'center',
-            fontSize: '25px', border: '2px solid var(--aubergine-900)'
-          }}>
-            {userAvatar}
-
-          </div>
-
-          <span style={{
-            fontSize: '12px',
-            fontWeight: 'bold',
-            color: 'var(--aubergine-900)'
-          }}>
-            Profile
-          </span>
-        </button>
+        <ProfileButton />
 
       </div>
 

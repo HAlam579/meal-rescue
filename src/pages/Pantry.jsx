@@ -1,10 +1,10 @@
-
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import DeleteItemModal from '../components/DeleteItemModal';
 import ScannerModal from '../components/ScannerModal';
+import ProfileButton from '../components/ProfileButton';
 
 export default function Pantry() {
   const navigate = useNavigate();
@@ -153,7 +153,7 @@ export default function Pantry() {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>My Pantry</h1>
-        <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>✕</button>
+        <ProfileButton />
       </div>
 
       <div className="card" onClick={() => navigate('/fridge')} style={{ marginBottom: '20px', backgroundColor: 'var(--aubergine-100)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

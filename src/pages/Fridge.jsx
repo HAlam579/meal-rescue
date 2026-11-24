@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
+import ProfileButton from '../components/ProfileButton';
 
 const COMMON_INGREDIENTS = [
   'Eggs', 'Spinach', 'Chicken', 'Rice', 'Pasta', 'Tomatoes',
@@ -46,7 +47,7 @@ export default function Fridge() {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Fridge Matcher</h1>
-        <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}>✕</button>
+        <ProfileButton />
       </div>
 
       <p style={{ color: 'var(--aubergine-700)', marginBottom: '20px', fontSize: '14px' }}>
