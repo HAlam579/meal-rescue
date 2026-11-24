@@ -1,3 +1,4 @@
+import { supabase } from '../supabaseClient';
 import { useState, useEffect } from 'react';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
@@ -5,30 +6,46 @@ import RecipeCard from '../components/RecipeCard';
 import AddRecipeModal from '../components/AddRecipeModal';
 import ImportSocialModal from '../components/ImportSocialModal';
 
-const DIETARY_FILTERS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'high-protein', 'quick'];
+const DIETARY_FILTERS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'high-protein'];
+
+const SORT_OPTIONS = ['quick']
 
 export default function Recipes() {
   const [recipes, setRecipes] = useState([]);
   const [filteredRecipes, setFilteredRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('');
+  const [activeFilters, setActiveFilters] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
 
   useEffect(() => {
-    async function fetchRecipes() {
+    async function fetchRecipesAndProfile() {
       try {
         const data = await apiFetch('/api/recipes');
         setRecipes(data);
-        setFilteredRecipes(data);
+
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const { data: profile, error } = await supabase
+            .from('profiles')
+            .select('dietary_preferences')
+            .eq('id', user.id)
+            .single();
+
+          if (error) throw error;
+
+          if (profile?.dietary_preferences?.length > 0) {
+            setActiveFilters(profile.dietary_preferences);
+          }
+        }
       } catch (err) {
         console.error("Error fetching recipes:", err);
       } finally {
         setLoading(false);
       }
     }
-    fetchRecipes();
+    fetchRecipesAndProfile();
   }, []);
 
   // Handle search and filtering 
@@ -36,9 +53,15 @@ export default function Recipes() {
     let result = recipes;
 
     // Dietary tag
-    if (activeFilter) {
+    const selectedDietaryFilters = activeFilters.filter(
+      filter => DIETARY_FILTERS.includes(filter)
+    );
+
+    if (selectedDietaryFilters.length > 0) {
       result = result.filter(recipe =>
-        recipe.dietary_tags?.includes(activeFilter)
+        selectedDietaryFilters.every(filter =>
+          recipe.dietary_tags?.includes(filter)
+        )
       );
     }
 
@@ -51,12 +74,22 @@ export default function Recipes() {
       );
     }
 
-    if (activeFilter === 'quick') {
-      result = [...result].sort((a, b) => a.time_minutes - b.time_minutes);
+    if (activeFilters.includes('quick')) {
+      result = [...result].sort(
+        (a, b) => (a.time_minutes ?? Infinity) - (b.time_minutes ?? Infinity)
+      );
     }
 
     setFilteredRecipes(result);
-  }, [searchQuery, activeFilter, recipes]);
+  }, [searchQuery, activeFilters, recipes]);
+
+  const toggleFilter = (filter) => {
+    setActiveFilters(prev =>
+      prev.includes(filter)
+        ? prev.filter(f => f !== filter)
+        : [...prev, filter]
+    );
+  };
 
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading recipes...</p>;
 
@@ -81,13 +114,13 @@ export default function Recipes() {
 
       <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '10px', marginBottom: '20px', scrollbarWidth: 'none' }}>
         <button
-          onClick={() => setActiveFilter('')}
+          onClick={() => { setActiveFilters([]); setSearchQuery('');}}
           style={{
             padding: '8px 12px',
             borderRadius: '20px',
             border: '1px solid var(--aubergine-900)',
-            backgroundColor: activeFilter === '' ? 'var(--aubergine-900)' : 'transparent',
-            color: activeFilter === '' ? 'white' : 'var(--aubergine-900)',
+            backgroundColor: activeFilters.length === 0 ? 'var(--aubergine-900)' : 'transparent',
+            color: activeFilters.length === 0 ? 'white' : 'var(--aubergine-900)',
             fontWeight: 'bold',
             whiteSpace: 'nowrap',
             cursor: 'pointer'
@@ -98,13 +131,13 @@ export default function Recipes() {
         {DIETARY_FILTERS.map(filter => (
           <button
             key={filter}
-            onClick={() => setActiveFilter(filter)}
+            onClick={() => toggleFilter(filter)}
             style={{
               padding: '8px 16px',
               borderRadius: '20px',
               border: '1px solid var(--aubergine-900)',
-              backgroundColor: activeFilter === filter ? 'var(--aubergine-900)' : 'transparent',
-              color: activeFilter === filter ? 'white' : 'var(--aubergine-900)',
+              backgroundColor: activeFilters.includes(filter) ? 'var(--aubergine-900)' : 'transparent',
+              color: activeFilters.includes(filter) ? 'white' : 'var(--aubergine-900)',
               fontWeight: 'bold',
               textTransform: 'capitalize',
               whiteSpace: 'nowrap',
@@ -112,6 +145,30 @@ export default function Recipes() {
             }}
           >
             {filter}
+          </button>
+        ))}
+
+        {SORT_OPTIONS.map(filter => (
+          <button
+            key={filter}
+            onClick={() => toggleFilter(filter)}
+            style={{
+              padding: '8px 16px',
+              borderRadius: '20px',
+              border: '1px solid var(--aubergine-900)',
+              backgroundColor: activeFilters.includes(filter)
+                ? 'var(--aubergine-900)'
+                : 'transparent',
+              color: activeFilters.includes(filter)
+                ? 'white'
+                : 'var(--aubergine-900)',
+              fontWeight: 'bold',
+              textTransform: 'capitalize',
+              whiteSpace: 'nowrap',
+              cursor: 'pointer'
+            }}
+          >
+            {filter === 'quick' ? 'Quickest First' : filter}
           </button>
         ))}
       </div>
@@ -164,7 +221,7 @@ export default function Recipes() {
           onRecipeAdded={(newRecipe) => {
             setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
             setSearchQuery('');
-            setActiveFilter('');
+            setActiveFilters([]);
           }}
         />
       )}
@@ -176,7 +233,7 @@ export default function Recipes() {
           onRecipeImported={(newRecipe) => {
             setRecipes(prevRecipes => [newRecipe, ...prevRecipes]);
             setSearchQuery('');
-            setActiveFilter('');
+            setActiveFilters([]);
           }}
         />
       )}
