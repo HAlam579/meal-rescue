@@ -6,12 +6,14 @@ export const toggleFavourite = async (req, res) => {
     const { recipe_id } = req.body;
     const user_id = req.user.id; // User ID from token
 
-    const { data: existing } = await supabase
+    const { data: existing, error: findError } = await supabase
       .from("favourites")
       .select("*")
       .eq("user_id", user_id)
       .eq("recipe_id", recipe_id)
       .maybeSingle();
+
+    if (findError) throw findError;
 
     if (existing) {
       await supabase.from("favourites").delete().eq("id", existing.id);
