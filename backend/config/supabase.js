@@ -1,6 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://mpuqglzynijcgibayluf.supabase.co';
-const supabaseKey = 'sb_publishable_xDTZbK_4P4ZPQYTqwxL-8g_wT3kzqQp';
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error('Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY in environment');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseKey);

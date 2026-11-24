@@ -7,8 +7,8 @@
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
-    { "key": "supabaseUrl", "value": "https://mpuqglzynijcgibayluf.supabase.co", "type": "string" },
-    { "key": "supabaseKey", "value": "sb_publishable_xDTZbK_4P4ZPQYTqwxL-8g_wT3kzqQp", "type": "string" },
+    { "key": "supabaseUrl", "value": "", "type": "string" },
+    { "key": "supabaseKey", "value": "", "type": "string" },
     { "key": "accessToken", "value": "", "type": "string" }
   ],
   "item": [
