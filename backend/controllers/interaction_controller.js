@@ -53,42 +53,52 @@ export const getUserFavourites = async (req, res) => {
 export const rateRecipe = async (req, res) => {
   try {
     const { recipe_id, rating } = req.body;
+
+    if (
+      rating !== 0 &&
+      (!Number.isInteger(rating) || rating < 1 || rating > 5)
+    ) {
+      return res.status(400).json({
+        error: "Rating must be an integer between 1 and 5, or 0 to remove",
+      });
+    }
+
     const user_id = req.user.id; // User ID from token
 
     if (rating === 0) {
       const { error } = await supabase
-        .from('ratings')
+        .from("ratings")
         .delete()
-        .eq('user_id', user_id)
-        .eq('recipe_id', recipe_id);
-      
+        .eq("user_id", user_id)
+        .eq("recipe_id", recipe_id);
+
       if (error) throw error;
       return res.json({ message: "Rating removed" });
     }
 
-    // Check if it exists 
+    // Check if it exists
     const { data: existing } = await supabase
-      .from('ratings')
-      .select('id')
-      .eq('user_id', user_id)
-      .eq('recipe_id', recipe_id)
+      .from("ratings")
+      .select("id")
+      .eq("user_id", user_id)
+      .eq("recipe_id", recipe_id)
       .maybeSingle();
 
     if (existing) {
       const { data, error } = await supabase
-        .from('ratings')
+        .from("ratings")
         .update({ rating })
-        .eq('id', existing.id)
+        .eq("id", existing.id)
         .select();
-      
+
       if (error) throw error;
       return res.json({ message: "Rating updated", rating: data[0] });
     } else {
       const { data, error } = await supabase
-        .from('ratings')
+        .from("ratings")
         .insert([{ user_id, recipe_id, rating }])
         .select();
-      
+
       if (error) throw error;
       return res.json({ message: "Rating saved", rating: data[0] });
     }
@@ -102,12 +112,12 @@ export const rateRecipe = async (req, res) => {
 export const getRecipeRating = async (req, res) => {
   try {
     const { recipeId } = req.params;
-    
+
     // Fetch all ratings for this recipe
     const { data, error } = await supabase
-      .from('ratings')
-      .select('rating')
-      .eq('recipe_id', recipeId);
+      .from("ratings")
+      .select("rating")
+      .eq("recipe_id", recipeId);
 
     if (error) throw error;
 
