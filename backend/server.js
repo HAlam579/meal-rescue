@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import 'dotenv/config';
 import recipeRoutes from './routes/recipe_route.js';
 import pantryRoutes from './routes/pantry_route.js';
 import interactionRoutes from './routes/interaction_route.js';
