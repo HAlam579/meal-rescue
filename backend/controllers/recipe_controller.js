@@ -3,7 +3,10 @@ import { supabase } from "../config/supabase.js";
 // GET all recipes
 export const getAllRecipes = async (req, res) => {
   try {
-    let query = supabase.from("recipes").select("*").order("id", { ascending: false });
+    let query = supabase
+      .from("recipes")
+      .select("*")
+      .order("id", { ascending: false });
 
     // 1. Filter by dietary tag
     if (req.query.dietary) {
@@ -47,13 +50,25 @@ export const getRecipeById = async (req, res) => {
 // POST a new recipe
 export const createRecipe = async (req, res) => {
   try {
+    if (
+      !req.body.name ||
+      typeof req.body.name !== "string" ||
+      !req.body.name.trim() ||
+      !Array.isArray(req.body.ingredients) ||
+      req.body.ingredients.length === 0
+    ) {
+      return res.status(400).json({
+        error: "Recipe name and at least one ingredient are required",
+      });
+    }
+
     const user_id = req.user.id; // User ID from token
 
     // Add to recipe data
     const recipeData = {
       ...req.body,
-      created_by: user_id
-    }
+      created_by: user_id,
+    };
 
     const { data, error } = await supabase
       .from("recipes")
@@ -73,13 +88,13 @@ export const getRecipesByIngredients = async (req, res) => {
     const { ingredients } = req.query;
 
     if (!ingredients) {
-      return res
-        .status(400)
-        .json({ error: "Please provide ingredients" });
+      return res.status(400).json({ error: "Please provide ingredients" });
     }
 
     // Convert comma-separated string to array
-    const ingredientArray = ingredients.split(",").map((item) => item.trim().toLowerCase());
+    const ingredientArray = ingredients
+      .split(",")
+      .map((item) => item.trim().toLowerCase());
 
     // Fetch all recipes
     const { data: recipes, error } = await supabase.from("recipes").select("*");
@@ -87,21 +102,23 @@ export const getRecipesByIngredients = async (req, res) => {
 
     // Filter recipes that contain at least one of the user's ingredients
     const matchedRecipes = recipes.filter((recipe) => {
-      return recipe.ingredients.some(recipeIngredient => {
+      return recipe.ingredients.some((recipeIngredient) => {
         const lowerRecipeIng = recipeIngredient.toLowerCase();
 
         // Check if any of the user's ingredients are included in the recipe ingredient
-        return ingredientArray.some(userIng => lowerRecipeIng.includes(userIng));
+        return ingredientArray.some((userIng) =>
+          lowerRecipeIng.includes(userIng),
+        );
       });
     });
 
     // Sort by most matches (so recipes using more of their ingredients appear first)
     const sortedRecipes = matchedRecipes.sort((a, b) => {
       const aMatches = a.ingredients.filter((ing) =>
-        ingredientArray.some(userIng => ing.toLowerCase().includes(userIng))
+        ingredientArray.some((userIng) => ing.toLowerCase().includes(userIng)),
       ).length;
       const bMatches = b.ingredients.filter((ing) =>
-        ingredientArray.some(userIng => ing.toLowerCase().includes(userIng)),
+        ingredientArray.some((userIng) => ing.toLowerCase().includes(userIng)),
       ).length;
 
       return bMatches - aMatches;
@@ -143,12 +160,12 @@ export const importSocialMediaRecipe = async (req, res) => {
       servings: 2,
       image_url:
         "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
-      created_by: req.user.id
+      created_by: req.user.id,
     };
 
     // Save to DB
     const { data, error } = await supabase
-      .from('recipes')
+      .from("recipes")
       .insert([mockRecipe])
       .select();
 
