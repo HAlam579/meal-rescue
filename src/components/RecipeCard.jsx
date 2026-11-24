@@ -10,7 +10,7 @@ export default function RecipeCard({ recipe }) {
   useEffect(() => {
     async function checkFavourite() {
       try {
-        const favourites = await apiFetch('/api/interactions/favourites/me');
+        const favourites = await apiFetch('/api/interactions/favourites');
 
         const isFav = favourites.some(fav => fav.id === recipe.id);
         setIsFavourited(isFav);

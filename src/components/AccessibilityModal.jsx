@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAccessibility } from '../context/AccessibilityContext';
 
 const BACKGROUND_OPTIONS = [
@@ -17,26 +17,50 @@ export default function AccessibilityModal({ isOpen, onClose }) {
         resetPreferences
     } = useAccessibility();
 
-    // Close the modal when Escape is pressed
-    useEffect(() => {
-        if (!isOpen) return;
+    const originalPreferences = useRef(null);
 
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
+    useEffect(() => {
+        if (!isOpen) {
+            originalPreferences.current = { ...preferences };
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
 
         const handleKeyDown = (e) => {
-            if (e.key === 'Escape') {
-                onClose();
+            if (e.key === 'Escape' && isOpen) {
+                handleCancel();
             }
         };
 
-        document.addEventListener('keydown', handleKeyDown);
+        if (isOpen) {
+            document.addEventListener('keydown', handleKeyDown);
+        }
 
         return () => {
-            document.body.style.overflow = previousOverflow;
             document.removeEventListener('keydown', handleKeyDown);
+            document.body.style.overflow = '';
         };
-    }, [isOpen, onClose]);
+    }, [isOpen]);
+
+    const handleCancel = () => {
+        if (originalPreferences.current) {
+            if (originalPreferences.current.backgroundColour) {
+                updatePreference('backgroundColour', originalPreferences.current.backgroundColour);
+            }
+            if (originalPreferences.current.textColour) {
+                updatePreference('textColour', originalPreferences.current.textColour);
+            }
+            if (originalPreferences.current.textSize) {
+                updatePreference('textSize', originalPreferences.current.textSize);
+            }
+        }
+        onClose();
+    };
+
+    const handleDone = () => {
+        onClose();
+    };
 
     if (!isOpen) return null;
 
@@ -54,7 +78,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
 
     return (
         <div
-            onClick={onClose}
+            onClick={handleCancel}
             style={{
                 position: 'fixed',
                 inset: 0,
@@ -105,8 +129,8 @@ export default function AccessibilityModal({ isOpen, onClose }) {
 
                     <button
                         type="button"
-                        onClick={onClose}
-                        aria-label="Close accessibility settings"
+                        onClick={handleCancel}
+                        aria-label="Discard changes and close"
                         style={{
                             background: 'none',
                             border: 'none',
@@ -178,7 +202,6 @@ export default function AccessibilityModal({ isOpen, onClose }) {
                         )}
                     </select>
                 </div>
-
 
                 {/* Background Colour */}
                 <div style={{ marginBottom: '25px' }}>

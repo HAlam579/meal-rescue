@@ -263,9 +263,9 @@
         "method": "GET",
         "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
         "url": {
-          "raw": "{{baseUrl}}/api/interactions/favourites/me",
+          "raw": "{{baseUrl}}/api/interactions/favourites",
           "host": ["{{baseUrl}}"],
-          "path": ["api", "interactions", "favourites", "me"]
+          "path": ["api", "interactions", "favourites"]
         }
       },
       "event": [
