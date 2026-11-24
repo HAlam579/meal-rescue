@@ -4,6 +4,23 @@ import { supabase } from "../config/supabase.js";
 export const addPantryItem = async (req, res) => {
   try {
     const { ingredient_name, expiry_date } = req.body;
+
+    if (
+      !ingredient_name ||
+      typeof ingredient_name !== "string" ||
+      !ingredient_name.trim()
+    ) {
+      return res.status(400).json({
+        error: "Ingredient name is required",
+      });
+    }
+
+    if (!expiry_date) {
+      return res.status(400).json({
+        error: "Expiry date is required",
+      });
+    }
+
     const user_id = req.user.id; // User ID from token
 
     const { data, error } = await supabase
@@ -38,7 +55,7 @@ export const getPantryItems = async (req, res) => {
 // "Eat Me First" Expiration Reminder Logic
 export const getEatMeFirstRecipes = async (req, res) => {
   try {
-    const user_id = req.user.id; 
+    const user_id = req.user.id;
 
     // Calculate the date 3 days from today
     const today = new Date();
@@ -103,13 +120,13 @@ export const getEatMeFirstRecipes = async (req, res) => {
 export const deletePantryItem = async (req, res) => {
   try {
     const { id } = req.params;
-    const user_id = req.user.id; 
+    const user_id = req.user.id;
 
     const { error } = await supabase
-      .from('pantry')
+      .from("pantry")
       .delete()
-      .eq('id', id)
-      .eq('user_id', user_id);
+      .eq("id", id)
+      .eq("user_id", user_id);
 
     if (error) throw error;
     res.json({ message: "Item deleted successfully" });
