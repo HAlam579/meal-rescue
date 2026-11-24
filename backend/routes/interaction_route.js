@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Favourites - protected
 router.post('/favourites/toggle', requireAuth, toggleFavourite);
-router.get('/favourites/:userId', requireAuth, getUserFavourites);
+router.get('/favourites', requireAuth, getUserFavourites);
 
 // Ratings - view is public
 router.post('/ratings', requireAuth, rateRecipe);

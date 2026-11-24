@@ -11,7 +11,7 @@ export const toggleFavourite = async (req, res) => {
       .select("*")
       .eq("user_id", user_id)
       .eq("recipe_id", recipe_id)
-      .single();
+      .maybeSingle();
 
     if (existing) {
       await supabase.from("favourites").delete().eq("id", existing.id);
