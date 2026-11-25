@@ -15,7 +15,7 @@ VALUES
 (
     1,
     'Spinach and Feta Omelette',
-    ARRAY['Eggs', 'Spinach', 'Feta Cheese', 'Olive Oil']::text[],
+    ARRAY['Eggs', 'Spinach', 'Feta Cheese', 'Olive Oil', 'Salt','Black Pepper']::text[],
     ARRAY['vegetarian', 'gluten-free', 'halal']::text[],
     '1. Whisk the eggs in a small bowl and season with a pinch of salt and pepper.
 2. Heat olive oil in a non-stick pan over medium heat.
@@ -32,7 +32,7 @@ VALUES
 (
     2,
     'Tomato and Garlic Pasta',
-    ARRAY['Pasta', 'Tomatoes', 'Garlic', 'Olive Oil', 'Salt']::text[],
+    ARRAY['Pasta', 'Tomatoes', 'Garlic', 'Olive Oil', 'Salt','Black Pepper']::text[],
     ARRAY['vegan', 'vegetarian', 'halal']::text[],
     '1. Boil a large pot of salted water and cook the pasta according to package directions until al dente.
 2. While the pasta cooks, thinly slice the garlic and heat olive oil in a large skillet over medium-low heat.
@@ -49,13 +49,13 @@ VALUES
 (
     3,
     'Chicken and Rice Bowl',
-    ARRAY['Chicken', 'Rice', 'Broccoli', 'Soy Sauce']::text[],
+    ARRAY['Chicken', 'Rice', 'Broccoli', 'Gluten-Free Tamari', 'Salt','Black Pepper','Honey']::text[],
     ARRAY['gluten-free', 'halal']::text[],
     '1. Cook the rice according to package instructions.
 2. While the rice cooks, cut the chicken into bite-sized pieces and season with salt and pepper.
 3. Heat a pan over medium-high heat and cook the chicken until golden brown and cooked through.
 4. In the last few minutes of cooking, add the broccoli to the pan to steam lightly.
-5. In a small bowl, mix soy sauce and a little water (or honey) to make a quick sauce.
+5. In a small bowl, mix gluten-free tamari and a little water (or honey) to make a quick sauce.
 6. Assemble the bowl with rice on the bottom, topped with chicken and broccoli, and drizzle with the sauce.',
     'American',
     30,
@@ -66,7 +66,7 @@ VALUES
 (
     4,
     'Egg and Tomato Stir Fry',
-    ARRAY['Eggs', 'Tomatoes', 'Olive Oil', 'Salt']::text[],
+    ARRAY['Eggs', 'Tomatoes', 'Green Onions', 'Olive Oil', 'Salt', 'Black Pepper','Sugar']::text[],
     ARRAY['vegetarian', 'gluten-free', 'halal']::text[],
     '1. Whisk the eggs in a bowl. Chop the tomatoes into wedges and slice the green onions.
 2. Heat oil in a wok or large skillet over medium-high heat.
@@ -83,7 +83,7 @@ VALUES
 (
     5,
     'Lentil and Vegetable Soup',
-    ARRAY['Lentils', 'Carrots', 'Celery', 'Onion', 'Vegetable Broth', 'Tomatoes']::text[],
+    ARRAY['Lentils', 'Carrots', 'Celery', 'Onion', 'Vegetable Broth', 'Tomatoes', 'Olive Oil','Salt','Black Pepper']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'halal']::text[],
     '1. Rinse the lentils and chop the carrots, celery, and onion.
 2. In a large pot, sauté the onion, carrots, and celery in olive oil for 5 minutes.
@@ -99,7 +99,7 @@ VALUES
 (
     6,
     'Grilled Lemon Herb Chicken',
-    ARRAY['Chicken Breast', 'Lemon', 'Garlic', 'Olive Oil', 'Rosemary', 'Thyme']::text[],
+    ARRAY['Chicken Breast', 'Lemon', 'Garlic', 'Olive Oil', 'Rosemary', 'Thyme', 'Salt','Black Pepper']::text[],
     ARRAY['gluten-free', 'halal', 'high-protein']::text[],
     '1. Whisk together lemon juice, minced garlic, olive oil, chopped rosemary, and thyme.
 2. Marinate the chicken breasts in the mixture for at least 15 minutes.
@@ -131,7 +131,7 @@ VALUES
 (
     8,
     'Beef and Broccoli Stir-Fry',
-    ARRAY['Beef Strips', 'Broccoli', 'Soy Sauce', 'Ginger', 'Garlic', 'Cornstarch']::text[],
+    ARRAY['Beef Strips', 'Broccoli', 'Soy Sauce', 'Ginger', 'Garlic', 'Cornstarch', 'Oil']::text[],
     ARRAY['halal', 'high-protein']::text[],
     '1. Toss the beef strips in cornstarch.
 2. Heat oil in a wok or large skillet over high heat.
@@ -147,7 +147,7 @@ VALUES
 (
     9,
     'Chickpea Curry (Chana Masala)',
-    ARRAY['Chickpeas', 'Canned Tomatoes', 'Onion', 'Curry Powder', 'Coconut Milk', 'Rice']::text[],
+    ARRAY['Chickpeas', 'Canned Tomatoes', 'Onion', 'Curry Powder', 'Coconut Milk', 'Rice', 'Oil']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'halal']::text[],
     '1. Sauté chopped onion in a large pan until soft.
 2. Add curry powder and cook for 1 minute to release flavors.
@@ -163,7 +163,7 @@ VALUES
 (
     10,
     'Classic Caprese Salad',
-    ARRAY['Tomatoes', 'Fresh Mozzarella', 'Fresh Basil', 'Olive Oil', 'Balsamic Glaze', 'Salt']::text[],
+    ARRAY['Tomatoes', 'Fresh Mozzarella', 'Fresh Basil', 'Olive Oil', 'Balsamic Glaze', 'Salt', 'Black Pepper']::text[],
     ARRAY['vegetarian', 'gluten-free', 'quick']::text[],
     '1. Slice the tomatoes and fresh mozzarella into thick rounds.
 2. Arrange them on a plate, alternating tomato and mozzarella slices.
@@ -195,9 +195,9 @@ VALUES
 (
     12,
     'Japanese Miso Soup',
-    ARRAY['Miso Paste', 'Tofu', 'Dried Wakame Seaweed', 'Green Onions', 'Water', 'Dashi Powder']::text[],
+    ARRAY['Miso Paste', 'Tofu', 'Dried Wakame Seaweed', 'Green Onions', 'Water', 'Vegan Dashi Powder']::text[],
     ARRAY['vegan', 'vegetarian', 'quick']::text[],
-    '1. Bring 4 cups of water to a gentle simmer and dissolve the dashi powder.
+    '1. Bring 4 cups of water to a gentle simmer and dissolve the vegan dashi powder.
 2. Add the dried wakame and cubed tofu. Simmer for 2 minutes.
 3. Turn off the heat. In a small bowl, whisk the miso paste with a little hot broth until smooth.
 4. Stir the miso mixture back into the pot.
@@ -211,7 +211,7 @@ VALUES
 (
     13,
     'Greek Chicken Souvlaki',
-    ARRAY['Chicken Breast', 'Greek Yogurt', 'Lemon', 'Garlic', 'Oregano', 'Pita Bread', 'Cucumber']::text[],
+    ARRAY['Chicken Breast', 'Greek Yogurt', 'Lemon', 'Garlic', 'Oregano', 'Pita Bread', 'Cucumber', 'Olive Oil']::text[],
     ARRAY['halal', 'high-protein']::text[],
     '1. Cut chicken into cubes. Marinate in yogurt, lemon juice, minced garlic, and oregano for 15 minutes.
 2. Thread the chicken onto skewers.
@@ -227,13 +227,13 @@ VALUES
 (
     14,
     'Vietnamese Summer Rolls',
-    ARRAY['Rice Paper Wrappers', 'Shrimp', 'Vermicelli Noodles', 'Carrots', 'Cucumber', 'Fresh Mint', 'Peanut Butter']::text[],
+    ARRAY['Rice Paper Wrappers', 'Shrimp', 'Vermicelli Noodles', 'Carrots', 'Cucumber', 'Fresh Mint', 'Peanut Butter', 'Gluten-Free Tamari']::text[],
     ARRAY['gluten-free', 'quick']::text[],
     '1. Cook the vermicelli noodles according to package instructions, then rinse with cold water.
 2. Julienne the carrots and cucumber. Cook the shrimp.
 3. Dip a rice paper wrapper in warm water for 5 seconds and lay it flat.
 4. Place noodles, veggies, mint, and shrimp in the center. Fold the sides in and roll tightly.
-5. Mix peanut butter with warm water and a splash of soy sauce for a quick dipping sauce.',
+5. Mix peanut butter with warm water and a splash of gluten-free tamari for a quick dipping sauce.',
     'Vietnamese',
     25,
     2,
@@ -243,8 +243,8 @@ VALUES
 (
     15,
     'Spicy Spanish Garlic Shrimp (Gambas al Ajillo)',
-    ARRAY['Shrimp', 'Garlic', 'Olive Oil', 'Chili Flakes', 'Parsley', 'Lemon']::text[],
-    ARRAY['gluten-free', 'halal', 'quick']::text[],
+    ARRAY['Shrimp', 'Garlic', 'Olive Oil', 'Chili Flakes', 'Parsley', 'Lemon', 'Bread']::text[],
+    ARRAY['halal', 'quick']::text[],
     '1. Peel and devein the shrimp. Mince the garlic.
 2. Heat a generous amount of olive oil in a skillet over medium heat.
 3. Add the garlic and chili flakes. Sauté for 1 minute until fragrant.
@@ -275,13 +275,13 @@ VALUES
 (
     17,
     'Korean Beef Bibimbap (Quick Version)',
-    ARRAY['Ground Beef', 'Cooked Rice', 'Spinach', 'Carrots', 'Egg', 'Soy Sauce', 'Sesame Oil']::text[],
+    ARRAY['Ground Beef', 'Cooked Rice', 'Spinach', 'Carrots', 'Eggs', 'Soy Sauce', 'Sesame Oil']::text[],
     ARRAY['halal', 'high-protein']::text[],
     '1. Cook the ground beef in a pan with soy sauce and sesame oil until browned.
 2. Sauté the shredded carrots and spinach quickly in the same pan.
 3. Divide cooked rice between bowls.
 4. Arrange the beef and veggies on top of the rice.
-5. Fry an egg sunny-side up and place it on top. Mix everything together before eating.',
+5. Fry the eggs sunny-side up and place one on top of each bowl. Mix everything together before eating.',
     'Korean',
     25,
     2,
@@ -307,10 +307,10 @@ VALUES
 (
     19,
     'Thai Coconut Veggie Curry',
-    ARRAY['Coconut Milk', 'Red Curry Paste', 'Broccoli', 'Bell Pepper', 'Tofu', 'Jasmine Rice']::text[],
+    ARRAY['Coconut Milk', 'Vegan Red Curry Paste', 'Broccoli', 'Bell Pepper', 'Tofu', 'Jasmine Rice']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'halal']::text[],
     '1. Cook the jasmine rice according to package instructions.
-2. In a large skillet, heat a splash of oil and fry the red curry paste for 1 minute.
+2. In a large skillet, heat a splash of oil and fry the vegan red curry paste for 1 minute.
 3. Slowly pour in the coconut milk and whisk until smooth.
 4. Add the chopped tofu, broccoli, and bell pepper. Simmer for 10-15 minutes until veggies are tender.
 5. Serve the curry over the hot rice.',
@@ -323,7 +323,7 @@ VALUES
 (
     20,
     'Chicken Karahi',
-    ARRAY['Chicken', 'Tomatoes', 'Ginger', 'Garlic', 'Green Chilies', 'Cumin Powder', 'Coriander Powder', 'Oil']::text[],
+    ARRAY['Chicken', 'Tomatoes', 'Ginger', 'Garlic', 'Green Chilies', 'Cumin Powder', 'Coriander Powder', 'Oil', 'Salt','Fresh Coriander']::text[],
     ARRAY['halal', 'gluten-free', 'high-protein']::text[],
     '1. Heat oil in a wok (karahi) and sauté the chicken pieces until they change color.
 2. Add minced ginger and garlic, and sauté for another minute.
@@ -340,7 +340,7 @@ VALUES
 (
     21,
     'Chana Masala',
-    ARRAY['Chickpeas', 'Onion', 'Tomatoes', 'Ginger', 'Garlic', 'Garam Masala', 'Turmeric', 'Cilantro']::text[],
+    ARRAY['Chickpeas', 'Onion', 'Tomatoes', 'Ginger', 'Garlic', 'Garam Masala', 'Turmeric', 'Cilantro', 'Oil']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'halal']::text[],
     '1. Sauté chopped onions in oil until golden brown.
 2. Add ginger-garlic paste and cook for a minute until fragrant.
@@ -357,7 +357,7 @@ VALUES
 (
     22,
     'Aloo Keema',
-    ARRAY['Ground Beef', 'Potatoes', 'Onion', 'Tomatoes', 'Ginger', 'Garlic', 'Cumin', 'Coriander']::text[],
+    ARRAY['Ground Beef', 'Potatoes', 'Onion', 'Tomatoes', 'Ginger', 'Garlic', 'Cumin', 'Coriander', 'Oil','Fresh Coriander']::text[],
     ARRAY['halal', 'gluten-free', 'high-protein']::text[],
     '1. Heat oil in a pan and sauté onions until soft.
 2. Add ginger, garlic, cumin, and coriander powder. Sauté for 1 minute.
@@ -374,7 +374,7 @@ VALUES
 (
     23,
     'Daal Tarka',
-    ARRAY['Red Lentils', 'Onion', 'Tomatoes', 'Garlic', 'Cumin Seeds', 'Turmeric', 'Red Chili Powder']::text[],
+    ARRAY['Red Lentils', 'Onion', 'Tomatoes', 'Garlic', 'Cumin Seeds', 'Turmeric', 'Red Chili Powder', 'Oil','Salt']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'halal']::text[],
     '1. Boil the red lentils in water with turmeric and salt until soft and mushy.
 2. In a separate pan, heat oil and fry cumin seeds until they crackle.
@@ -391,7 +391,7 @@ VALUES
 (
     24,
     'Chicken Tikka',
-    ARRAY['Chicken', 'Yogurt', 'Lemon Juice', 'Tikka Masala', 'Ginger', 'Garlic', 'Red Chili Powder']::text[],
+    ARRAY['Chicken', 'Yogurt', 'Lemon Juice', 'Tikka Masala', 'Ginger', 'Garlic', 'Red Chili Powder', 'Mint Chutney','Onion']::text[],
     ARRAY['halal', 'gluten-free', 'high-protein']::text[],
     '1. In a bowl, mix yogurt, lemon juice, ginger, garlic, red chili powder, and tikka masala.
 2. Score the chicken pieces and coat them thoroughly in the marinade.
@@ -408,7 +408,7 @@ VALUES
 (
     25,
     'Jollof Rice',
-    ARRAY['Rice', 'Tomato Paste', 'Bell Peppers', 'Onion', 'Scotch Bonnet', 'Thyme', 'Curry Powder', 'Chicken Broth']::text[],
+    ARRAY['Rice', 'Tomato Paste', 'Bell Peppers', 'Onion', 'Scotch Bonnet', 'Thyme', 'Curry Powder', 'Chicken Broth', 'Oil','Salt']::text[],
     ARRAY['halal', 'gluten-free']::text[],
     '1. Blend the bell peppers, onion, and scotch bonnet into a smooth paste.
 2. Fry tomato paste in hot oil for 3 minutes, then add the blended pepper mix and fry until the oil separates.
@@ -440,7 +440,7 @@ VALUES
 (
     27,
     'Shakshuka',
-    ARRAY['Eggs', 'Canned Tomatoes', 'Bell Pepper', 'Onion', 'Garlic', 'Cumin', 'Paprika', 'Feta Cheese']::text[],
+    ARRAY['Eggs', 'Canned Tomatoes', 'Bell Pepper', 'Onion', 'Garlic', 'Cumin', 'Paprika', 'Feta Cheese', 'Olive Oil']::text[],
     ARRAY['vegetarian', 'gluten-free', 'halal', 'quick']::text[],
     '1. Sauté chopped onion and bell pepper in a skillet until soft.
 2. Add garlic, cumin, and paprika. Cook for 1 minute.
@@ -456,7 +456,7 @@ VALUES
 (
     28,
     'Falafel Wrap',
-    ARRAY['Canned Chickpeas', 'Garlic', 'Parsley', 'Cumin', 'Flour', 'Pita Bread', 'Tahini', 'Lettuce']::text[],
+    ARRAY['Canned Chickpeas', 'Garlic', 'Parsley', 'Cumin', 'Flour', 'Pita Bread', 'Tahini', 'Lettuce', 'Oil']::text[],
     ARRAY['vegan', 'vegetarian', 'halal']::text[],
     '1. Blend chickpeas, garlic, parsley, cumin, and flour in a food processor until it forms a coarse paste.
 2. Shape into small patties.
@@ -472,13 +472,13 @@ VALUES
 (
     29,
     'Peruvian Ceviche',
-    ARRAY['White Fish', 'Lime Juice', 'Red Onion', 'Cilantro', 'Aji Amarillo Paste', 'Sweet Potato']::text[],
+    ARRAY['Sushi-Grade White Fish', 'Lime Juice', 'Red Onion', 'Cilantro', 'Aji Amarillo Paste', 'Sweet Potato', 'Salt']::text[],
     ARRAY['gluten-free', 'quick']::text[],
     '1. Cut the fish into small cubes and place in a bowl.
-2. Pour freshly squeezed lime juice over the fish (enough to cover it). Let it sit for 10-15 minutes to "cook" in the acid.
+2. Pour freshly squeezed lime juice over the fish (enough to cover it). Leave it to marinate in the refrigerator for 10-15 minutes. The lime juice will change the texture of the fish but does not make raw fish risk-free.
 3. Mix in thinly sliced red onion, chopped cilantro, and aji amarillo paste.
 4. Season with salt.
-5. Serve immediately with boiled sweet potato on the side.',
+5. Serve immediately with boiled sweet potato on the side. Use fish suitable for raw consumption and keep it refrigerated until serving.',
     'Peruvian',
     20,
     2,
@@ -488,11 +488,11 @@ VALUES
 (
     30,
     'Borscht (Beet Soup)',
-    ARRAY['Beets', 'Cabbage', 'Potatoes', 'Carrots', 'Onion', 'Beef Broth', 'Sour Cream']::text[],
-    ARRAY['vegetarian']::text[],
+    ARRAY['Beets', 'Cabbage', 'Potatoes', 'Carrots', 'Onion', 'Vegetable Broth', 'Sour Cream', 'Fresh Dill','Olive Oil']::text[],
+    ARRAY['vegetarian', 'gluten-free']::text[],
     '1. Sauté chopped onion and grated carrots in a large pot.
 2. Add grated beets and cook for 5 minutes.
-3. Add chopped potatoes, shredded cabbage, and beef broth.
+3. Add chopped potatoes, shredded cabbage, and vegetable broth.
 4. Bring to a boil, then simmer for 30 minutes until the vegetables are tender.
 5. Serve hot with a dollop of sour cream and fresh dill.',
     'Ukrainian',
@@ -504,7 +504,7 @@ VALUES
 (
     31,
     'Chicken Shawarma',
-    ARRAY['Chicken Thighs', 'Yogurt', 'Lemon Juice', 'Garlic', 'Cumin', 'Coriander', 'Turmeric', 'Pita Bread']::text[],
+    ARRAY['Chicken Thighs', 'Yogurt', 'Lemon Juice', 'Garlic', 'Cumin', 'Coriander', 'Turmeric', 'Pita Bread', 'Lettuce','Tomatoes','Garlic Sauce']::text[],
     ARRAY['halal', 'high-protein']::text[],
     '1. Mix yogurt, lemon juice, garlic, and spices in a bowl.
 2. Add chicken thighs and marinate for at least 30 minutes.
@@ -536,11 +536,11 @@ VALUES
 (
     33,
     'Chicken Satay with Peanut Sauce',
-    ARRAY['Chicken', 'Soy Sauce', 'Turmeric', 'Peanut Butter', 'Coconut Milk', 'Garlic', 'Lime']::text[],
+    ARRAY['Chicken', 'Gluten-Free Tamari', 'Turmeric', 'Peanut Butter', 'Coconut Milk', 'Garlic', 'Lime']::text[],
     ARRAY['halal', 'gluten-free', 'high-protein']::text[],
-    '1. Marinate chicken strips in soy sauce, turmeric, and minced garlic for 15 minutes.
+    '1. Marinate chicken strips in gluten-free tamari, turmeric, and minced garlic for 15 minutes.
 2. Thread onto skewers and grill for 3-4 minutes per side.
-3. For the sauce: whisk peanut butter, coconut milk, a splash of soy sauce, and lime juice in a small saucepan over low heat until smooth.
+3. For the sauce: whisk peanut butter, coconut milk, a splash of gluten-free tamari, and lime juice in a small saucepan over low heat until smooth.
 4. Serve the skewers with the peanut sauce.',
     'Indonesian',
     25,
@@ -551,13 +551,14 @@ VALUES
 (
     34,
     'Hawaiian Poke Bowl',
-    ARRAY['Sushi Rice', 'Fresh Tuna', 'Soy Sauce', 'Sesame Oil', 'Avocado', 'Cucumber', 'Edamame']::text[],
+    ARRAY['Sushi Rice', 'Sushi-Grade Fresh Tuna', 'Soy Sauce', 'Sesame Oil', 'Avocado', 'Cucumber', 'Edamame']::text[],
     ARRAY['high-protein', 'quick']::text[],
     '1. Cook the sushi rice and let it cool slightly.
-2. Cut the fresh tuna into cubes and toss with soy sauce and sesame oil.
+2. Cut sushi-grade fresh tuna into cubes and toss with soy sauce and sesame oil.
 3. Assemble the bowls: place rice at the bottom.
 4. Top with the marinated tuna, sliced avocado, cucumber, and edamame.
-5. Drizzle with extra sesame oil and serve.',
+5. Use tuna suitable for raw consumption and keep it refrigerated until serving.
+6. Drizzle with extra sesame oil and serve.',
     'Hawaiian',
     15,
     2,
@@ -583,7 +584,7 @@ VALUES
 (
     36,
     'Quick Egg Fried Rice',
-    ARRAY['Cooked Rice', 'Egg', 'Frozen Peas', 'Soy Sauce', 'Sesame Oil', 'Green Onion']::text[],
+    ARRAY['Cooked Rice', 'Egg', 'Frozen Peas', 'Soy Sauce', 'Sesame Oil', 'Green Onions']::text[],
     ARRAY['vegetarian', 'quick']::text[],
     '1. Heat a splash of sesame oil in a skillet over medium-high heat.
 2. Add 1 cup of leftover cooked rice and fry for 2 minutes.
@@ -615,7 +616,7 @@ VALUES
 (
     38,
     'Single-Serve Chicken Caesar Wrap',
-    ARRAY['Large Tortilla', 'Cooked Chicken Breast', 'Romaine Lettuce', 'Caesar Dressing', 'Parmesan Cheese']::text[],
+    ARRAY['Large Tortilla', 'Cooked Chicken Breast', 'Romaine Lettuce', 'Halal Caesar Dressing', 'Parmesan Cheese']::text[],
     ARRAY['quick', 'high-protein', 'halal']::text[],
     '1. Slice half a cooked chicken breast into strips.
 2. Toss the chicken and chopped romaine lettuce with Caesar dressing in a bowl.
@@ -631,7 +632,7 @@ VALUES
 (
     39,
     'Tomato Basil Omelette',
-    ARRAY['Eggs', 'Cherry Tomatoes', 'Fresh Basil', 'Olive Oil', 'Salt', 'Pepper']::text[],
+    ARRAY['Eggs', 'Cherry Tomatoes', 'Fresh Basil', 'Olive Oil', 'Salt', 'Black Pepper']::text[],
     ARRAY['vegetarian', 'gluten-free', 'halal', 'quick']::text[],
     '1. Whisk 2-3 eggs with a pinch of salt and pepper.
 2. Heat a little olive oil in a non-stick pan over medium heat.
@@ -647,13 +648,13 @@ VALUES
 (
     40,
     'Single-Serve Garlic Parmesan Pasta',
-    ARRAY['Spaghetti', 'Butter', 'Garlic', 'Parmesan Cheese', 'Parsley']::text[],
+    ARRAY['Spaghetti', 'Butter', 'Garlic', 'Vegetarian Parmesan Cheese', 'Parsley']::text[],
     ARRAY['vegetarian', 'quick']::text[],
     '1. Boil a small pot of salted water and cook a portion of spaghetti.
 2. While the pasta cooks, melt 1 tablespoon of butter in a pan and sauté 1 minced garlic clove until fragrant.
 3. Reserve a splash of pasta water, then drain the spaghetti.
 4. Add the spaghetti to the pan with the garlic butter and a splash of pasta water.
-5. Toss with grated parmesan cheese and chopped parsley. Serve hot.',
+5. Toss with grated vegetarian Parmesan cheese and chopped parsley. Serve hot.',
     'Italian',
     15,
     1,
@@ -687,7 +688,7 @@ VALUES
 (
     53,
     'Three-Bean Tomato Soup',
-    ARRAY['Kidney Beans', 'Cannellini Beans', 'Black Beans', 'Canned Tomatoes', 'Onion', 'Garlic', 'Vegetable Broth', 'Paprika']::text[],
+    ARRAY['Kidney Beans', 'Cannellini Beans', 'Black Beans', 'Canned Tomatoes', 'Onion', 'Garlic', 'Vegetable Broth', 'Paprika', 'Olive Oil']::text[],
     ARRAY['vegan', 'vegetarian', 'gluten-free', 'high-protein']::text[],
     '1. Drain and rinse the kidney beans, cannellini beans and black beans. 2. Finely chop the onion and garlic. 3. Heat a little olive oil in a large saucepan over medium heat. 4. Add the onion and cook for 4–5 minutes until softened. 5. Add the garlic and paprika and cook for another minute. 6. Stir in the canned tomatoes, vegetable broth and all three types of beans. 7. Bring to the boil, then reduce the heat and simmer for 20 minutes. 8. Season to taste and serve warm.',
     'Mexican',
