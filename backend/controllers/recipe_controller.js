@@ -70,7 +70,7 @@ export const createRecipe = async (req, res) => {
       created_by: user_id,
     };
 
-    const { data, error } = await supabase
+    const { data, error } = await req.supabase
       .from("recipes")
       .insert([recipeData])
       .select();
@@ -164,7 +164,7 @@ export const importSocialMediaRecipe = async (req, res) => {
     };
 
     // Save to DB
-    const { data, error } = await supabase
+    const { data, error } = await req.supabase
       .from("recipes")
       .insert([mockRecipe])
       .select();

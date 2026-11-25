@@ -1,4 +1,4 @@
-import { supabase } from '../config/supabase.js';
+import { supabase, createUserSupabaseClient } from '../config/supabase.js';
 
 export const requireAuth = async (req, res, next) => {
   try {
@@ -23,6 +23,7 @@ export const requireAuth = async (req, res, next) => {
 
     // Attach the user to the request
     req.user = user;
+    req.supabase = createUserSupabaseClient(token);
     next(); 
   } catch (error) {
     res.status(500).json({ error: "Authentication failed" });

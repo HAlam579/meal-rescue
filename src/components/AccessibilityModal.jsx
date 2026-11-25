@@ -20,7 +20,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
     const originalPreferences = useRef(null);
 
     useEffect(() => {
-        if (!isOpen) {
+        if (isOpen) {
             originalPreferences.current = { ...preferences };
             document.body.style.overflow = 'hidden';
         } else {

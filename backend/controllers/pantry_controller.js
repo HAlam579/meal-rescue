@@ -23,7 +23,7 @@ export const addPantryItem = async (req, res) => {
 
     const user_id = req.user.id; // User ID from token
 
-    const { data, error } = await supabase
+    const { data, error } = await req.supabase
       .from("pantry")
       .insert([{ ingredient_name, expiry_date, user_id }])
       .select();
@@ -39,7 +39,8 @@ export const addPantryItem = async (req, res) => {
 export const getPantryItems = async (req, res) => {
   try {
     const user_id = req.user.id;
-    const { data, error } = await supabase
+    
+    const { data, error } = await req.supabase
       .from("pantry")
       .select("*")
       .eq("user_id", user_id)
@@ -66,7 +67,7 @@ export const getEatMeFirstRecipes = async (req, res) => {
     const targetDate = threeDaysFromNow.toISOString().split("T")[0];
 
     // Only get pantry items for this user
-    const { data: expiringItems, error: pantryError } = await supabase
+    const { data: expiringItems, error: pantryError } = await req.supabase
       .from("pantry")
       .select("ingredient_name, expiry_date")
       .eq("user_id", user_id)
@@ -122,7 +123,7 @@ export const deletePantryItem = async (req, res) => {
     const { id } = req.params;
     const user_id = req.user.id;
 
-    const { error } = await supabase
+    const { error } = await req.supabase
       .from("pantry")
       .delete()
       .eq("id", id)
