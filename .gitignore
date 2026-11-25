@@ -27,6 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # Supabase local temporary files
 supabase/.temp/
