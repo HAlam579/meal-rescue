@@ -235,7 +235,14 @@ export default function Pantry() {
           {items.map((item, idx) => {
             const today = new Date();
             today.setHours(0, 0, 0, 0);
+
             const expiry = new Date(item.expiry_date + 'T00:00:00');
+            const formattedExpiryDate = expiry.toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            });
+
             const diffDays = Math.round((expiry - today) / (1000 * 60 * 60 * 24));
 
             const getEmoji = (name) => {
@@ -256,8 +263,19 @@ export default function Pantry() {
                   <span style={{ fontSize: '24px' }}>{getEmoji(item.ingredient_name)}</span>
                   <div>
                     <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>{item.ingredient_name}</p>
+
                     <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
-                      {diffDays < 0 ? `Expired` : diffDays === 0 ? 'Expires today' : diffDays === 1 ? 'Expires tomorrow' : `Expires in ${diffDays} day(s)`}
+                      Expiry date: {formattedExpiryDate}
+                    </p>
+
+                    <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
+                      {diffDays < 0
+                        ? 'Expired'
+                        : diffDays === 0
+                          ? 'Expires today'
+                          : diffDays === 1
+                            ? 'Expires tomorrow'
+                            : `Expires in ${diffDays} day(s)`}
                     </p>
                   </div>
                 </div>
