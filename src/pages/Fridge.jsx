@@ -1,22 +1,80 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
 
-const COMMON_INGREDIENTS = [
-  'Eggs', 'Spinach', 'Chicken', 'Rice', 'Pasta', 'Tomatoes',
-  'Garlic', 'Milk', 'Cheese', 'Butter', 'Onion', 'Broccoli',
-  'Carrots', 'Tofu', 'Beef', 'Shrimp', 'Chickpeas', 'Lentils'
-];
+const INGREDIENT_CATEGORIES = {
+  Vegetables: [
+    'Spinach', 'Tomatoes', 'Onion', 'Red Onion',
+    'Spring Onions', 'Green Onions', 'Garlic',
+    'Broccoli', 'Carrots', 'Bell Peppers',
+    'Cucumber', 'Mushrooms', 'Potatoes',
+    'Sweet Potatoes', 'Courgette', 'Aubergine',
+    'Lettuce', 'Celery', 'Cauliflower', 'Peas',
+    'Sweetcorn', 'Cabbage', 'Green Beans', 'Avocado'
+  ],
+
+  'Proteins and beans': [
+    'Eggs', 'Chicken', 'Chicken Breast', 'Beef',
+    'Ground Beef', 'Beef Strips', 'Shrimp',
+    'Salmon', 'Tuna', 'Tofu', 'Chickpeas',
+    'Lentils', 'Black Beans', 'Kidney Beans', 'White Fish'
+  ],
+
+  Dairy: [
+    'Milk', 'Cheese', 'Cheddar Cheese', 'Feta Cheese',
+    'Fresh Mozzarella', 'Parmesan Cheese', 'Butter',
+    'Yoghurt', 'Greek Yoghurt', 'Cream',
+    'Heavy Cream', 'Sour Cream'
+  ],
+
+  Carbohydrates: [
+    'Rice', 'Pasta', 'Bread', 'Noodles', 'Oats'
+  ],
+
+  'Herbs and flavourings': [
+    'Fresh Basil', 'Fresh Parsley', 'Ginger',
+    'Lemon', 'Lime', 'Cumin', 'Mustard'
+  ],
+
+  'Sauces and cupboard staples': [
+    'Flour', 'Olive Oil', 'Soy Sauce', 'Tinned Tomatoes',
+    'Water', 'Honey', 'Mayonnaise', 'Vegetable Stock'
+  ]
+};
 
 export default function Fridge() {
   const navigate = useNavigate();
-  const [selected, setSelected] = useState([]);
-  const [recipes, setRecipes] = useState([]);
+
+  const [selected, setSelected] = useState(() =>
+    JSON.parse(sessionStorage.getItem('fridgeSelected') || '[]')
+  );
+
+  const [recipes, setRecipes] = useState(() =>
+    JSON.parse(sessionStorage.getItem('fridgeRecipes') || '[]')
+  );
+
   const [loading, setLoading] = useState(false);
-  const [hasSearched, setHasSearched] = useState(false);
+
+  const [hasSearched, setHasSearched] = useState(() =>
+    sessionStorage.getItem('fridgeHasSearched') === 'true'
+  );
+
+  const [openCategory, setOpenCategory] = useState('Vegetables');
+
+  useEffect(() => {
+    sessionStorage.setItem('fridgeSelected', JSON.stringify(selected));
+  }, [selected]);
+
+  useEffect(() => {
+    sessionStorage.setItem('fridgeRecipes', JSON.stringify(recipes));
+  }, [recipes]);
+
+  useEffect(() => {
+    sessionStorage.setItem('fridgeHasSearched', String(hasSearched));
+  }, [hasSearched]);
 
   const toggleIngredient = (ingredient) => {
     if (selected.includes(ingredient)) {
@@ -55,28 +113,75 @@ export default function Fridge() {
       </p>
 
       {/* Ingredient Selection */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '30px' }}>
-        {COMMON_INGREDIENTS.map(ing => {
-          const isSelected = selected.includes(ing);
+      <div style={{ marginBottom: '30px' }}>
+        {Object.entries(INGREDIENT_CATEGORIES).map(([category, ingredients]) => {
+          const isOpen = openCategory === category;
+          const selectedCount = ingredients.filter(ing =>
+            selected.includes(ing)
+          ).length;
+
           return (
-            <button
-              key={ing}
-              onClick={() => toggleIngredient(ing)}
+            <div
+              key={category}
               style={{
-                padding: '10px 16px',
-                borderRadius: '20px',
-                border: '2px solid var(--aubergine-900)',
-                backgroundColor: isSelected ? 'var(--aubergine-900)' : 'transparent',
-                color: isSelected ? 'white' : 'var(--aubergine-900)',
-                fontFamily: 'var(--font-body)',
-                fontWeight: 'bold',
-                fontSize: '14px',
-                cursor: 'pointer',
-                transition: 'all 0.1s ease'
+                marginBottom: '10px', border: '1px solid var(--aubergine-300)',
+                borderRadius: '12px', overflow: 'hidden', backgroundColor: 'white'
               }}
             >
-              {ing}
-            </button>
+              <button
+                onClick={() => setOpenCategory(isOpen ? null : category)}
+                style={{
+                  width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                  padding: '16px', border: 'none', backgroundColor: 'transparent',
+                  color: 'var(--aubergine-900)', fontFamily: 'var(--font-body)',
+                  fontWeight: 'bold', fontSize: '15px', cursor: 'pointer'
+                }}
+              >
+                <span>{category}</span>
+
+                <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  {selectedCount > 0 && (
+                    <span style={{
+                      backgroundColor: 'var(--aubergine-900)', color: 'white',
+                      borderRadius: '20px', padding: '3px 9px', fontSize: '12px'
+                    }}>
+                      {selectedCount} selected
+                    </span>
+                  )}
+
+                  <span>{isOpen ? '−' : '+'}</span>
+                </span>
+              </button>
+
+              {isOpen && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '0 12px 14px' }}>
+                  {ingredients.map(ing => {
+                    const isSelected = selected.includes(ing);
+
+                    return (
+                      <button
+                        key={ing}
+                        onClick={() => toggleIngredient(ing)}
+                        style={{
+                          padding: '9px 13px', borderRadius: '20px',
+                          border: '1px solid var(--aubergine-900)',
+                          backgroundColor: isSelected
+                            ? 'var(--aubergine-900)'
+                            : 'transparent',
+                          color: isSelected
+                            ? 'white'
+                            : 'var(--aubergine-900)',
+                          fontFamily: 'var(--font-body)', fontWeight: 'bold', fontSize: '13px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {ing}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

@@ -74,6 +74,32 @@ export default function RecipeCard({ recipe }) {
         <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', marginBottom: '8px' }}>
           {recipe.time_minutes} min, {recipe.servings} servings
         </p>
+
+        {recipe.matchCount !== undefined && (
+          <>
+            <span
+              style={{
+                display: 'inline-block', fontSize: '11px', fontWeight: 'bold',
+                padding: '5px 8px', borderRadius: '12px', marginTop: '4px',
+                backgroundColor:
+                  recipe.matchCount === recipe.totalSelectedIngredients
+                    ? '#d9ead3'
+                    : '#fce8d5',
+                color: '#49352a'
+              }}
+            >
+              {recipe.matchCount}/{recipe.totalSelectedIngredients} ingredients matched
+            </span>
+
+            {Array.isArray(recipe.matchedIngredients) && (
+              <p style={{
+                fontSize: '11px', color: 'var(--aubergine-700)', marginTop: '5px', marginBottom: 0
+              }}>
+                Matched: {recipe.matchedIngredients.join(', ')}
+              </p>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

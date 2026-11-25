@@ -82,6 +82,36 @@ export const createRecipe = async (req, res) => {
   }
 };
 
+// Alternative ingredient names to a common name
+const INGREDIENT_ALIASES = {
+  aubergine: "eggplant",
+  courgette: "zucchini",
+  yoghurt: "yogurt",
+  "spring onion": "green onion",
+};
+
+// Normalise ingredient names for matching
+const normaliseIngredient = (ingredient) => {
+  let cleaned = ingredient.toLowerCase().trim();
+
+  // Handle alternative names
+  cleaned = INGREDIENT_ALIASES[cleaned] || cleaned;
+
+  // Handle common plural endings
+  if (cleaned.endsWith("ies")) {
+    cleaned = cleaned.slice(0, -3) + "y";
+  } else if (cleaned.endsWith("oes")) {
+    cleaned = cleaned.slice(0, -2);
+  } else if (cleaned.endsWith("s") && !cleaned.endsWith("ss")) {
+    cleaned = cleaned.slice(0, -1);
+  }
+
+  return cleaned
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
 // GET recipes by ingredients (The Fridge-to-Recipe Algorithm)
 export const getRecipesByIngredients = async (req, res) => {
   try {
@@ -92,37 +122,59 @@ export const getRecipesByIngredients = async (req, res) => {
     }
 
     // Convert comma-separated string to array
-    const ingredientArray = ingredients
-      .split(",")
-      .map((item) => item.trim().toLowerCase());
+    const ingredientArray = [
+      ...new Set(
+        ingredients
+          .split(",")
+          .map((item) => item.trim().toLowerCase())
+          .filter((item) => item.length > 0),
+      ),
+    ];
+
+    if (ingredientArray.length === 0) {
+      return res
+        .status(400)
+        .json({ error: "Please provide valid ingredients" });
+    }
 
     // Fetch all recipes
     const { data: recipes, error } = await supabase.from("recipes").select("*");
     if (error) throw error;
 
-    // Filter recipes that contain at least one of the user's ingredients
-    const matchedRecipes = recipes.filter((recipe) => {
-      return recipe.ingredients.some((recipeIngredient) => {
-        const lowerRecipeIng = recipeIngredient.toLowerCase();
+    // Filter recipes containing at least one selected ingredient
+    const matchedRecipes = recipes
+      .map((recipe) => {
+        const recipeIngredients = recipe.ingredients.map(normaliseIngredient);
 
-        // Check if any of the user's ingredients are included in the recipe ingredient
-        return ingredientArray.some((userIng) =>
-          lowerRecipeIng.includes(userIng),
+        const matchedIngredients = ingredientArray.filter((userIngredient) => {
+            const normalisedUserIngredient =
+              normaliseIngredient(userIngredient);
+
+            return recipeIngredients.some((recipeIngredient) =>
+              (` ${recipeIngredient} `).includes(
+                ` ${normalisedUserIngredient} `,
+              ),
+            );
+          },
         );
-      });
-    });
+
+        const matchCount = matchedIngredients.length;
+
+        return {
+          ...recipe,
+          matchCount,
+          matchedIngredients,
+          totalSelectedIngredients: ingredientArray.length,
+        };
+      })
+
+      // Exclude recipes with no matching ingredients
+      .filter((recipe) => recipe.matchCount > 0);
 
     // Sort by most matches (so recipes using more of their ingredients appear first)
-    const sortedRecipes = matchedRecipes.sort((a, b) => {
-      const aMatches = a.ingredients.filter((ing) =>
-        ingredientArray.some((userIng) => ing.toLowerCase().includes(userIng)),
-      ).length;
-      const bMatches = b.ingredients.filter((ing) =>
-        ingredientArray.some((userIng) => ing.toLowerCase().includes(userIng)),
-      ).length;
-
-      return bMatches - aMatches;
-    });
+    const sortedRecipes = matchedRecipes.sort(
+      (a, b) => b.matchCount - a.matchCount,
+    );
 
     res.json(sortedRecipes);
   } catch (error) {
