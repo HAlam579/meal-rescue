@@ -121,6 +121,30 @@ export default function Home() {
         What do you want to cook today?
       </h1>
 
+      {/* Shopping List Shortcut */}
+      <button
+        type="button"
+        className="home-shopping-list"
+        onClick={() => navigate('/shopping-list')}
+      >
+        <span className="home-shopping-list__icon" aria-hidden="true">
+          🛒
+        </span>
+
+        <span className="home-shopping-list__text">
+          <span className="home-shopping-list__title">
+            Shopping List
+          </span>
+          <span className="home-shopping-list__description">
+            Keep track of ingredients you need to buy
+          </span>
+        </span>
+
+        <span className="home-shopping-list__arrow" aria-hidden="true">
+          →
+        </span>
+      </button>
+
       {/* Add Ingredient Input */}
       <div style={{ marginBottom: '30px' }}>
         <p style={{ fontWeight: 'bold', marginBottom: '10px', fontSize: '14px' }}>Add to your kitchen</p>
@@ -160,10 +184,12 @@ export default function Home() {
       <div style={{ marginBottom: '35px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
           <h3 style={{ fontSize: '18px' }}>Use soon</h3>
-          <span 
-          onClick={() => navigate('/pantry')}
-          style={{ color: 'var(--terracotta-500)', fontSize: '14px', 
-          fontWeight: 'bold', cursor: 'pointer' }}>
+          <span
+            onClick={() => navigate('/pantry')}
+            style={{
+              color: 'var(--terracotta-500)', fontSize: '14px',
+              fontWeight: 'bold', cursor: 'pointer'
+            }}>
             See all</span>
         </div>
 

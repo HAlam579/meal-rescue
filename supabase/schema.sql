@@ -17,6 +17,7 @@ CREATE TABLE public.recipes (
     id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
     name text NOT NULL,
     ingredients text[] NOT NULL,
+    ingredient_quantities jsonb NOT NULL DEFAULT '{}'::jsonb,
     dietary_tags text[],
     instructions text,
     cuisine text,

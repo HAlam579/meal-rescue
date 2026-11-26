@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import CookingMode from '../components/CookingMode';
+import { ingredientsMatch } from '../utils/ingredientUtils';
 
 export default function RecipeDetails() {
   const { id } = useParams();
@@ -14,12 +15,21 @@ export default function RecipeDetails() {
   const [userRating, setUserRating] = useState(0);
   const [hasVoted, setHasVoted] = useState(false);
   const [isRating, setIsRating] = useState(false);
+  const [pantryItems, setPantryItems] = useState([]);
+  const [ingredientOverrides, setIngredientOverrides] = useState({});
 
   useEffect(() => {
     async function fetchRecipeAndRating() {
       try {
         const data = await apiFetch(`/api/recipes/${id}`);
         setRecipe(data);
+
+        try {
+          const pantryData = await apiFetch('/api/pantry');
+          setPantryItems(pantryData);
+        } catch (pantryError) {
+          console.error('Error fetching pantry:', pantryError);
+        }
 
         const ratingsData = await apiFetch(`/api/interactions/ratings/${id}`);
         setAverageRating(ratingsData.average);
@@ -137,15 +147,53 @@ export default function RecipeDetails() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '30px' }}>
-          {recipe.ingredients?.map((ing, idx) => (
-            <div key={idx} className="card" style={{ padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <span style={{ fontWeight: 'bold', fontSize: '14px' }}>{ing}</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--olive-600)', fontSize: '12px', fontWeight: 'bold' }}>
-                <div style={{ width: '16px', height: '16px', borderRadius: '50%', backgroundColor: 'var(--olive-600)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white', fontSize: '10px' }}>✓</div>
-                Have
-              </div>
-            </div>
-          ))}
+          {recipe.ingredients?.map((ing, idx) => {
+            const hasIngredient =
+              ingredientOverrides[idx] ??
+              pantryItems.some(item =>
+                ingredientsMatch(ing, item.ingredient_name)
+              );
+
+            return (
+              <label
+                key={idx}
+                className="card"
+                style={{
+                  padding: '12px', display: 'flex', flexDirection: 'column',
+                  gap: '8px', cursor: 'pointer',
+                  border: hasIngredient
+                    ? '1px solid var(--olive-600)'
+                    : '1px solid var(--terracotta-500)',
+                }}
+              >
+                <span style={{ fontWeight: 'bold', fontSize: '14px' }}>
+                  {ing}
+                </span>
+
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: '7px',
+                  fontSize: '12px', fontWeight: 'bold',
+                  color: hasIngredient
+                    ? 'var(--olive-600)'
+                    : 'var(--terracotta-700)',
+                }}>
+                  <input
+                    type="checkbox"
+                    checked={hasIngredient}
+                    onChange={(e) =>
+                      setIngredientOverrides(current => ({
+                        ...current,
+                        [idx]: e.target.checked,
+                      }))
+                    }
+                    aria-label={`${ing}: ${hasIngredient ? 'Have' : 'Missing'}`}
+                  />
+
+                  {hasIngredient ? '✓ Have' : 'Missing'}
+                </div>
+              </label>
+            );
+          })}
         </div>
 
         {/* Instructions */}

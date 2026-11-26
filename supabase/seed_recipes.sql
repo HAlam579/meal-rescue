@@ -782,6 +782,65 @@ VALUES
     NULL
 );
 
+-- Add ingredient quantities to the 50 preloaded recipes
+
+UPDATE public.recipes AS r
+SET ingredient_quantities = v.ingredient_quantities
+FROM (
+    VALUES
+    (1, '{"Eggs":"2","Salt":"To taste","Spinach":"30g","Olive Oil":"1 tsp","Feta Cheese":"30g","Black Pepper":"To taste"}'::jsonb),
+    (2, '{"Salt":"To taste","Pasta":"200g","Garlic":"2 cloves","Tomatoes":"400g","Olive Oil":"2 tbsp","Black Pepper":"To taste"}'::jsonb),
+    (3, '{"Rice":"150g","Salt":"To taste","Honey":"1 tbsp (optional)","Chicken":"300g","Broccoli":"150g","Black Pepper":"To taste","Gluten-Free Tamari":"2 tbsp"}'::jsonb),
+    (4, '{"Eggs":"4","Salt":"To taste","Sugar":"A pinch (optional)","Tomatoes":"3 medium","Olive Oil":"1 tbsp","Black Pepper":"To taste","Green Onions":"2"}'::jsonb),
+    (5, '{"Salt":"To taste","Onion":"1","Celery":"2 stalks","Carrots":"2","Lentils":"300g","Tomatoes":"400g","Olive Oil":"1 tbsp","Black Pepper":"To taste","Vegetable Broth":"1 litre"}'::jsonb),
+    (6, '{"Salt":"To taste","Lemon":"1","Thyme":"1 tsp","Garlic":"2 cloves","Rosemary":"1 tsp","Olive Oil":"2 tbsp","Black Pepper":"To taste","Chicken Breast":"2 (approximately 300–350g)"}'::jsonb),
+    (7, '{"Egg":"1","Salt":"To taste","Bread":"1 slice","Pepper":"To taste","Avocado":"1/2","Chili Flakes":"1/4 tsp"}'::jsonb),
+    (8, '{"Oil":"1 tbsp","Garlic":"2 cloves","Ginger":"1 tbsp, grated","Broccoli":"300g","Soy Sauce":"3 tbsp","Cornstarch":"1 tbsp","Beef Strips":"300g"}'::jsonb),
+    (9, '{"Oil":"1 tbsp","Rice":"200g","Onion":"1","Chickpeas":"2 x 400g cans, drained","Coconut Milk":"400ml","Curry Powder":"2 tbsp","Canned Tomatoes":"400g"}'::jsonb),
+    (10, '{"Salt":"To taste","Tomatoes":"2 large","Olive Oil":"2 tbsp","Fresh Basil":"A handful","Black Pepper":"To taste","Balsamic Glaze":"1 tbsp","Fresh Mozzarella":"125g"}'::jsonb),
+    (11, '{"Ground Beef":"500g","Taco Seasoning":"2 tbsp","Corn Tortillas":"8","Shredded Lettuce":"100g","Diced Tomatoes":"2 medium","Cheddar Cheese":"100g"}'::jsonb),
+    (12, '{"Miso Paste":"2 tbsp","Tofu":"150g","Dried Wakame Seaweed":"1 tbsp","Green Onions":"2","Water":"1 litre","Vegan Dashi Powder":"1 tsp"}'::jsonb),
+    (13, '{"Chicken Breast":"300g","Greek Yogurt":"100g","Lemon":"1","Garlic":"2 cloves","Oregano":"1 tsp","Pita Bread":"2","Cucumber":"1/2","Olive Oil":"1 tbsp"}'::jsonb),
+    (14, '{"Rice Paper Wrappers":"8","Shrimp":"200g","Vermicelli Noodles":"100g","Carrots":"1","Cucumber":"1/2","Fresh Mint":"A small handful","Peanut Butter":"2 tbsp","Gluten-Free Tamari":"1 tbsp"}'::jsonb),
+    (15, '{"Shrimp":"300g","Garlic":"4 cloves","Olive Oil":"4 tbsp","Chili Flakes":"1/2 tsp","Parsley":"2 tbsp, chopped","Lemon":"1/2","Bread":"4 slices"}'::jsonb),
+    (16, '{"Canned Chickpeas":"1 x 400g can, drained","Red Onion":"1/2","Tomato":"1 medium","Cilantro":"A small handful","Lemon Juice":"2 tbsp","Chaat Masala":"1 tsp"}'::jsonb),
+    (17, '{"Ground Beef":"250g","Cooked Rice":"300g","Spinach":"100g","Carrots":"2","Eggs":"2","Soy Sauce":"2 tbsp","Sesame Oil":"1 tbsp"}'::jsonb),
+    (18, '{"Eggplant":"1 large","Zucchini":"2 medium","Bell Pepper":"1","Onion":"1","Tomato":"3 medium","Olive Oil":"3 tbsp","Herbs de Provence":"1 tsp"}'::jsonb),
+    (19, '{"Coconut Milk":"400ml","Vegan Red Curry Paste":"2 tbsp","Broccoli":"1 small head","Bell Pepper":"1","Tofu":"300g","Jasmine Rice":"300g"}'::jsonb),
+    (20, '{"Chicken":"800g","Tomatoes":"3 medium","Ginger":"1 tbsp, grated","Garlic":"4 cloves","Green Chilies":"2","Cumin Powder":"1 tsp","Coriander Powder":"2 tsp","Oil":"3 tbsp","Salt":"To taste","Fresh Coriander":"A small handful"}'::jsonb),
+    (21, '{"Chickpeas":"2 x 400g cans, drained","Onion":"2","Tomatoes":"3 medium","Ginger":"1 tbsp, grated","Garlic":"3 cloves","Garam Masala":"1 tsp","Turmeric":"1/2 tsp","Cilantro":"A small handful","Oil":"2 tbsp"}'::jsonb),
+    (22, '{"Ground Beef":"500g","Potatoes":"3 medium","Onion":"1 large","Tomatoes":"2 medium","Ginger":"1 tbsp, grated","Garlic":"3 cloves","Cumin":"1 tsp","Coriander":"1 tsp","Oil":"3 tbsp","Fresh Coriander":"A small handful"}'::jsonb),
+    (23, '{"Red Lentils":"250g","Onion":"1 large","Tomatoes":"2 medium","Garlic":"4 cloves","Cumin Seeds":"1 tsp","Turmeric":"1/2 tsp","Red Chili Powder":"1/2 tsp","Oil":"3 tbsp","Salt":"To taste"}'::jsonb),
+    (24, '{"Chicken":"800g","Yogurt":"150g","Lemon Juice":"2 tbsp","Tikka Masala":"2 tbsp","Ginger":"1 tbsp, grated","Garlic":"3 cloves","Red Chili Powder":"1/2 tsp","Mint Chutney":"4 tbsp","Onion":"1"}'::jsonb),
+    (25, '{"Rice":"500g","Tomato Paste":"3 tbsp","Bell Peppers":"2","Onion":"1 large","Scotch Bonnet":"1","Thyme":"1 tsp","Curry Powder":"2 tsp","Chicken Broth":"750ml","Oil":"4 tbsp","Salt":"To taste"}'::jsonb),
+    (26, '{"Black Beans":"500g dried or 3 x 400g cans, drained","Pork Sausage":"300g","Bacon":"150g","Onion":"1 large","Garlic":"4 cloves","Bay Leaves":"2","Orange":"1"}'::jsonb),
+    (27, '{"Eggs":"3","Canned Tomatoes":"400g","Bell Pepper":"1","Onion":"1","Garlic":"2 cloves","Cumin":"1 tsp","Paprika":"1 tsp","Feta Cheese":"50g","Olive Oil":"1 tbsp"}'::jsonb),
+    (28, '{"Canned Chickpeas":"2 x 400g cans, drained","Garlic":"2 cloves","Parsley":"A small bunch","Cumin":"1 tsp","Flour":"2 tbsp","Pita Bread":"3","Tahini":"3 tbsp","Lettuce":"A handful","Oil":"For frying"}'::jsonb),
+    (29, '{"Sushi-Grade White Fish":"300g","Lime Juice":"120ml","Red Onion":"1/2","Cilantro":"A small handful","Aji Amarillo Paste":"1 tbsp","Sweet Potato":"1 medium","Salt":"To taste"}'::jsonb),
+    (30, '{"Beets":"500g","Cabbage":"200g","Potatoes":"2 medium","Carrots":"2","Onion":"1","Vegetable Broth":"1.5 litres","Sour Cream":"4 tbsp","Fresh Dill":"A small handful","Olive Oil":"2 tbsp"}'::jsonb),
+    (31, '{"Chicken Thighs":"800g","Yogurt":"150g","Lemon Juice":"2 tbsp","Garlic":"4 cloves","Cumin":"1 tsp","Coriander":"1 tsp","Turmeric":"1/2 tsp","Pita Bread":"4","Lettuce":"A handful","Tomatoes":"2 medium","Garlic Sauce":"4 tbsp"}'::jsonb),
+    (32, '{"Pasta":"200g","Shrimp":"200g","Garlic":"3 cloves","Butter":"30g","Heavy Cream":"150ml","Parmesan Cheese":"40g","Parsley":"2 tbsp, chopped"}'::jsonb),
+    (33, '{"Chicken":"600g","Gluten-Free Tamari":"3 tbsp","Turmeric":"1 tsp","Peanut Butter":"4 tbsp","Coconut Milk":"200ml","Garlic":"3 cloves","Lime":"1"}'::jsonb),
+    (34, '{"Sushi Rice":"150g","Sushi-Grade Fresh Tuna":"200g","Soy Sauce":"2 tbsp","Sesame Oil":"1 tsp","Avocado":"1","Cucumber":"1/2","Edamame":"100g"}'::jsonb),
+    (35, '{"Elbow Macaroni":"75g","Milk":"120ml","Cheddar Cheese":"60g","Butter":"1 tbsp","Flour":"1 tbsp","Salt":"To taste","Pepper":"To taste"}'::jsonb),
+    (36, '{"Cooked Rice":"1 cup","Egg":"1","Frozen Peas":"30g","Soy Sauce":"1 tbsp","Sesame Oil":"1 tsp","Green Onions":"1"}'::jsonb),
+    (37, '{"Flour Tortilla":"1 large","Shredded Cheese":"50g","Black Beans":"50g","Salsa":"2 tbsp","Butter":"1 tsp"}'::jsonb),
+    (38, '{"Large Tortilla":"1","Cooked Chicken Breast":"1/2 breast","Romaine Lettuce":"A handful","Halal Caesar Dressing":"2 tbsp","Parmesan Cheese":"15g"}'::jsonb),
+    (39, '{"Eggs":"2–3","Cherry Tomatoes":"5–6","Fresh Basil":"A few leaves","Olive Oil":"1 tsp","Salt":"To taste","Black Pepper":"To taste"}'::jsonb),
+    (40, '{"Spaghetti":"75g","Butter":"1 tbsp","Garlic":"1 clove","Vegetarian Parmesan Cheese":"20g","Parsley":"1 tbsp, chopped"}'::jsonb),
+    (51, '{"Chickpeas":"1 x 400g can, drained","Olive Oil":"1 tbsp","Paprika":"1 tsp","Garlic Powder":"1/2 tsp","Cumin":"1/2 tsp","Salt":"To taste"}'::jsonb),
+    (52, '{"Vegan Bread":"2 slices","Hummus":"3 tbsp","Bell Pepper":"1/2","Zucchini":"1/2","Red Onion":"1/4","Olive Oil":"1 tsp","Lettuce":"A handful"}'::jsonb),
+    (53, '{"Kidney Beans":"1 x 400g can, drained","Cannellini Beans":"1 x 400g can, drained","Black Beans":"1 x 400g can, drained","Canned Tomatoes":"400g","Onion":"1","Garlic":"3 cloves","Vegetable Broth":"750ml","Paprika":"1 tsp","Olive Oil":"1 tbsp"}'::jsonb),
+    (54, '{"Green Lentils":"150g","Cucumber":"1/2","Cherry Tomatoes":"150g","Red Onion":"1/4","Fresh Parsley":"2 tbsp, chopped","Lemon Juice":"2 tbsp","Olive Oil":"1 tbsp"}'::jsonb),
+    (55, '{"Sweet Potato":"1 medium","Black Beans":"1 x 400g can, drained","Gluten-Free Tortilla Wrap":"2","Red Onion":"1/2","Cumin":"1 tsp","Paprika":"1 tsp","Lime Juice":"1 tbsp"}'::jsonb),
+    (56, '{"Vegan Bread":"2 slices","Mushrooms":"150g","Garlic":"2 cloves","Olive Oil":"1 tbsp","Fresh Parsley":"1 tbsp, chopped","Salt":"To taste","Black Pepper":"To taste"}'::jsonb),
+    (57, '{"Carrots":"500g","Onion":"1","Garlic":"2 cloves","Vegetable Broth":"1 litre","Fresh Coriander":"A small handful","Ground Coriander":"1 tsp","Olive Oil":"1 tbsp"}'::jsonb),
+    (58, '{"Chickpeas":"1 x 400g can, drained","Cucumber":"1/2","Cherry Tomatoes":"150g","Red Onion":"1/4","Kalamata Olives":"50g","Fresh Parsley":"1 tbsp, chopped","Lemon Juice":"1 tbsp","Olive Oil":"1 tbsp"}'::jsonb),
+    (59, '{"Bread":"2 slices","Cheddar Cheese":"40g","Tomato":"1/2","Butter":"1 tsp","Black Pepper":"To taste"}'::jsonb),
+    (60, '{"Banana":"1","Certified Gluten-Free Rolled Oats":"80g","Peanut Butter":"2 tbsp","Cinnamon":"1/2 tsp"}'::jsonb)
+) AS v(id, ingredient_quantities)
+WHERE r.id = v.id;
+
 -- Reset the identity sequence so future recipe IDs
 -- continue after the highest inserted ID.
 
