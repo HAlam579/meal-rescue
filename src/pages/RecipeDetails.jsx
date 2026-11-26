@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
+import CookingMode from '../components/CookingMode';
 
 export default function RecipeDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [recipe, setRecipe] = useState(null);
+  const [isCooking, setIsCooking] = useState(false);
   const [loading, setLoading] = useState(true);
   const [averageRating, setAverageRating] = useState(0);
   const [ratingCount, setRatingCount] = useState(0);
@@ -157,14 +159,27 @@ export default function RecipeDetails() {
         </div>
 
         {/* Action Buttons */}
-        <button className="btn-primary" style={{ width: '100%', marginBottom: '15px' }}>
+        <button
+          className="btn-primary"
+          style={{ width: '100%', marginBottom: '15px' }}
+          onClick={() => setIsCooking(true)}
+          disabled={!recipe.instructions?.trim()}
+        >
           Start cooking
         </button>
+
         <button className="btn-secondary" style={{ width: '100%' }}>
           Add missing item to list
         </button>
 
       </div>
+
+      {isCooking && (
+        <CookingMode
+          recipe={recipe}
+          onClose={() => setIsCooking(false)}
+        />
+      )}
     </div>
   );
 }
