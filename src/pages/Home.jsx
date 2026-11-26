@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
@@ -64,22 +64,6 @@ function getExpiryMessage(days) {
 
 export default function Home() {
   const navigate = useNavigate();
-  const location = useLocation();
-
-  const [signupMessage, setSignupMessage] = useState('');
-  useEffect(() => {
-    if (location.state?.signupSuccess) {
-      setSignupMessage(
-        'Account created successfully! Welcome to Meal Rescue.'
-      );
-
-      navigate('/', {
-        replace: true,
-        state: null
-      })
-    }
-  }, [location.state, navigate]);
-
   const [userName, setUserName] = useState('there');
   const [expiringItems, setExpiringItems] = useState([]);
   const [recipes, setRecipes] = useState([]);
@@ -90,7 +74,6 @@ export default function Home() {
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isQuickAdding, setIsQuickAdding] = useState(false);
-
 
   const handleQuickAdd = async (e) => {
     e.preventDefault();
@@ -187,23 +170,6 @@ export default function Home() {
         <ProfileButton />
 
       </div>
-
-      {signupMessage && (
-        <div
-          role="status"
-          style={{
-            padding: '15px',
-            marginBottom: '20px',
-            borderRadius: '15px',
-            backgroundColor: 'var(--oat-100)',
-            color: 'var(--aubergine-900)',
-            fontWeight: 'bold',
-            textAlign: 'center'
-          }}
-        >
-          ✓ {signupMessage}
-        </div>
-      )}
 
       {/* Main Title */}
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '46px', color: 'var(--aubergine-900)', textAlign: 'center', marginBottom: '30px', lineHeight: '1.1' }}>

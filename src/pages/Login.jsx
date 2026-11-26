@@ -7,6 +7,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState('');
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -15,6 +16,7 @@ export default function Login() {
   const handleAuth = async (e) => {
     e.preventDefault();
     setError(null);
+    setSuccessMessage('');
 
     const { error } = isSignUp
       ? await supabase.auth.signUp({ email, password })
@@ -22,12 +24,14 @@ export default function Login() {
 
     if (error) {
       setError(error.message);
+    } else if (isSignUp) {
+      setSuccessMessage('Account created successfully! Welcome to Meal Rescue.');
+
+      setTimeout(() => {
+        navigate('/');
+      }, 2500);
     } else {
-      navigate('/', {
-        state: isSignUp
-        ? { signupSuccess: true }
-        : {}
-      });
+      navigate('/');
     }
   };
 
@@ -53,6 +57,10 @@ export default function Login() {
       </div>
 
       {error && <p style={{ color: 'var(--berry-600)', textAlign: 'center', marginBottom: '10px', fontWeight: 'bold' }}>{error}</p>}
+      {successMessage && (<div role="status" className="success-message">
+        ✓ {successMessage}
+      </div>
+      )}
 
       <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <input
