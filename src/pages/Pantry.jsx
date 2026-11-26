@@ -6,6 +6,8 @@ import AddIngredientForm from '../components/AddIngredientForm';
 import DeleteItemModal from '../components/DeleteItemModal';
 import ScannerModal from '../components/ScannerModal';
 import ProfileButton from '../components/ProfileButton';
+import { getIngredientEmoji } from '../utils/ingredientEmoji';
+import { getDaysUntilExpiry, formatDate, getExpiryStatus, getExpiryMessage } from '../utils/dateUtils';
 
 export default function Pantry() {
   const navigate = useNavigate();
@@ -136,20 +138,6 @@ export default function Pantry() {
     }
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const getExpiryStatus = (item) => {
-    if (!item.expiry_date) return 'noDate';
-
-    const expiry = new Date(item.expiry_date + 'T00:00:00');
-    const diffDays = Math.round((expiry - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays < 0) return 'expired';
-    if (diffDays <= 2) return 'useSoon';
-    return 'fresh';
-  };
-
   const groups = [
     { key: 'useSoon', title: '⚠️ Use Soon' },
     { key: 'fresh', title: '✅ Fresh' },
@@ -157,7 +145,7 @@ export default function Pantry() {
     { key: 'expired', title: '❌ Expired' }
   ].map((group) => ({
     ...group,
-    items: items.filter((item) => getExpiryStatus(item) === group.key)
+    items: items.filter((item) => getExpiryStatus(item.expiry_date) === group.key)
   }));
 
   if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading pantry...</p>;
@@ -249,34 +237,8 @@ export default function Pantry() {
 
                   {group.items.map((item) => {
                     const hasExpiryDate = Boolean(item.expiry_date);
-
-                    const expiry = hasExpiryDate
-                      ? new Date(item.expiry_date + 'T00:00:00')
-                      : null;
-
-                    const formattedExpiryDate = expiry
-                      ? expiry.toLocaleDateString('en-GB', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric'
-                      })
-                      : null;
-
-                    const diffDays = expiry
-                      ? Math.round((expiry - today) / (1000 * 60 * 60 * 24))
-                      : null;
-
-                    const getEmoji = (name) => {
-                      const n = name.toLowerCase();
-                      if (n.includes('milk')) return '🥛';
-                      if (n.includes('spinach')) return '🥬';
-                      if (n.includes('chicken')) return '🍗';
-                      if (n.includes('egg')) return '🥚';
-                      if (n.includes('cheese')) return '🧀';
-                      if (n.includes('bread')) return '🍞';
-                      if (n.includes('tomato')) return '🍅';
-                      return '🍎';
-                    };
+                    const formattedExpiryDate = formatDate(item.expiry_date);
+                    const diffDays = getDaysUntilExpiry(item.expiry_date);
 
                     return (
                       <div
@@ -293,7 +255,7 @@ export default function Pantry() {
                         }}>
 
                           <span style={{ fontSize: '24px' }}>
-                            {getEmoji(item.ingredient_name)}
+                            {getIngredientEmoji(item.ingredient_name)}
                           </span>
 
                           <div>
@@ -316,14 +278,7 @@ export default function Pantry() {
                               <p style={{
                                 fontSize: '12px', color: 'var(--aubergine-700)', margin: 0
                               }}>
-
-                                {diffDays < 0
-                                  ? 'Expired'
-                                  : diffDays === 0
-                                    ? 'Expires today'
-                                    : diffDays === 1
-                                      ? 'Expires tomorrow'
-                                      : `Expires in ${diffDays} day(s)`}
+                                {getExpiryMessage(diffDays)}
                               </p>
                             )}
                           </div>

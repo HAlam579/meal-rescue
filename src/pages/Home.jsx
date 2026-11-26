@@ -6,6 +6,8 @@ import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
 import AddIngredientForm from '../components/AddIngredientForm';
+import { getIngredientEmoji } from '../utils/ingredientEmoji';
+import { getDaysUntilExpiry, getExpiryMessage } from '../utils/dateUtils';
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -14,44 +16,6 @@ function getGreeting() {
   if (hour < 17) return 'Good afternoon,';
   return 'Good evening,';
 }
-
-function getIngredientEmoji(name) {
-  const ingredient = name.toLowerCase();
-
-  if (ingredient.includes('milk')) return '🥛';
-  if (ingredient.includes('spinach')) return '🥬';
-  if (ingredient.includes('chicken')) return '🍗';
-  if (ingredient.includes('egg')) return '🥚';
-  if (ingredient.includes('cheese')) return '🧀';
-  if (ingredient.includes('bread')) return '🍞';
-  if (ingredient.includes('tomato')) return '🍅';
-  if (ingredient.includes('carrot')) return '🥕';
-  if (ingredient.includes('apple')) return '🍎';
-  if (ingredient.includes('banana')) return '🍌';
-  if (ingredient.includes('potato')) return '🥔';
-  if (ingredient.includes('fish')) return '🐟';
-
-  return '🍎';
-}
-
-function getDaysUntilExpiry(expiryDate) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const expiry = new Date(expiryDate + 'T00:00:00');
-  const diffTime = expiry - today;
-
-  return Math.round(diffTime / (1000 * 60 * 60 * 24));
-}
-
-function getExpiryMessage(days) {
-  if (days < 0) return 'Expired';
-  if (days === 0) return 'Expires today';
-  if (days === 1) return 'Expires tomorrow';
-
-  return `Expires in ${days} days`;
-}
-
 
 export default function Home() {
   const navigate = useNavigate();
@@ -106,7 +70,7 @@ export default function Home() {
           // Profile Fetching
           const { data: profile, error } = await supabase
             .from('profiles')
-            .select('display_name, avatar_emoji')
+            .select('display_name')
             .eq('id', user.id)
             .maybeSingle();
 
@@ -196,7 +160,11 @@ export default function Home() {
       <div style={{ marginBottom: '35px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
           <h3 style={{ fontSize: '18px' }}>Use soon</h3>
-          <span style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>See all</span>
+          <span 
+          onClick={() => navigate('/pantry')}
+          style={{ color: 'var(--terracotta-500)', fontSize: '14px', 
+          fontWeight: 'bold', cursor: 'pointer' }}>
+            See all</span>
         </div>
 
         {expiringItems.length === 0 ? (
