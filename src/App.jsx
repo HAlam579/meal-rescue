@@ -33,7 +33,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={!session ? <Login /> : <Navigate to="/" />} />        
+        <Route path="/login" element={<Login />} />
         <Route path="/" element={session ? <Home /> : <Navigate to="/login" />} />
         <Route path="/recipes" element={session ? <Recipes /> : <Navigate to="/login" />} />
         <Route path="/recipe/:id" element={session ? <RecipeDetails /> : <Navigate to="/login" />} />

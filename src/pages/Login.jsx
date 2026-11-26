@@ -25,6 +25,8 @@ export default function Login() {
     if (error) {
       setError(error.message);
     } else if (isSignUp) {
+      console.log('Signup successful! Showing message.');
+
       setSuccessMessage('Account created successfully! Welcome to Meal Rescue.');
 
       setTimeout(() => {
@@ -57,9 +59,25 @@ export default function Login() {
       </div>
 
       {error && <p style={{ color: 'var(--berry-600)', textAlign: 'center', marginBottom: '10px', fontWeight: 'bold' }}>{error}</p>}
-      {successMessage && (<div role="status" className="success-message">
-        ✓ {successMessage}
-      </div>
+
+      {successMessage && (
+        <div
+          role="status"
+          style={{
+
+            display: 'block',
+            backgroundColor: '#fff9f2',
+            color: '#3a1d4a',
+            border: '2px solid #6b7a3a',
+            padding: '15px',
+            marginBottom: '20px',
+            borderRadius: '15px',
+            fontWeight: 'bold',
+            textAlign: 'center'
+          }}
+        >
+          ✓ {successMessage}
+        </div>
       )}
 
       <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
