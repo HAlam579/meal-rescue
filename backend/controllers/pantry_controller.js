@@ -15,17 +15,15 @@ export const addPantryItem = async (req, res) => {
       });
     }
 
-    if (!expiry_date) {
-      return res.status(400).json({
-        error: "Expiry date is required",
-      });
-    }
-
     const user_id = req.user.id; // User ID from token
 
     const { data, error } = await req.supabase
       .from("pantry")
-      .insert([{ ingredient_name, expiry_date, user_id }])
+      .insert([{ 
+        ingredient_name: ingredient_name, 
+        expiry_date: expiry_date || null, 
+        user_id 
+      }])
       .select();
 
     if (error) throw error;

@@ -5,6 +5,7 @@ import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
+import AddIngredientForm from '../components/AddIngredientForm';
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -33,16 +34,6 @@ function getIngredientEmoji(name) {
   return '🍎';
 }
 
-function getTodayDate() {
-  const today = new Date();
-
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-}
-
 function getDaysUntilExpiry(expiryDate) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -69,22 +60,11 @@ export default function Home() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [quickAddItem, setQuickAddItem] = useState('');
-  const [quickAddDate, setQuickAddDate] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isQuickAdding, setIsQuickAdding] = useState(false);
 
-  const handleQuickAdd = async (e) => {
-    e.preventDefault();
-    const ingredientName = quickAddItem.trim();
-    const expiryDate = quickAddDate;
-
-    if (!ingredientName || !expiryDate) {
-      setErrorMessage('Please enter an ingredient and expiry date');
-      return;
-    }
-
+  const handleQuickAdd = async ({ ingredient_name, expiry_date }) => {
     setIsQuickAdding(true);
     setSuccessMessage('');
     setErrorMessage('');
@@ -93,7 +73,7 @@ export default function Home() {
       await apiFetch('/api/pantry', {
         method: 'POST',
         body: JSON.stringify({
-          ingredient_name: ingredientName, expiry_date: expiryDate
+          ingredient_name, expiry_date
         })
       });
 
@@ -101,16 +81,17 @@ export default function Home() {
       const pantryData = await apiFetch('/api/pantry/eat-me-first');
       setExpiringItems(pantryData.expiring_items || []);
 
-      // Clear input
-      setQuickAddItem('');
-      setQuickAddDate('');
-
-      setSuccessMessage(`${ingredientName} added to your pantry!`);
+      setSuccessMessage(`${ingredient_name} added to your pantry!`);
       setTimeout(() => setSuccessMessage(''), 3000)
+
+      return true;
 
     } catch (err) {
       console.error('Error quick adding:', err);
       setErrorMessage('Failed to add item. Please try again.');
+
+      return false;
+
     } finally {
       setIsQuickAdding(false)
     }
@@ -180,54 +161,12 @@ export default function Home() {
       <div style={{ marginBottom: '30px' }}>
         <p style={{ fontWeight: 'bold', marginBottom: '10px', fontSize: '14px' }}>Add to your kitchen</p>
 
-        <form
-          onSubmit={handleQuickAdd}
-          style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '600px' }}
-        >
-          <input
-            type="text"
-            placeholder="Add an ingredient"
-            value={quickAddItem}
-            onChange={(e) => setQuickAddItem(e.target.value)}
-            required
-            style={{ padding: '16px', borderRadius: '15px', border: '1px solid var(--oat-300)', backgroundColor: 'var(--oat-50)', fontSize: '16px', outline: 'none', color: 'var(--aubergine-900)' }}
-          />
-
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <input
-              type="date"
-              value={quickAddDate}
-              onChange={(e) => setQuickAddDate(e.target.value)}
-              min={getTodayDate()}
-              required
-              aria-label="Ingredient expiry date"
-              style={{
-                flex: 1,
-                minWidth: 0,
-                padding: '16px',
-                borderRadius: '15px',
-                border: '1px solid var(--oat-300)',
-                backgroundColor: 'var(--oat-50)',
-                fontSize: '16px',
-                outline: 'none',
-                color: 'var(--aubergine-900)'
-              }}
-            />
-
-            <button
-              type='submit'
-              disabled={isQuickAdding}
-              style={{
-                padding: '0 20px', borderRadius: '15px', backgroundColor: 'var(--terracotta-700)', color: 'white',
-                border: '2px solid var(--aubergine-900)', fontWeight: 'bold', fontSize: '22px',
-                cursor: isQuickAdding ? 'not-allowed' : 'pointer',
-                opacity: isQuickAdding ? 0.6 : 1
-              }}
-            >
-              {isQuickAdding ? '...' : '+'}
-            </button>
-          </div>
-        </form>
+        <AddIngredientForm
+          onAdd={handleQuickAdd}
+          isAdding={isQuickAdding}
+          buttonLabel='+'
+          compact
+        />
 
         {successMessage && (
           <p style={{ color: 'var(--aubergine-700)', fontSize: '14px', fontWeight: 'bold', marginTop: '10px' }}>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
+import AddIngredientForm from '../components/AddIngredientForm';
 import DeleteItemModal from '../components/DeleteItemModal';
 import ScannerModal from '../components/ScannerModal';
 import ProfileButton from '../components/ProfileButton';
@@ -11,8 +12,6 @@ export default function Pantry() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [newItemName, setNewItemName] = useState('');
-  const [newItemDate, setNewItemDate] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
   const [showScanner, setShowScanner] = useState(false);
@@ -35,15 +34,7 @@ export default function Pantry() {
     fetchPantry();
   }, []);
 
-  const handleAddItem = async (e) => {
-    e.preventDefault();
-
-    const ingredientName = newItemName.trim();
-    if (!ingredientName || !newItemDate) {
-      setErrorMessage('Please enter an item name and expiry date.');
-      return;
-    }
-
+  const handleAddItem = async ({ ingredient_name, expiry_date }) => {
     setIsAdding(true);
     setSuccessMessage('');
     setErrorMessage('');
@@ -51,20 +42,19 @@ export default function Pantry() {
     try {
       await apiFetch('/api/pantry', {
         method: 'POST',
-        body: JSON.stringify({ ingredient_name: ingredientName, expiry_date: newItemDate })
+        body: JSON.stringify({ ingredient_name, expiry_date })
       });
 
-      setSuccessMessage(`${ingredientName} added to your pantry!`);
-
-      setNewItemName('');
-      setNewItemDate('');
+      setSuccessMessage(`${ingredient_name} added to your pantry!`);
 
       await fetchPantry();
 
       setTimeout(() => setSuccessMessage(''), 3000);
+      return true;
     } catch (err) {
       console.error("Error adding item:", err);
       setErrorMessage('Failed to add item. Please try again.');
+      return false;
     } finally {
       setIsAdding(false);
     }
@@ -204,26 +194,10 @@ export default function Pantry() {
           </button>
         </div>
 
-        <form onSubmit={handleAddItem} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <input
-            type="text"
-            placeholder="Item name (e.g. Milk)"
-            value={newItemName}
-            onChange={(e) => setNewItemName(e.target.value)}
-            required
-            style={{ padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)' }}
-          />
-          <input
-            type="date"
-            value={newItemDate}
-            onChange={(e) => setNewItemDate(e.target.value)}
-            required
-            style={{ padding: '12px', borderRadius: '10px', border: '1px solid var(--oat-300)' }}
-          />
-          <button type="submit" className="btn-primary" disabled={isAdding} style={{ marginTop: '5px' }}>
-            {isAdding ? 'Adding...' : 'Add to Pantry'}
-          </button>
-        </form>
+        <AddIngredientForm
+          onAdd={handleAddItem}
+          isAdding={isAdding}
+        />
       </div>
 
       <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>Your Ingredients</h2>
@@ -236,14 +210,23 @@ export default function Pantry() {
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
-            const expiry = new Date(item.expiry_date + 'T00:00:00');
-            const formattedExpiryDate = expiry.toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            });
+            const hasExpiryDate = Boolean(item.expiry_date);
 
-            const diffDays = Math.round((expiry - today) / (1000 * 60 * 60 * 24));
+            const expiry = hasExpiryDate
+              ? new Date(item.expiry_date + 'T00:00:00')
+              : null;
+
+            const formattedExpiryDate = expiry
+              ? expiry.toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+              })
+              : null;
+
+            const diffDays = expiry
+              ? Math.round((expiry - today) / (1000 * 60 * 60 * 24))
+              : null;
 
             const getEmoji = (name) => {
               const n = name.toLowerCase();
@@ -258,30 +241,36 @@ export default function Pantry() {
             };
 
             return (
-              <div key={item.id || idx} className="card" style={{ padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+              <div key={item.id || idx} className="card" style={{ padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '15px', minWidth: 0, flex: 1 }}>
                   <span style={{ fontSize: '24px' }}>{getEmoji(item.ingredient_name)}</span>
                   <div>
                     <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>{item.ingredient_name}</p>
 
                     <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
-                      Expiry date: {formattedExpiryDate}
+                      {hasExpiryDate
+                        ? `Expiry date: ${formattedExpiryDate}`
+                        : 'No expiry date'}
                     </p>
 
-                    <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
-                      {diffDays < 0
-                        ? 'Expired'
-                        : diffDays === 0
-                          ? 'Expires today'
-                          : diffDays === 1
-                            ? 'Expires tomorrow'
-                            : `Expires in ${diffDays} day(s)`}
-                    </p>
+                    {hasExpiryDate && (
+                      <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
+                        {diffDays < 0
+                          ? 'Expired'
+                          : diffDays === 0
+                            ? 'Expires today'
+                            : diffDays === 1
+                              ? 'Expires tomorrow'
+                              : `Expires in ${diffDays} day(s)`}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  {diffDays < 0 ? (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+                  {!hasExpiryDate ? (
+                    <span className="tag-fresh">No date</span>
+                  ) : diffDays < 0 ? (
                     <span className="tag-expired">Expired</span>
                   ) : diffDays <= 2 ? (
                     <span className="tag-use-soon">⚠️ Use soon</span>
