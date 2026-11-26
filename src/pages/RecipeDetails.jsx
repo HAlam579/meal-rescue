@@ -146,13 +146,15 @@ export default function RecipeDetails() {
           <span style={{ fontSize: '12px', color: 'var(--aubergine-700)' }}>For {recipe.servings} people</span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '30px' }}>
+        <div className="ingredient-grid" style={{ marginBottom: '30px' }}>
           {recipe.ingredients?.map((ing, idx) => {
             const hasIngredient =
               ingredientOverrides[idx] ??
               pantryItems.some(item =>
                 ingredientsMatch(ing, item.ingredient_name)
               );
+
+            const quantity = recipe.ingredient_quantities?.[ing];
 
             return (
               <label
@@ -166,8 +168,10 @@ export default function RecipeDetails() {
                     : '1px solid var(--terracotta-500)',
                 }}
               >
-                <span style={{ fontWeight: 'bold', fontSize: '14px' }}>
-                  {ing}
+                <span style={{
+                  fontWeight: 'bold', fontSize: '14px', color: 'var(--aubergine-900)'
+                }}>
+                  {quantity ? `${quantity} ${ing}` : ing}
                 </span>
 
                 <div style={{
