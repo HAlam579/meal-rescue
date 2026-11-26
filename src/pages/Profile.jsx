@@ -26,18 +26,32 @@ export default function Profile() {
 
       if (!user) return;
 
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', user.id)
-        .single();
+        .maybeSingle();
+
+      if (error) {
+        console.error('Error loading profile:', error);
+        return;
+      }
 
       if (data) {
         setDisplayName(data.display_name || '');
         setAvatarEmoji(data.avatar_emoji || '🍳');
         setDietaryPreferences(data.dietary_preferences || []);
+      } else {
+        const { error: insertError } = await supabase
+          .from('profiles')
+          .insert({ id: user.id });
+
+        if (insertError) {
+          console.error('Error creating profile:', insertError);
+        }
       }
     }
+
     loadProfile();
   }, []);
 
@@ -61,15 +75,15 @@ export default function Profile() {
         .from('profiles')
         .select('*')
         .eq('id', user.id)
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
 
-      if (data) {
-        setDisplayName(data.display_name || '');
-        setAvatarEmoji(data.avatar_emoji || '🍳');
-        setDietaryPreferences(data.dietary_preferences || []);
-      }
+
+      setDisplayName(data?.display_name || '');
+      setAvatarEmoji(data?.avatar_emoji || '🍳');
+      setDietaryPreferences(data?.dietary_preferences || []);
+
 
       setIsEditing(false);
     } catch (err) {
