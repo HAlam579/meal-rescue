@@ -31,3 +31,6 @@ dist-ssr
 
 # Supabase local temporary files
 supabase/.temp/
+
+# Postman Local workspace files
+backend/tests/Meal Rescue API Tests/
