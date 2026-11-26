@@ -27,13 +27,58 @@ export default function AddIngredientForm({
         }
     };
 
+    const inputStyle = {
+        padding: compact ? '16px' : '12px',
+        borderRadius: compact ? '15px' : '10px',
+        border: '1px solid var(--oat-300)',
+        backgroundColor: compact ? 'var(--oat-50)' : undefined,
+        fontSize: compact ? '16px' : '14px',
+        outline: 'none',
+        color: 'var(--aubergine-900)'
+    };
+
+    const dateInput = (
+        <input
+            type="date"
+            value={expiryDate}
+            onChange={(e) => setExpiryDate(e.target.value)}
+            aria-label="Ingredient expiry date (optional)"
+            style={{
+                ...inputStyle,
+                flex: 1,
+                minWidth: 0
+            }}
+        />
+    );
+
+    const submitButton = (
+        <button
+            type="submit"
+            disabled={isAdding || !ingredientName.trim()}
+            className="btn-primary"
+            style={{
+                opacity: isAdding || !ingredientName.trim() ? 0.6 : 1,
+                cursor: isAdding || !ingredientName.trim() ? 'not-allowed' : 'pointer',
+                ...(compact ? {
+                    width: '60px',
+                    minWidth: '60px',
+                    padding: '0',
+                    borderRadius: '15px',
+                    fontSize: '22px'
+                } : {
+                    marginTop: '5px'
+                })
+            }}
+        >
+            {isAdding ? (compact ? '...' : 'Adding...') : buttonLabel}
+        </button>
+    );
+
     return (
         <form
             onSubmit={handleSubmit}
             style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '10px'
+                display: 'flex', flexDirection: 'column', gap: '10px'
             }}
         >
             <input
@@ -42,50 +87,22 @@ export default function AddIngredientForm({
                 value={ingredientName}
                 onChange={(e) => setIngredientName(e.target.value)}
                 required
-                style={{
-                    padding: compact ? '16px' : '12px',
-                    borderRadius: compact ? '15px' : '10px',
-                    border: '1px solid var(--oat-300)',
-                    backgroundColor: compact ? 'var(--oat-50)' : undefined,
-                    fontSize: compact ? '16px' : '14px',
-                    outline: 'none',
-                    color: 'var(--aubergine-900)'
-                }}
+                style={inputStyle}
             />
 
-            <input
-                type="date"
-                value={expiryDate}
-                onChange={(e) => setExpiryDate(e.target.value)}
-                aria-label="Ingredient expiry date (optional)"
-                style={{
-                    padding: compact ? '16px' : '12px',
-                    borderRadius: compact ? '15px' : '10px',
-                    border: '1px solid var(--oat-300)',
-                    backgroundColor: compact ? 'var(--oat-50)' : undefined,
-                    fontSize: compact ? '16px' : '14px',
-                    outline: 'none',
-                    color: 'var(--aubergine-900)'
-                }}
-            />
-
-            <button
-                type="submit"
-                disabled={isAdding || !ingredientName.trim()}
-                className="btn-primary"
-                style={{
-                    marginTop: '5px',
-                    opacity: isAdding || !ingredientName.trim() ? 0.6 : 1,
-                    cursor: isAdding || !ingredientName.trim() ? 'not-allowed' : 'pointer',
-                    ...(compact ? {
-                        padding: '0 20px',
-                        borderRadius: '15px',
-                        fontSize: '22px'
-                    } : {})
-                }}
-            >
-                {isAdding ? 'Adding...' : buttonLabel}
-            </button>
+            {compact ? (
+                <div style={{
+                    display: 'flex', gap: '10px', alignItems: 'stretch'
+                }}>
+                    {dateInput}
+                    {submitButton}
+                </div>
+            ) : (
+                <>
+                    {dateInput}
+                    {submitButton}
+                </>
+            )}
         </form>
     );
 }
