@@ -116,13 +116,17 @@ export default function Recipes() {
 
       <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '10px', marginBottom: '20px', scrollbarWidth: 'none' }}>
         <button
-          onClick={() => { setActiveFilters([]); setSearchQuery('');}}
+          onClick={() => { setActiveFilters([]); setSearchQuery(''); }}
           style={{
             padding: '8px 12px',
             borderRadius: '20px',
             border: '1px solid var(--aubergine-900)',
-            backgroundColor: activeFilters.length === 0 ? 'var(--aubergine-900)' : 'transparent',
-            color: activeFilters.length === 0 ? 'white' : 'var(--aubergine-900)',
+            backgroundColor: activeFilters.length === 0 && !searchQuery.trim()
+              ? 'var(--aubergine-900)'
+              : 'transparent',
+            color: activeFilters.length === 0 && !searchQuery.trim()
+              ? 'white'
+              : 'var(--aubergine-900)',
             fontWeight: 'bold',
             whiteSpace: 'nowrap',
             cursor: 'pointer'
