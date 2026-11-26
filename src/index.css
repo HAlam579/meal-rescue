@@ -422,6 +422,34 @@ h3 {
   }
 }
 
+.shopping-list-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: var(--aubergine-900);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.shopping-list-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.shopping-list-link:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 /* Recipe ingredient grid */
 .ingredient-grid {

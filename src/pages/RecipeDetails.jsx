@@ -17,6 +17,9 @@ export default function RecipeDetails() {
   const [isRating, setIsRating] = useState(false);
   const [pantryItems, setPantryItems] = useState([]);
   const [ingredientOverrides, setIngredientOverrides] = useState({});
+  const [isAddingToList, setIsAddingToList] = useState(false);
+  const [shoppingListMessage, setShoppingListMessage] = useState('');
+  const [shoppingListError, setShoppingListError] = useState('');
 
   useEffect(() => {
     async function fetchRecipeAndRating() {
@@ -63,6 +66,85 @@ export default function RecipeDetails() {
       console.error("Error submitting rating:", err);
     } finally {
       setIsRating(false);
+    }
+  };
+
+  const handleAddMissingToList = async () => {
+    const missingIngredients = (recipe.ingredients || []).filter(
+      (ing, idx) => {
+        const hasIngredient =
+          ingredientOverrides[idx] ??
+          pantryItems.some(item =>
+            ingredientsMatch(ing, item.ingredient_name)
+          );
+
+        return !hasIngredient;
+      }
+    );
+
+    setShoppingListMessage('');
+    setShoppingListError('');
+
+    if (missingIngredients.length === 0) {
+      setShoppingListMessage('You already have all the ingredients!');
+      return;
+    }
+
+    try {
+      setIsAddingToList(true);
+
+      const existingItems = await apiFetch('/api/shopping-list');
+
+      const existingNames = new Set(
+        existingItems.map(item =>
+          item.ingredient_name.trim().toLowerCase()
+        )
+      );
+
+      let addedCount = 0;
+      let skippedCount = 0;
+
+      for (const ing of missingIngredients) {
+        const normalisedName = ing.trim().toLowerCase();
+
+        if (existingNames.has(normalisedName)) {
+          skippedCount++;
+          continue;
+        }
+
+        await apiFetch('/api/shopping-list', {
+          method: 'POST',
+          body: JSON.stringify({
+            ingredient_name: ing,
+            quantity: recipe.ingredient_quantities?.[ing] || null,
+          }),
+        });
+
+        existingNames.add(normalisedName);
+        addedCount++;
+      }
+
+      if (addedCount > 0 && skippedCount > 0) {
+        setShoppingListMessage(
+          `${addedCount} item(s) added. ${skippedCount} already on your list.`
+        );
+      } else if (addedCount > 0) {
+        setShoppingListMessage(
+          `${addedCount} missing ingredient(s) added to your shopping list!`
+        );
+      } else {
+        setShoppingListMessage(
+          'All missing ingredients are already on your shopping list!'
+        );
+      }
+
+    } catch (err) {
+      console.error('Error adding missing ingredients:', err);
+      setShoppingListError(
+        'Something went wrong while adding ingredients. Please check your shopping list.'
+      );
+    } finally {
+      setIsAddingToList(false);
     }
   };
 
@@ -235,10 +317,43 @@ export default function RecipeDetails() {
           Start cooking
         </button>
 
-        <button className="btn-secondary" style={{ width: '100%' }}>
-          Add missing item to list
+        <button className="btn-secondary"
+          style={{ width: '100%' }}
+          onClick={handleAddMissingToList}
+          disabled={isAddingToList}>
+          {isAddingToList ? 'Adding ingredients...' : 'Add missing items to shopping list'}
         </button>
 
+        <button
+          type="button"
+          className="shopping-list-link"
+          onClick={() => navigate('/shopping-list')}
+        >
+          <span>View your shopping list</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        {shoppingListMessage && (
+          <p
+            role="status"
+            style={{
+              color: 'var(--olive-600)', fontWeight: 'bold', textAlign: 'center',
+              marginTop: '12px', fontSize: '14px',
+            }}>
+            {shoppingListMessage}
+          </p>
+        )}
+
+        {shoppingListError && (
+          <p
+            role="alert"
+            style={{
+              color: 'var(--berry-600)', fontWeight: 'bold', textAlign: 'center',
+              marginTop: '12px', fontSize: '14px'
+            }}>
+            {shoppingListError}
+          </p>
+        )}
       </div>
 
       {isCooking && (
