@@ -10,6 +10,7 @@ import RecipeDetails from './pages/RecipeDetails';
 import Saved from './pages/Saved';
 import Fridge from './pages/Fridge';
 import Pantry from './pages/Pantry';
+import ShoppingList from './pages/ShoppingList';
 
 function App() {
   const [session, setSession] = useState(null);
@@ -39,6 +40,7 @@ function App() {
         <Route path="/recipe/:id" element={session ? <RecipeDetails /> : <Navigate to="/login" />} />
         <Route path="/fridge" element={session ? <Fridge /> : <Navigate to="/login" />} />
         <Route path="/pantry" element={session ? <Pantry /> : <Navigate to="/login" />} />
+        <Route path="/shopping-list" element={session ? <ShoppingList /> : <Navigate to="/login" />} />
         <Route path="/saved" element={session ? <Saved /> : <Navigate to="/login" />} />
         <Route path="/profile" element={session ? <Profile /> : <Navigate to="/login" />} />
       </Routes>

@@ -8,7 +8,7 @@ export default function TabBar() {
     { name: 'Home', path: '/', icon: '🏠' },
     { name: 'Recipes', path: '/recipes', icon: '🍳' },
     { name: 'Fridge', path: '/fridge', icon: '🧊' },
-    { name: 'Pantry', path: '/pantry', icon: '🛒' },
+    { name: 'Pantry', path: '/pantry', icon: '🫙' },
     { name: 'Saved', path: '/saved', icon: '❤️' },
   ];
 
