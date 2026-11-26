@@ -45,6 +45,8 @@ export default function RecipeCard({ recipe }) {
       <button
         onClick={handleHeartClick}
         disabled={loading}
+        aria-label={isFavourited ? 'Remove from favourites' : 'Add to favourites'}
+        aria-pressed={isFavourited}
         style={{
           position: 'absolute', top: '10px', right: '10px', zIndex: 10,
           width: '32px', height: '32px', borderRadius: '50%',
