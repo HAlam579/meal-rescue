@@ -150,12 +150,27 @@ export default function RecipeDetails() {
 
         {/* Instructions */}
         <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', marginBottom: '15px' }}>Instructions</h2>
+
         <div className="card" style={{ marginBottom: '30px' }}>
-          {recipe.instructions.split('\n').map((step, idx) => (
-            <p key={idx} style={{ marginBottom: '15px', lineHeight: '1.5', fontSize: '14px' }}>
-              {step}
-            </p>
-          ))}
+          <ol style={{ paddingLeft: '25px', margin: 0 }}>
+            {recipe.instructions
+              .replace(/\r?\n/g, ' ')
+              .split(/(?<=\.)\s+(?=\d+\.)/)
+              .map(step => step.trim())
+              .filter(step => step.length > 0)
+              .map((step, idx) => (
+                <li
+                  key={idx}
+                  style={{
+                    marginBottom: '15px',
+                    lineHeight: '1.7',
+                    paddingLeft: '5px',
+                  }}
+                >
+                  {step.replace(/^\d+\.\s*/, '')}
+                </li>
+              ))}
+          </ol>
         </div>
 
         {/* Action Buttons */}
