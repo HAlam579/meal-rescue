@@ -6,7 +6,7 @@ export default function ShoppingListItem({ item, onToggle, onDelete }) {
     };
 
     const handleDelete = () => {
-        onDelete(item.id);
+        onDelete(item);
     };
 
     return (

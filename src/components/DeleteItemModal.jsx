@@ -1,4 +1,4 @@
-export default function DeleteItemModal({ item, onClose, onConfirm }) {
+export default function DeleteItemModal({ item, onClose, onConfirm, listName = 'pantry' }) {
   if (!item) return null;
 
   return (
@@ -39,7 +39,7 @@ export default function DeleteItemModal({ item, onClose, onConfirm }) {
           marginBottom: '25px'
         }}>
           Are you sure you want to remove{' '}
-          <strong>{item.ingredient_name}</strong> from your pantry?
+          <strong>{item.ingredient_name}</strong> from your {listName}?
         </p>
 
         <div style={{ display: 'flex', gap: '10px' }}>

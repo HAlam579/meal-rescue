@@ -3,6 +3,7 @@ import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
 import ProfileButton from '../components/ProfileButton';
 import ShoppingListItem from '../components/ShoppingListItem';
+import DeleteItemModal from '../components/DeleteItemModal';
 
 function ShoppingList() {
     const [items, setItems] = useState([]);
@@ -10,6 +11,7 @@ function ShoppingList() {
     const [quantity, setQuantity] = useState('');
     const [loading, setLoading] = useState(true);
     const [isAdding, setIsAdding] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState(null);
     const [error, setError] = useState('');
 
     const fetchItems = async () => {
@@ -90,17 +92,25 @@ function ShoppingList() {
         }
     };
 
-    const handleDelete = async (id) => {
+    const handleDelete = async (item) => {
+        setItemToDelete(item);
+    };
+
+    const confirmDelete = async () => {
+        if (!itemToDelete) return;
+
         try {
             setError('');
 
-            await apiFetch(`/api/shopping-list/${id}`, {
+            await apiFetch(`/api/shopping-list/${itemToDelete.id}`, {
                 method: 'DELETE',
             });
 
             setItems((current) =>
-                current.filter((item) => item.id !== id)
+                current.filter((item) => item.id !== itemToDelete.id)
             );
+
+            setItemToDelete(null);
         } catch (err) {
             setError(err.message);
         }
@@ -211,6 +221,13 @@ function ShoppingList() {
                     )}
                 </>
             )}
+
+            <DeleteItemModal
+                item={itemToDelete}
+                onClose={() => setItemToDelete(null)}
+                onConfirm={confirmDelete}
+                listName='shopping list'
+            />
 
             <TabBar />
         </div>
