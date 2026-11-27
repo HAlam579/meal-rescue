@@ -1,890 +1,1024 @@
 {
-  "info": {
-    "name": "Meal Rescue API Tests",
-    "_postman_id": "meal-rescue-collection-001",
-    "description": "Full test suite for the Meal Rescue API.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000",
-      "type": "string"
-    },
-    {
-      "key": "supabaseUrl",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "supabaseKey",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "accessToken",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "shoppingListItemId",
-      "value": "",
-      "type": "string"
-    }
-  ],
-  "item": [
-    {
-      "name": "Pre-requisite: Get Token",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "apikey",
-            "value": "{{supabaseKey}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{supabaseUrl}}/auth/v1/token?grant_type=password",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"email\":\"test@mealrescue.com\",\"password\":\"password123\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "const res = pm.response.json();",
-              "if (res.access_token) {",
-              "  pm.collectionVariables.set('accessToken', res.access_token);",
-              "  console.log('Token saved');",
-              "} else {",
-              "  console.log('No access_token in response');",
-              "}"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "1. Get All Recipes",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/recipes"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "2. Get Recipes (Halal)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/recipes?dietary=halal"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "3. Get Recipes (Italian)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/recipes?cuisine=italian"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "4. Get One Recipe",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/recipes/1"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "5. Fridge-to-Recipe Match",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/recipes/match?ingredients=Eggs,Spinach"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "6. Get Recipe Rating",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/interactions/ratings/1"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "7. Add New Recipe (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/recipes",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"name\":\"Test Recipe\",\"ingredients\":[\"Test 1\",\"Test 2\"],\"dietary_tags\":[\"vegan\"],\"instructions\":\"1. Test step\",\"cuisine\":\"Test\",\"time_minutes\":10,\"servings\":1,\"image_url\":\"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "8. Import from Social (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/recipes/import-social",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"url\":\"https://tiktok.com/@foodie/video/123\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "9. Add to Pantry (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/pantry",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"ingredient_name\":\"Milk\",\"expiry_date\":\"2026-11-30\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "10. Eat Me First (Locked)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/pantry/eat-me-first"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "11. Get All Pantry Items (Locked)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/pantry"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Response is an array', () => pm.expect(data).to.be.an('array'));",
-              "pm.test('Pantry items have ingredient names', () => {",
-              "  data.forEach(item => pm.expect(item).to.have.property('ingredient_name'));",
-              "});",
-              "pm.test('Pantry items have expiry dates', () => {",
-              "  data.forEach(item => pm.expect(item).to.have.property('expiry_date'));",
-              "});"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "12. Toggle Favourite (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/interactions/favourites/toggle",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"recipe_id\":1}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "13. Get My Favourites (Locked)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/interactions/favourites"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "14. Rate a Recipe (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/interactions/ratings",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"recipe_id\":1,\"rating\":4}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "15. Delete Pantry Item (Locked)",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/pantry/4"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Success message returned', () => {",
-              "  pm.expect(data.message).to.eql('Item deleted successfully');",
-              "});"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "16. Get Shopping List (Locked)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Response is an array', () => pm.expect(data).to.be.an('array'));",
-              "pm.test('Shopping list items have ingredient names', () => {",
-              "  data.forEach(item => pm.expect(item).to.have.property('ingredient_name'));",
-              "});",
-              "pm.test('Shopping list items have checked status', () => {",
-              "  data.forEach(item => pm.expect(item).to.have.property('is_checked'));",
-              "});"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "17. Add Shopping List Item (Locked)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"ingredient_name\":\"Pasta\",\"quantity\":\"500g\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));",
-              "const data = pm.response.json();",
-              "pm.test('Ingredient name is correct', () => pm.expect(data.ingredient_name).to.eql('Pasta'));",
-              "pm.test('Quantity is correct', () => pm.expect(data.quantity).to.eql('500g'));",
-              "pm.collectionVariables.set('shoppingListItemId', data.id);"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "18. Add Shopping List Item (Invalid Name)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"ingredient_name\":\"   \",\"quantity\":\"500g\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 400', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "19. Add Shopping List Item (Invalid Quantity)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"ingredient_name\":\"Milk\",\"quantity\":500}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 400', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "20. Update Shopping List Item (Check Item)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"is_checked\":true}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Item is checked', () => pm.expect(data.is_checked).to.eql(true));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "21. Update Shopping List Item (Uncheck Item)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"is_checked\":false}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Item is unchecked', () => pm.expect(data.is_checked).to.eql(false));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "22. Update Shopping List Item (Quantity)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"quantity\":\"2 packets\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Quantity is updated', () => pm.expect(data.quantity).to.eql('2 packets'));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "23. Update Shopping List Item (Invalid ID)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/abc",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"is_checked\":true}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 400', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "24. Update Shopping List Item (Invalid Checked Status)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"is_checked\":\"yes\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 400', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "25. Update Shopping List Item (Not Found)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/999999999",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"is_checked\":true}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 404', () => pm.response.to.have.status(404));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "26. Delete Shopping List Item (Locked)",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Success message returned', () => pm.expect(data.message).to.eql('Shopping list item deleted successfully'));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "27. Delete Shopping List Item (Invalid ID)",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/abc"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 400', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "28. Delete Shopping List Item (Not Found)",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list/999999999"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 404', () => pm.response.to.have.status(404));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "29. Get Shopping List (Verify Deleted)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/shopping-list"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "const deletedId = Number(pm.collectionVariables.get('shoppingListItemId'));",
-              "pm.test('Deleted item is no longer in the list', () => {",
-              "  pm.expect(data.some(item => item.id === deletedId)).to.eql(false);",
-              "});"
-            ]
-          }
-        }
-      ]
-    }
-  ]
+    "info":  {
+                 "name":  "Meal Rescue API Tests",
+                 "_postman_id":  "meal-rescue-collection-001",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:5000",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "supabaseUrl",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "supabaseKey",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "accessToken",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "shoppingListItemId",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "pantryItemId",
+                         "value":  "",
+                         "type":  "string"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Pre-requisite: Get Token",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "apikey",
+                                                        "value":  "{{supabaseKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{supabaseUrl}}/auth/v1/token?grant_type=password",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"test@mealrescue.com\",\"password\":\"password123\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Token request successful\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "const res = pm.response.json();",
+                                                                   "if (res.access_token) {",
+                                                                   "  pm.collectionVariables.set(\u0027accessToken\u0027, res.access_token);",
+                                                                   "  console.log(\u0027Token saved\u0027);",
+                                                                   "} else {",
+                                                                   "  console.log(\u0027No access_token in response\u0027);",
+                                                                   "}"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "1. Get All Recipes",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "2. Get Recipes (Halal)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes?dietary=halal"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "3. Get Recipes (Italian)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes?cuisine=italian"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "4. Get One Recipe",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes/1"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "5. Fridge-to-Recipe Match",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes/match?ingredients=Eggs,Spinach"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "6. Get Recipe Rating",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/interactions/ratings/1"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "7. Add New Recipe (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"name\":\"Test Recipe\",\"ingredients\":[\"Test 1\",\"Test 2\"],\"dietary_tags\":[\"vegan\"],\"instructions\":\"1. Test step\",\"cuisine\":\"Test\",\"time_minutes\":10,\"servings\":1,\"image_url\":\"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 201\u0027, () =\u003e pm.response.to.have.status(201));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "8. Import from Social (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/recipes/import-social",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"url\":\"https://tiktok.com/@foodie/video/123\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "9. Add to Pantry (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Milk\",\"expiry_date\":\"2026-11-30\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Pantry item was created\u0027, () =\u003e pm.expect(data).to.have.property(\u0027id\u0027));",
+                                                                   "pm.collectionVariables.set(\u0027pantryItemId\u0027, data.id);",
+                                                                   "console.log(\u0027Pantry item ID saved:\u0027, data.id);"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "10. Eat Me First (Locked)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/eat-me-first"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "11. Get All Pantry Items (Locked)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Response is an array\u0027, () =\u003e pm.expect(data).to.be.an(\u0027array\u0027));",
+                                                                   "pm.test(\u0027Pantry items have ingredient names\u0027, () =\u003e {",
+                                                                   "  data.forEach(item =\u003e pm.expect(item).to.have.property(\u0027ingredient_name\u0027));",
+                                                                   "});",
+                                                                   "pm.test(\u0027Pantry items have expiry dates\u0027, () =\u003e {",
+                                                                   "  data.forEach(item =\u003e pm.expect(item).to.have.property(\u0027expiry_date\u0027));",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "12. Update Pantry Item (Valid)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/{{pantryItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Oat Milk\",\"expiry_date\":\"2026-12-02\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Ingredient name updated\u0027, () =\u003e pm.expect(data.ingredient_name).to.eql(\u0027Oat Milk\u0027));",
+                                                                   "pm.test(\u0027Expiry date updated\u0027, () =\u003e pm.expect(data.expiry_date).to.eql(\u00272026-12-02\u0027));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "13. Update Pantry Item (Clear Expiry Date)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/{{pantryItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Oat Milk\",\"expiry_date\":null}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Expiry date can be cleared\u0027, () =\u003e pm.expect(data.expiry_date).to.eql(null));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "14. Update Pantry Item (Invalid Name)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/{{pantryItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"   \",\"expiry_date\":\"2026-12-02\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "15. Update Pantry Item (Not Found)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/999999999",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Oat Milk\",\"expiry_date\":\"2026-12-02\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 404\u0027, () =\u003e pm.response.to.have.status(404));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "16. Toggle Favourite (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/interactions/favourites/toggle",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"recipe_id\":1}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "17. Get My Favourites (Locked)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/interactions/favourites"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "18. Rate a Recipe (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/interactions/ratings",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"recipe_id\":1,\"rating\":4}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "19. Delete Pantry Item (Locked)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/pantry/{{pantryItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "[\"pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));\",\"const data = pm.response.json();\",\"pm.test(\u0027Success message returned\u0027, () =\u003e pm.expect(data.message).to.eql(\u0027Item deleted successfully\u0027));\"]"
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "20. Get Shopping List (Locked)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Response is an array\u0027, () =\u003e pm.expect(data).to.be.an(\u0027array\u0027));",
+                                                                   "pm.test(\u0027Shopping list items have ingredient names\u0027, () =\u003e {",
+                                                                   "  data.forEach(item =\u003e pm.expect(item).to.have.property(\u0027ingredient_name\u0027));",
+                                                                   "});",
+                                                                   "pm.test(\u0027Shopping list items have checked status\u0027, () =\u003e {",
+                                                                   "  data.forEach(item =\u003e pm.expect(item).to.have.property(\u0027is_checked\u0027));",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "21. Add Shopping List Item (Locked)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Pasta\",\"quantity\":\"500g\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Ingredient name is correct\u0027, () =\u003e pm.expect(data.ingredient_name).to.eql(\u0027Pasta\u0027));",
+                                                                   "pm.test(\u0027Quantity is correct\u0027, () =\u003e pm.expect(data.quantity).to.eql(\u0027500g\u0027));",
+                                                                   "pm.collectionVariables.set(\u0027shoppingListItemId\u0027, data.id);"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "22. Add Shopping List Item (Invalid Name)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"   \",\"quantity\":\"500g\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "23. Add Shopping List Item (Invalid Quantity)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"ingredient_name\":\"Milk\",\"quantity\":500}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "24. Update Shopping List Item (Check Item)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"is_checked\":true}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Item is checked\u0027, () =\u003e pm.expect(data.is_checked).to.eql(true));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "25. Update Shopping List Item (Uncheck Item)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"is_checked\":false}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Item is unchecked\u0027, () =\u003e pm.expect(data.is_checked).to.eql(false));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "26. Update Shopping List Item (Quantity)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"quantity\":\"2 packets\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Quantity is updated\u0027, () =\u003e pm.expect(data.quantity).to.eql(\u00272 packets\u0027));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "27. Update Shopping List Item (Invalid ID)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/abc",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"is_checked\":true}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "28. Update Shopping List Item (Invalid Checked Status)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"is_checked\":\"yes\"}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "29. Update Shopping List Item (Not Found)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/999999999",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"is_checked\":true}"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 404\u0027, () =\u003e pm.response.to.have.status(404));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "30. Delete Shopping List Item (Locked)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/{{shoppingListItemId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "[\"pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));\",\"const data = pm.response.json();\",\"pm.test(\u0027Success message returned\u0027, () =\u003e pm.expect(data.message).to.eql(\u0027Shopping list item deleted successfully\u0027));\"]"
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "31. Delete Shopping List Item (Invalid ID)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/abc"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "32. Delete Shopping List Item (Not Found)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list/999999999"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 404\u0027, () =\u003e pm.response.to.have.status(404));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "33. Get Shopping List (Verify Deleted)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{accessToken}}"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/shopping-list"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Status 200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "const deletedId = Number(pm.collectionVariables.get(\u0027shoppingListItemId\u0027));",
+                                                                   "pm.test(\u0027Deleted item is no longer in the list\u0027, () =\u003e {",
+                                                                   "  pm.expect(data.some(item =\u003e item.id === deletedId)).to.eql(false);",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 }
+             ]
 }

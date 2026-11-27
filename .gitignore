@@ -34,3 +34,5 @@ supabase/.temp/
 
 # Postman Local workspace files
 backend/tests/Meal Rescue API Tests/
+postman/collections/
+postman/.dependencies/
