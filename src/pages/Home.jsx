@@ -101,15 +101,15 @@ export default function Home() {
     loadData();
   }, []);
 
-  if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</p>;
+  if (loading) return <p className="home-loading">Loading...</p>;
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
+    <div className="home-page">
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div className="home-header">
         <div>
-          <p style={{ color: 'var(--aubergine-700)', fontSize: '14px' }}>{getGreeting()}</p>
-          <h2 style={{ fontFamily: 'var(--font-heading)', textTransform: 'capitalize', fontSize: '24px' }}>{userName}</h2>
+          <p className="home-greeting">{getGreeting()}</p>
+          <h2 className="home-user-name">{userName}</h2>
         </div>
 
         <ProfileButton />
@@ -117,7 +117,7 @@ export default function Home() {
       </div>
 
       {/* Main Title */}
-      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '46px', color: 'var(--aubergine-900)', textAlign: 'center', marginBottom: '30px', lineHeight: '1.1' }}>
+      <h1 className='home-title'>
         What do you want to cook today?
       </h1>
 
@@ -146,8 +146,8 @@ export default function Home() {
       </button>
 
       {/* Add Ingredient Input */}
-      <div style={{ marginBottom: '30px' }}>
-        <p style={{ fontWeight: 'bold', marginBottom: '10px', fontSize: '14px' }}>Add to your kitchen</p>
+      <div className="home-quick-add">
+        <p className="home-quick-add__label">Add to your kitchen</p>
 
         <AddIngredientForm
           onAdd={handleQuickAdd}
@@ -157,22 +157,19 @@ export default function Home() {
         />
 
         {successMessage && (
-          <p style={{ color: 'var(--aubergine-700)', fontSize: '14px', fontWeight: 'bold', marginTop: '10px' }}>
+          <p className="home-success-message">
             ✓ {successMessage}
           </p>
         )}
 
         {errorMessage && (
           <p role="alert"
-            style={{
-              color: 'var(--terracotta-700)', fontSize: '14px', marginTop: '10px'
-            }}
-          >
+            className="home-error-message">
             {errorMessage}
           </p>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: '15px' }}>
+        <div className="home-fridge-link">
           <p onClick={() => navigate('/fridge')}
             style={{ color: 'var(--terracotta-700)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
             Or find recipes with what I have →
@@ -181,45 +178,44 @@ export default function Home() {
       </div>
 
       {/* Use Soon Section */}
-      <div style={{ marginBottom: '35px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-          <h3 style={{ fontSize: '18px' }}>Use soon</h3>
+      <div className="home-section">
+        <div className="home-section__header">
+          <h3>Use soon</h3>
           <span
+            className="home-section__link"
             onClick={() => navigate('/pantry')}
-            style={{
-              color: 'var(--terracotta-500)', fontSize: '14px',
-              fontWeight: 'bold', cursor: 'pointer'
-            }}>
+          >
             See all</span>
         </div>
 
         {expiringItems.length === 0 ? (
-          <div className="card" style={{ textAlign: 'center', padding: '20px', color: 'var(--aubergine-700)' }}>
+          <div className="card home-empty-state">
             Your fridge is safe! No items expiring soon.
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className="home-expiring-list">
 
             {expiringItems.map((item, idx) => {
               const days = getDaysUntilExpiry(item.expiry_date);
 
               return (
-                <div key={item.id || idx} className="card"
-                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px' }} >
+                <div key={item.id || idx} className="card home-expiring-item">
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                  <div lassName="home-expiring-item__details">
 
                     {/* Ingredient Emoji */}
-                    <span style={{ fontSize: '24px' }}> {getIngredientEmoji(item.ingredient_name)} </span>
+                    <span className="home-expiring-item__emoji">
+                      {getIngredientEmoji(item.ingredient_name)}
+                    </span>
 
                     <div>
                       {/* Ingredient Name */}
-                      <p style={{ fontWeight: 'bold', margin: 0, textTransform: 'capitalize' }}>
+                      <p className="home-expiring-item__name">
                         {item.ingredient_name}
                       </p>
 
                       {/* Expiry Message */}
-                      <p style={{ fontSize: '12px', color: 'var(--aubergine-700)', margin: 0 }}>
+                      <p className="home-expiring-item__expiry">
                         {getExpiryMessage(days)}
                       </p>
                     </div>
@@ -242,17 +238,17 @@ export default function Home() {
 
       {/* Cook Now Section */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-          <h3 style={{ fontSize: '18px' }}>Cook now</h3>
+        <div className="home-section__header">
+          <h3>Cook now</h3>
           <span
+            className="home-section__link"
             onClick={() => navigate('/recipes')}
-            style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
           >
             See all →
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px' }}>
+        <div className="home-recipe-grid">
           {recipes.map(recipe => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
@@ -260,6 +256,6 @@ export default function Home() {
       </div>
 
       <TabBar />
-    </div>
+    </div >
   );
 }

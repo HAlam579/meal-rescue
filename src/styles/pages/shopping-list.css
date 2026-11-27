@@ -1,152 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Modak&family=Nunito:wght@400;600;700&display=swap");
-
-:root {
-  /* Core Palette */
-  --terracotta-500: #e56a4a;
-  --aubergine-900: #3a1d4a;
-  --oat-100: #f3e9dc;
-  --oat-50: #fff9f2;
-  --olive-600: #6b7a3a;
-  --saffron-500: #e8ba4c;
-  --lime-500: #87e34a;
-
-  /* Supporting Tones */
-  --terracotta-700: #b24e2c;
-  --terracotta-100: #fbe3dc;
-  --aubergine-700: #5b3c6e;
-  --aubergine-100: #ede5f2;
-  --saffron-700: #a58a6a;
-  --berry-600: #b3263e;
-  --oat-300: #e6d3c2;
-
-  /* Fonts */
-  --font-display: "Modak", cursive;
-  --font-heading: "Fredoka One", cursive;
-  --font-body: "Nunito", sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: var(--oat-100);
-  color: var(--aubergine-900);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-heading);
-  font-weight: normal;
-}
-
-/* Utility Classes */
-
-/* Primary Button */
-.btn-primary {
-  background-color: var(--terracotta-700);
-  color: var(--oat-50);
-  border: 1px solid var(--aubergine-900);
-  border-radius: 30px;
-  padding: 15px 24px;
-  font-family: var(--font-heading);
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 4px 0 var(--aubergine-900);
-  transition: all 0.1s ease;
-}
-
-.btn-primary:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 var(--aubergine-900);
-}
-
-/* Secondary Button */
-.btn-secondary {
-  background-color: transparent;
-  color: var(--aubergine-900);
-  border: 2px solid var(--aubergine-900);
-  border-radius: 30px;
-  padding: 15px 24px;
-  font-family: var(--font-heading);
-  font-size: 16px;
-  cursor: pointer;
-}
-
-/* Cards */
-.card {
-  background-color: var(--oat-50);
-  border-radius: 20px;
-  padding: 16px;
-  border: 1px solid var(--oat-300);
-}
-
-/* Expiry Tags */
-.tag-fresh {
-  background-color: #eaf2d7;
-  color: var(--olive-600);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.tag-use-soon {
-  background-color: #fcf1d5;
-  color: var(--saffron-700);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.tag-expired {
-  background-color: #f9d7de;
-  color: var(--berry-600);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Accessibility and reading preferences */
-:root {
-  --reading-scale: 1;
-}
-
-/* Scale the main text throughout the app */
-body {
-  font-size: calc(16px * var(--reading-scale, 1));
-}
-
-/* Keep headings larger than body text */
-h1 {
-  font-size: calc(2rem * var(--reading-scale, 1)) !important;
-}
-
-h2 {
-  font-size: calc(1.5rem * var(--reading-scale, 1)) !important;
-}
-
-h3 {
-  font-size: calc(1.17rem * var(--reading-scale, 1)) !important;
-}
-
-/* Shopping list */
+/* Shopping list page */
 .shopping-list-page {
   max-width: 800px;
   width: 100%;
@@ -357,17 +209,14 @@ h3 {
   gap: 16px;
   padding: 22px;
   margin-bottom: 30px;
-
   background: var(--oat-50);
   border: 2px solid var(--oat-300);
   border-left: 6px solid var(--terracotta-500);
   border-radius: 20px;
-
   color: var(--aubergine-900);
   font-family: var(--font-body);
   text-align: left;
   cursor: pointer;
-
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -449,23 +298,4 @@ h3 {
   outline: 2px solid var(--terracotta-500);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* Recipe ingredient grid */
-.ingredient-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-@media (min-width: 768px) {
-  .ingredient-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .ingredient-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }

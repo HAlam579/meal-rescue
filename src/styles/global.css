@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Modak&family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  /* Core Palette */
+  --terracotta-500: #e56a4a;
+  --aubergine-900: #3a1d4a;
+  --oat-100: #f3e9dc;
+  --oat-50: #fff9f2;
+  --olive-600: #6b7a3a;
+  --saffron-500: #e8ba4c;
+  --lime-500: #87e34a;
+
+  /* Supporting Tones */
+  --terracotta-700: #b24e2c;
+  --terracotta-100: #fbe3dc;
+  --aubergine-700: #5b3c6e;
+  --aubergine-100: #ede5f2;
+  --saffron-700: #a58a6a;
+  --berry-600: #b3263e;
+  --oat-300: #e6d3c2;
+
+  /* Fonts */
+  --font-display: "Modak", cursive;
+  --font-heading: "Fredoka One", cursive;
+  --font-body: "Nunito", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--oat-100);
+  color: var(--aubergine-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: normal;
+}

@@ -148,87 +148,109 @@ export default function RecipeDetails() {
     }
   };
 
-  if (loading) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading recipe...</p>;
-  if (!recipe) return <p style={{ textAlign: 'center', marginTop: '50px' }}>Recipe not found.</p>;
+  if (loading) return <p className="recipe-details-status">Loading recipe...</p>;
+  if (!recipe) return <p className="recipe-details-status">Recipe not found</p>;
+
+  const hasImage = Boolean(recipe.image_url?.trim());
 
   return (
-    <div style={{ paddingBottom: '100px', backgroundColor: 'var(--oat-100)', minHeight: '100vh' }}>
+    <div className="recipe-details-page">
 
       {/* Top Image Section */}
-      <div style={{ position: 'relative', height: recipe.image_url?.trim() ? '300px' : '70px', width: '100%' }}>
-        {recipe.image_url?.trim() && (
+      <div className={`recipe-details-image-section ${hasImage
+        ? 'recipe-details-image-section--with-image'
+        : ''
+        }`}
+      >
+        {hasImage && (
           <img
+            className="recipe-details-image"
             src={recipe.image_url}
             alt={recipe.name}
             onError={(e) => {
-              e.target.style.display = 'none';
+              e.currentTarget.classList.add(
+                'recipe-details-image--hidden'
+              );
             }}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          />
         )}
 
         {/* Back Button */}
-        <button onClick={() => navigate(-1)}
-          style={{
-            position: 'absolute', top: '20px', left: '20px', width: '40px', height: '40px',
-            borderRadius: '50%', backgroundColor: 'var(--oat-50)', border: '1px solid var(--aubergine-900)',
-            display: 'flex', justifyContent: 'center', alignItems: 'center',
-            fontSize: '20px', cursor: 'pointer', boxShadow: '0 4px 10px rgba(0,0,0,0.1)'
-          }} >
+        <button
+          type="button"
+          className="recipe-details-back-button"
+          onClick={() => navigate(-1)}
+          aria-label="Go back"
+        >
           ←
         </button>
       </div>
 
       {/* Content Section */}
-      <div style={{ padding: '20px', backgroundColor: 'var(--oat-100)', borderTopLeftRadius: '30px', borderTopRightRadius: '30px', marginTop: recipe.image_url?.trim() ? '-30px' : '0px', position: 'relative', zIndex: 10 }}>
+      <div className={`recipe-details-content ${hasImage
+        ? 'recipe-details-content--with-image'
+        : ''
+        }`}
+      >
 
-        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', lineHeight: '1.2', marginBottom: '10px', color: 'var(--aubergine-900)' }}>
+        <h1 className="recipe-details-title">
           {recipe.name}
         </h1>
 
-        <div style={{ display: 'flex', gap: '15px', marginBottom: '15px', fontSize: '14px', color: 'var(--aubergine-700)', fontWeight: 'bold' }}>
+        <div className="recipe-details-meta">
           <span>⏱ {recipe.time_minutes} min</span>
           <span>🍽 {recipe.servings} servings</span>
           <span>🌍 {recipe.cuisine}</span>
         </div>
 
         {/* Rating Section */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-          <div style={{ display: 'flex', gap: '2px', fontSize: '20px' }}>
+        <div className="recipe-details-rating">
+          <div className="recipe-details-stars">
             {[1, 2, 3, 4, 5].map(star => {
-              const displayRating = hasVoted ? userRating : Math.round(averageRating);
+              const displayRating = hasVoted
+                ? userRating
+                : Math.round(averageRating);
+
               return (
                 <button
+                  type="button"
                   key={star}
+                  className="recipe-details-star"
                   onClick={() => handleRating(star)}
                   disabled={isRating}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', opacity: isRating ? 0.5 : 1, padding: 0 }}
+                  aria-label={`Rate ${star} out of 5`}
                 >
                   {star <= displayRating ? '⭐' : '☆'}
                 </button>
               );
             })}
           </div>
-          <span style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--aubergine-700)' }}>
-            {averageRating > 0 ? `${averageRating} (${ratingCount})` : 'No ratings yet'}
+
+          <span className="recipe-details-rating-text">
+            {averageRating > 0
+              ? `${averageRating} (${ratingCount})`
+              : 'No ratings yet'}
           </span>
         </div>
 
         {/* Dietary Tags */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '25px' }}>
+        <div className="recipe-details-tags">
           {recipe.dietary_tags?.map(tag => (
-            <span key={tag} className="tag-fresh" style={{ textTransform: 'capitalize' }}>
+            <span key={tag}
+              className="tag-fresh recipe-details-tag"
+            >
               {tag}
             </span>
           ))}
         </div>
 
         {/* Ingredients */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px' }}>Ingredients</h2>
-          <span style={{ fontSize: '12px', color: 'var(--aubergine-700)' }}>For {recipe.servings} people</span>
+        <div className="recipe-details-section-heading">
+          <h2>Ingredients</h2>
+          <span>For {recipe.servings} people</span>
         </div>
 
-        <div className="ingredient-grid" style={{ marginBottom: '30px' }}>
+        <div className="ingredient-grid">
           {recipe.ingredients?.map((ing, idx) => {
             const hasIngredient =
               ingredientOverrides[idx] ??
@@ -241,28 +263,22 @@ export default function RecipeDetails() {
             return (
               <label
                 key={idx}
-                className="card"
-                style={{
-                  padding: '12px', display: 'flex', flexDirection: 'column',
-                  gap: '8px', cursor: 'pointer',
-                  border: hasIngredient
-                    ? '1px solid var(--olive-600)'
-                    : '1px solid var(--terracotta-500)',
-                }}
+                className={`card recipe-ingredient ${hasIngredient
+                  ? 'recipe-ingredient--have'
+                  : 'recipe-ingredient--missing'
+                  }`}
               >
-                <span style={{
-                  fontWeight: 'bold', fontSize: '14px', color: 'var(--aubergine-900)'
-                }}>
-                  {quantity ? `${quantity} ${ing}` : ing}
+                <span className="recipe-ingredient-name">
+                  {quantity
+                    ? `${quantity} ${ing}`
+                    : ing}
                 </span>
 
-                <div style={{
-                  display: 'flex', alignItems: 'center', gap: '7px',
-                  fontSize: '12px', fontWeight: 'bold',
-                  color: hasIngredient
-                    ? 'var(--olive-600)'
-                    : 'var(--terracotta-700)',
-                }}>
+                <div className={`recipe-ingredient-status ${hasIngredient
+                  ? 'recipe-ingredient-status--have'
+                  : 'recipe-ingredient-status--missing'
+                  }`}
+                >
                   <input
                     type="checkbox"
                     checked={hasIngredient}
@@ -272,7 +288,8 @@ export default function RecipeDetails() {
                         [idx]: e.target.checked,
                       }))
                     }
-                    aria-label={`${ing}: ${hasIngredient ? 'Have' : 'Missing'}`}
+                    aria-label={`${ing}: ${hasIngredient ? 'Have' : 'Missing'
+                      }`}
                   />
 
                   {hasIngredient ? '✓ Have' : 'Missing'}
@@ -283,9 +300,9 @@ export default function RecipeDetails() {
         </div>
 
         {/* Instructions */}
-        <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', marginBottom: '15px' }}>Instructions</h2>
+        <h2 className="recipe-details-subheading">Instructions</h2>
 
-        <div className="card" style={{ marginBottom: '30px' }}>
+        <div className="card recipe-details-instructions">
           <ol style={{ paddingLeft: '25px', margin: 0 }}>
             {recipe.instructions
               .replace(/\r?\n/g, ' ')
@@ -293,14 +310,7 @@ export default function RecipeDetails() {
               .map(step => step.trim())
               .filter(step => step.length > 0)
               .map((step, idx) => (
-                <li
-                  key={idx}
-                  style={{
-                    marginBottom: '15px',
-                    lineHeight: '1.7',
-                    paddingLeft: '5px',
-                  }}
-                >
+                <li key={idx}>
                   {step.replace(/^\d+\.\s*/, '')}
                 </li>
               ))}
@@ -309,16 +319,14 @@ export default function RecipeDetails() {
 
         {/* Action Buttons */}
         <button
-          className="btn-primary"
-          style={{ width: '100%', marginBottom: '15px' }}
+          className="btn-primary recipe-details-action"
           onClick={() => setIsCooking(true)}
           disabled={!recipe.instructions?.trim()}
         >
           Start cooking
         </button>
 
-        <button className="btn-secondary"
-          style={{ width: '100%' }}
+        <button className="btn-secondary recipe-details-action recipe-details-action--secondary"
           onClick={handleAddMissingToList}
           disabled={isAddingToList}>
           {isAddingToList ? 'Adding ingredients...' : 'Add missing items to shopping list'}
@@ -335,33 +343,31 @@ export default function RecipeDetails() {
 
         {shoppingListMessage && (
           <p
+            className="recipe-details-feedback recipe-details-feedback--success"
             role="status"
-            style={{
-              color: 'var(--olive-600)', fontWeight: 'bold', textAlign: 'center',
-              marginTop: '12px', fontSize: '14px',
-            }}>
+          >
             {shoppingListMessage}
           </p>
         )}
 
         {shoppingListError && (
           <p
+            className="recipe-details-feedback recipe-details-feedback--error"
             role="alert"
-            style={{
-              color: 'var(--berry-600)', fontWeight: 'bold', textAlign: 'center',
-              marginTop: '12px', fontSize: '14px'
-            }}>
+          >
             {shoppingListError}
           </p>
         )}
       </div>
 
-      {isCooking && (
-        <CookingMode
-          recipe={recipe}
-          onClose={() => setIsCooking(false)}
-        />
-      )}
-    </div>
+      {
+        isCooking && (
+          <CookingMode
+            recipe={recipe}
+            onClose={() => setIsCooking(false)}
+          />
+        )
+      }
+    </div >
   );
 }

@@ -1,0 +1,22 @@
+/* Accessibility and reading preferences */
+:root {
+  --reading-scale: 1;
+}
+
+/* Scale the main text throughout the app */
+body {
+  font-size: calc(16px * var(--reading-scale, 1));
+}
+
+/* Keep headings larger than body text */
+h1 {
+  font-size: calc(2rem * var(--reading-scale, 1)) !important;
+}
+
+h2 {
+  font-size: calc(1.5rem * var(--reading-scale, 1)) !important;
+}
+
+h3 {
+  font-size: calc(1.17rem * var(--reading-scale, 1)) !important;
+}

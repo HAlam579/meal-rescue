@@ -1,0 +1,166 @@
+/* Home page layout */
+.home-page {
+  padding: 20px;
+  padding-bottom: 100px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Loading message */
+.home-loading {
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* Welcome header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.home-greeting {
+  color: var(--aubergine-700);
+  font-size: 14px;
+}
+
+.home-user-name {
+  font-family: var(--font-heading);
+  text-transform: capitalize;
+  font-size: 24px;
+}
+
+/* Main heading */
+.home-title {
+  font-family: var(--font-display);
+  font-size: 46px;
+  color: var(--aubergine-900);
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.1;
+}
+
+/* Quick add section */
+.home-quick-add {
+  margin-bottom: 30px;
+}
+
+.home-quick-add__label {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.home-success-message {
+  color: var(--aubergine-700);
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.home-error-message {
+  color: var(--terracotta-700);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.home-fridge-link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.home-fridge-link p {
+  color: var(--terracotta-700);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Dashboard sections */
+.home-section {
+  margin-bottom: 35px;
+}
+
+.home-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.home-section__header h3 {
+  font-size: 18px;
+}
+
+.home-section__link {
+  color: var(--terracotta-500);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Expiring ingredients */
+.home-empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--aubergine-700);
+}
+
+.home-expiring-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-expiring-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.home-expiring-item__details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.home-expiring-item__emoji {
+  font-size: 24px;
+}
+
+.home-expiring-item__name {
+  font-weight: bold;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.home-expiring-item__expiry {
+  font-size: 12px;
+  color: var(--aubergine-700);
+  margin: 0;
+}
+
+/* Recipe grid */
+.home-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding: 15px;
+    padding-bottom: 100px;
+  }
+
+  .home-title {
+    font-size: 38px;
+  }
+
+  .home-recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}

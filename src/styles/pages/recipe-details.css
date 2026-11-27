@@ -1,0 +1,289 @@
+.recipe-details-page {
+  min-height: 100vh;
+  padding-bottom: 100px;
+  background-color: var(--oat-100);
+}
+
+.recipe-details-status {
+  text-align: center;
+  margin-top: 50px;
+  color: var(--aubergine-900);
+}
+
+/* Top image section */
+.recipe-details-image-section {
+  position: relative;
+  width: 100%;
+  height: 70px;
+}
+
+.recipe-details-image-section--with-image {
+  height: 300px;
+}
+
+.recipe-details-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipe-details-image--hidden {
+  display: none;
+}
+
+.recipe-details-back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--oat-50);
+  border: 1px solid var(--aubergine-900);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-details-back-button:focus-visible {
+  outline: 3px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+/* Main content */
+.recipe-details-content {
+  padding: 20px;
+  background-color: var(--oat-100);
+  position: relative;
+  z-index: 10;
+}
+
+.recipe-details-content--with-image {
+  margin-top: -30px;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+}
+
+.recipe-details-title {
+  font-family: var(--font-heading);
+  font-size: calc(28px * var(--reading-scale, 1));
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: var(--aubergine-900);
+}
+
+.recipe-details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: calc(14px * var(--reading-scale, 1));
+  color: var(--aubergine-700);
+  font-weight: bold;
+}
+
+/* Rating */
+.recipe-details-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.recipe-details-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 20px;
+}
+
+.recipe-details-star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.recipe-details-star:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.recipe-details-star:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.recipe-details-rating-text {
+  font-size: calc(14px * var(--reading-scale, 1));
+  font-weight: bold;
+  color: var(--aubergine-700);
+}
+
+/* Dietary tags */
+.recipe-details-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.recipe-details-tag {
+  text-transform: capitalize;
+}
+
+/* Section headings */
+.recipe-details-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.recipe-details-section-heading h2,
+.recipe-details-subheading {
+  font-family: var(--font-heading);
+  font-size: calc(20px * var(--reading-scale, 1));
+  color: var(--aubergine-900);
+}
+
+.recipe-details-section-heading span {
+  font-size: calc(12px * var(--reading-scale, 1));
+  color: var(--aubergine-700);
+  text-align: right;
+}
+
+/* Ingredient grid */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+@media (min-width: 768px) {
+  .ingredient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ingredient-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.recipe-ingredient {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid var(--terracotta-500);
+}
+
+.recipe-ingredient--have {
+  border-color: var(--olive-600);
+}
+
+.recipe-ingredient--missing {
+  border-color: var(--terracotta-500);
+}
+
+.recipe-ingredient-name {
+  font-weight: bold;
+  font-size: calc(14px * var(--reading-scale, 1));
+  color: var(--aubergine-900);
+  overflow-wrap: anywhere;
+}
+
+.recipe-ingredient-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: calc(12px * var(--reading-scale, 1));
+  font-weight: bold;
+}
+
+.recipe-ingredient-status--have {
+  color: var(--olive-600);
+}
+
+.recipe-ingredient-status--missing {
+  color: var(--terracotta-700);
+}
+
+.recipe-ingredient-status input {
+  accent-color: var(--olive-600);
+}
+
+/* Instructions */
+.recipe-details-subheading {
+  margin-bottom: 15px;
+}
+
+.recipe-details-instructions {
+  margin-bottom: 30px;
+}
+
+.recipe-details-instructions ol {
+  padding-left: 25px;
+  margin: 0;
+}
+
+.recipe-details-instructions li {
+  margin-bottom: 15px;
+  line-height: 1.7;
+  padding-left: 5px;
+}
+
+.recipe-details-instructions li:last-child {
+  margin-bottom: 0;
+}
+
+/* Action buttons */
+.recipe-details-action {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.recipe-details-action--secondary {
+  margin-bottom: 0;
+}
+
+/* Shopping list feedback */
+.recipe-details-feedback {
+  font-weight: bold;
+  text-align: center;
+  margin-top: 12px;
+  font-size: calc(14px * var(--reading-scale, 1));
+}
+
+.recipe-details-feedback--success {
+  color: var(--olive-600);
+}
+
+.recipe-details-feedback--error {
+  color: var(--berry-600);
+}
+
+/* Responsive layout */
+@media (max-width: 480px) {
+  .recipe-details-content {
+    padding: 16px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+  }
+
+  .recipe-details-meta {
+    gap: 10px;
+  }
+
+  .recipe-details-section-heading {
+    align-items: flex-start;
+  }
+}

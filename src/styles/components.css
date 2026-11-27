@@ -1,0 +1,76 @@
+/* Primary Button */
+.btn-primary {
+  background-color: var(--terracotta-700);
+  color: var(--oat-50);
+  border: 1px solid var(--aubergine-900);
+  border-radius: 30px;
+  padding: 15px 24px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--aubergine-900);
+  transition: all 0.1s ease;
+}
+
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--aubergine-900);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--aubergine-900);
+  border: 2px solid var(--aubergine-900);
+  border-radius: 30px;
+  padding: 15px 24px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Cards */
+.card {
+  background-color: var(--oat-50);
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid var(--oat-300);
+}
+
+/* Expiry Tags */
+.tag-fresh {
+  background-color: #eaf2d7;
+  color: var(--olive-600);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tag-use-soon {
+  background-color: #fcf1d5;
+  color: var(--saffron-700);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tag-expired {
+  background-color: #f9d7de;
+  color: var(--berry-600);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
