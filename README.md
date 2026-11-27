@@ -77,6 +77,8 @@ Meal Rescue is designed for busy students, young professionals, and families liv
 
 - **Favourites and Ratings:** You can save recipes and leave 1-5 star ratings. The app calculates an average rating for each recipe.
 
+- **Shopping List:** Add ingredients to a shopping list, record quantities, mark items as checked and remove items when no longer needed.
+
 - **Accessibility Suite:** You can customise the reading experience with four text sizes, six background colour themes and adjustable text colours. This includes dark mode options, with text colour choices adapted to the selected background. Preferences are saved automatically to localStorage so they persist between sessions.
 
 - **Secure Authentication:** Email/password and Google Login via Supabase Auth. Protected backend APIs validate JWTs before granting access to user-specific data. Row Level Security (RLS) ensures users can only access their own private records, while recipes uploaded by users remain publicly viewable.
@@ -85,7 +87,7 @@ Meal Rescue is designed for busy students, young professionals, and families liv
 
 These features have been implemented as hackathon prototypes, with simulated functionality in place of actual data extraction:
 
-- **AI Receipt Scanner:** The scanner currently uses simulated results rather than actual image recognition. After a short loading period, it displays four sample ingredients that you can add to your pantry. A future version could integrate receipt recognition to identify ingredients automatically.
+- **Mock Receipt Scanner:** The scanner currently uses simulated results rather than actual image recognition. After a short loading period, it displays four sample ingredients that you can add to your pantry. A future version could integrate receipt recognition to identify ingredients automatically.
 
 - **Social Media Importer:** You can paste a TikTok or Instagram link to simulate importing a recipe. The backend currently returns a predefined recipe rather than extracting information from the original post. In production, this would use a web scraper or an LLM to parse the video data.
 
@@ -235,7 +237,7 @@ Users can view recipe ingredients and instructions, save favourites and rate rec
 
 - **Meal Planning:** Generate weekly meal plans using ingredients approaching their expiry dates.
 
-- **Shopping Lists:** Generate shopping lists based on ingredients missing from selected recipes.
+- **Enhanced Shopping Lists:** Automatically generate shopping lists from ingredients missing from selected recipes, and organise items into categories.
 
 - **Community Recipes:** Improve recipe discovery by allowing users to explore recipes shared by other users, with options to sort and filter by popularity and ratings.
 
