@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
@@ -17,6 +17,8 @@ export default function Pantry() {
   const [isAdding, setIsAdding] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
   const [showScanner, setShowScanner] = useState(false);
+  const [scanResult, setScanResult] = useState(null);
+  const ingredientsSectionRef = useRef(null);
 
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -71,20 +73,11 @@ export default function Pantry() {
 
     try {
       for (const item of scannedItems) {
-        const defaultExpiry = new Date();
-        defaultExpiry.setDate(defaultExpiry.getDate() + 5);
-
-        const year = defaultExpiry.getFullYear();
-        const month = String(defaultExpiry.getMonth() + 1).padStart(2, '0');
-        const day = String(defaultExpiry.getDate()).padStart(2, '0');
-
-        const dateString = `${year}-${month}-${day}`;
-
         await apiFetch('/api/pantry', {
           method: 'POST',
           body: JSON.stringify({
-            ingredient_name: item,
-            expiry_date: dateString
+            ingredient_name: item.ingredient_name,
+            expiry_date: item.expiry_date
           })
         });
 
@@ -93,22 +86,27 @@ export default function Pantry() {
 
       await fetchPantry();
 
-      setSuccessMessage(
-        `${addedCount} scanned items added to your pantry!`
-      );
-
       setShowScanner(false);
-      setTimeout(() => setSuccessMessage(''), 3000);
+
+      setScanResult({
+        type: 'success',
+        title: 'Ingredients added!',
+        message: `${addedCount} ${addedCount === 1 ? 'ingredient has' : 'ingredients have'} been successfully added to My Pantry.`
+      });
+
     } catch (err) {
       console.error('Error adding scanned items:', err);
 
-      setErrorMessage(
-        addedCount > 0
-          ? `${addedCount} of ${scannedItems.length} items were added. Some items could not be saved.`
-          : 'Failed to add scanned items. Please try again.'
-      );
-
       setShowScanner(false);
+
+      setScanResult({
+        type: 'error',
+        title: 'Something went wrong',
+        message: addedCount > 0
+          ? `${addedCount} of ${scannedItems.length} ingredients were added. Some could not be saved.`
+          : 'We could not add your ingredients. Please try again.'
+      });
+
     } finally {
       setIsAdding(false);
     }
@@ -212,7 +210,9 @@ export default function Pantry() {
         />
       </div>
 
-      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>
+      <h2
+        ref={ingredientsSectionRef}
+        style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>
         Your Ingredients</h2>
 
       {items.length === 0 ? (
@@ -335,6 +335,48 @@ export default function Pantry() {
           />
         )
       }
+
+      {scanResult && (
+        <div
+          className="scan-result-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="scan-result-title"
+        >
+          <div className="scan-result-modal">
+            <div className={`scan-result-icon ${scanResult.type}`}>
+              {scanResult.type === 'success' ? '✓' : '!'}
+            </div>
+
+            <h2 id="scan-result-title">{scanResult.title}</h2>
+            <p>{scanResult.message}</p>
+
+            {scanResult.type === 'success' && (
+              <button
+                type="button"
+                className="scanner-primary-btn"
+                onClick={() => {
+                  setScanResult(null);
+                  ingredientsSectionRef.current?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                  });
+                }}
+              >
+                View my ingredients
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="scan-result-close"
+              onClick={() => setScanResult(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
 
       <TabBar />
     </div >
