@@ -60,20 +60,27 @@ Meal Rescue is designed for busy students, young professionals, families and peo
 
 ## Implemented Features
 
-- **Fridge-to-Recipe Matcher:** Select ingredients from a range of options, and our custom algorithm finds recipes that match your available ingredients. Results are sorted by the number of matching ingredients, so the most relevant recipes appear first.
-  *(How it works: Users select individual ingredients through the frontend. These selections are combined into a comma-separated query string and sent to the `/api/recipes/match` endpoint. The backend normalises both the selected ingredients and recipe ingredients, accounting for common plurals and UK/US ingredient aliases (for example, "aubergine" and "eggplant"). It then identifies recipes containing at least one selected ingredient, calculates the number of matches and ranks the results by match count, with recipes matching the most ingredients appearing first.)*
+- **Fridge-to-Recipe Matcher:** Users can select ingredients from a range of options, and our custom matching algorithm finds recipes that use the ingredients they have. Results are sorted by the number of matching ingredients, so the most relevant recipes appear first.
+  
+  *(How it works: Selected ingredients are sent to the `/api/recipes/match` endpoint as a comma-separated query. The backend normalises ingredients, accounting for common plurals and UK/US aliases (for example, "aubergine" and "eggplant"), before identifying and ranking matching recipes.)*
 
-- **"Eat Me First" Expiration Tracker:** You track expiry dates in your Pantry. The Home dashboard automatically surfaces warnings for items expiring within three days and suggests recipes that use them.
+- **"Eat Me First" Expiration Tracker:** Users can record expiry dates for pantry ingredients. The Home dashboard automatically highlights items expiring within three days, helping users prioritise ingredients before they expire.
 
-- **Recipe Management:** Browse 50 preloaded recipes, search by recipe name or cuisine, filter by dietary requirements, and add your own custom recipes.
+- **Pantry Management:** Users can add, edit and delete pantry ingredients, including updating ingredient names and expiry dates.
 
-- **Favourites and Ratings:** You can save recipes and leave 1-5 star ratings. The app calculates an average rating for each recipe.
+- **Recipe Management:** Browse 50 preloaded recipes, search by recipe name, filter by dietary requirements, and add custom recipes.
+
+- **Favourites and Ratings:** Users can save recipes and leave 1-5 star ratings. The app calculates an average rating for each recipe.
 
 - **Shopping List:** Add ingredients with optional quantities, mark items as bought, and remove items when no longer needed. Items are organised into “To buy” and “Bought” sections.
 
-- **Accessibility Suite:** You can customise the reading experience with four text sizes, six background colour themes and adjustable text colours. This includes dark mode options, with text colour choices adapted to the selected background. Preferences are saved automatically to localStorage so they persist between sessions.
+- **Home Quick Actions:** A set of shortcuts on the Home dashboard provides quick access to the receipt scanner, pantry, social media importer and shopping list.
 
-- **Secure Authentication:** Email/password and Google Login via Supabase Auth. Protected backend APIs validate JWTs before granting access to user-specific data. Row Level Security (RLS) ensures users can only access their own private records, while recipes uploaded by users remain publicly viewable.
+- **Accessibility Suite:** Users can customise the reading experience with four text sizes, six background colour themes and adjustable text colours. This includes dark mode options, with text colour choices adapted to the selected background. Preferences are saved automatically to `localStorage` so they persist between sessions.
+
+- **Secure Authentication:** Email/password and Google Login via Supabase Auth. Protected backend APIs validate JWTs before granting access to user-specific data. RLS ensures users can only access their own private records, while recipes uploaded by users remain publicly viewable.
+
+- **Progressive Web App (PWA):** The application can be installed on supported devices, providing an app-like experience.
 
 ### Mocked Features (Hackathon Prototypes)
 
