@@ -31,3 +31,7 @@
 - **Troubleshooting Imports:** I used AI to help debug why imported recipes disappeared after refreshing the page. This helped me realise that I needed to save the imported recipe to the database through a POST request rather than only updating the React state. I then updated the backend controller to insert the recipe into Supabase.
 
 - **Authentication and Database Queries:** I used AI to help structure the `requireAuth` middleware, which checks the bearer token sent with a request. I also used AI to understand when to use `.maybeSingle()` instead of `.single()`. This helped fix errors in the Profile and Rating features when a user had not yet created a profile or rated a recipe.
+
+## 5. Icon Generation
+
+- **App Icons:** Claude Code was used to help generate additional icons for the application. Some icons had already been created, and the tool was then used to expand the icon set while maintaining a consistent visual style.
