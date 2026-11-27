@@ -1,6 +1,5 @@
 import { supabase } from "../config/supabase.js";
 
-// Add an item to the pantry
 export const addPantryItem = async (req, res) => {
   try {
     const { ingredient_name, expiry_date } = req.body;
@@ -19,11 +18,13 @@ export const addPantryItem = async (req, res) => {
 
     const { data, error } = await req.supabase
       .from("pantry")
-      .insert([{ 
-        ingredient_name: ingredient_name, 
-        expiry_date: expiry_date || null, 
-        user_id 
-      }])
+      .insert([
+        {
+          ingredient_name: ingredient_name,
+          expiry_date: expiry_date || null,
+          user_id,
+        },
+      ])
       .select();
 
     if (error) throw error;
@@ -37,7 +38,7 @@ export const addPantryItem = async (req, res) => {
 export const getPantryItems = async (req, res) => {
   try {
     const user_id = req.user.id;
-    
+
     const { data, error } = await req.supabase
       .from("pantry")
       .select("*")
@@ -115,7 +116,6 @@ export const getEatMeFirstRecipes = async (req, res) => {
   }
 };
 
-// Delete pantry item
 export const deletePantryItem = async (req, res) => {
   try {
     const { id } = req.params;
@@ -129,6 +129,54 @@ export const deletePantryItem = async (req, res) => {
 
     if (error) throw error;
     res.json({ message: "Item deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const updatePantryItem = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { ingredient_name, expiry_date } = req.body;
+    const user_id = req.user.id;
+
+    if (typeof ingredient_name !== "string" || !ingredient_name.trim()) {
+      return res.status(400).json({
+        error: "Ingredient name is required",
+      });
+    }
+
+    if (
+      expiry_date !== null &&
+      expiry_date !== undefined &&
+      (typeof expiry_date !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(expiry_date))
+    ) {
+      return res.status(400).json({
+        error: "Please provide a valid expiry date",
+      });
+    }
+
+    const { data, error } = await req.supabase
+      .from("pantry")
+      .update({
+        ingredient_name: ingredient_name.trim(),
+        expiry_date: expiry_date || null,
+      })
+      .eq("id", id)
+      .eq("user_id", user_id)
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      return res.status(404).json({
+        error: "Pantry item not found",
+      });
+    }
+
+    res.json(data);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
