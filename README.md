@@ -23,6 +23,7 @@ Meal Rescue is a web application that helps you make better use of the food you 
     - [Prerequisites](#prerequisites)
     - [Setup Instructions](#setup-instructions)
   - [🧪 Testing](#-testing)
+    - [Running the API Tests](#running-the-api-tests)
   - [📸 Application Screenshots](#-application-screenshots)
     - [Home Dashboard](#home-dashboard)
     - [Fridge-to-Recipe Matcher](#fridge-to-recipe-matcher)
@@ -200,7 +201,7 @@ Recipes and ratings are publicly viewable, while user-specific records are prote
 
 ## 🧪 Testing
 
-A Postman collection is included in `backend/tests/postman_tests.json`. It contains 30 HTTP requests, including a prerequisite request for getting a Supabase authentication token.
+A Postman collection is included in `backend/tests/postman_tests.json`. It contains 34 collection items: 33 API requests and one prerequisite request to obtain a Supabase authentication token.
 
 The collection covers:
 
@@ -209,12 +210,30 @@ The collection covers:
 - Favourites and ratings
 - Ingredient matching algorithm
 - Mock social media importer
-- Shopping List operations and validation
+- Shopping list operations and validation
 
-All requests were tested in Postman during development. 
-The collection includes checks for expected HTTP response status codes, with additional response validation for selected endpoints.
+The collection includes 32 test scripts and 22 assertions, checking expected HTTP response status codes and validating responses for selected endpoints.
 
-The receipt scanner was tested through the web application, including the simulated scanning process and adding the resulting ingredients to the pantry.
+### Running the API Tests
+
+API tests can be run using Newman, which is included as a development dependency.
+
+1. Make sure your environment variables are configured in `.env.local`.
+2. Start the Express backend in a terminal:
+
+   ```bash
+   npm run server
+   ```
+
+3. Open a second terminal and run:
+
+   ```bash
+   npm run test:api
+   ```
+
+The test script runs the Postman collection using Newman and automatically supplies the local API URL and Supabase configuration from `.env.local`.
+
+The receipt scanner was also tested through the web application, including the simulated scanning process and adding the resulting ingredients to the pantry.
 
 ## 📸 Application Screenshots
 
