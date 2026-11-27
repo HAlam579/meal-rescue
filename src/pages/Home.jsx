@@ -3,11 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { apiFetch } from '../api/api';
 import TabBar from '../components/TabBar';
+import FeedbackMessage from '../components/FeedbackMessage';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
 import AddIngredientForm from '../components/AddIngredientForm';
 import { getIngredientEmoji } from '../utils/ingredientEmoji';
 import { getDaysUntilExpiry, getExpiryMessage } from '../utils/dateUtils';
+import ScannerModal from '../components/ScannerModal';
+import ImportSocialModal from '../components/ImportSocialModal';
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -28,6 +31,9 @@ export default function Home() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isQuickAdding, setIsQuickAdding] = useState(false);
 
+  const [showScanner, setShowScanner] = useState(false);
+  const [showSocialImporter, setShowSocialImporter] = useState(false);
+
   const handleQuickAdd = async ({ ingredient_name, expiry_date }) => {
     setIsQuickAdding(true);
     setSuccessMessage('');
@@ -46,7 +52,6 @@ export default function Home() {
       setExpiringItems(pantryData.expiring_items || []);
 
       setSuccessMessage(`${ingredient_name} added to your pantry!`);
-      setTimeout(() => setSuccessMessage(''), 3000)
 
       return true;
 
@@ -59,6 +64,53 @@ export default function Home() {
     } finally {
       setIsQuickAdding(false)
     }
+  };
+
+  const handleScanComplete = async (scannedItems) => {
+    let addedCount = 0;
+
+    try {
+      for (const item of scannedItems) {
+        await apiFetch('/api/pantry', {
+          method: 'POST',
+          body: JSON.stringify({
+            ingredient_name: item.ingredient_name,
+            expiry_date: item.expiry_date
+          })
+        });
+
+        addedCount++;
+      }
+
+      const pantryData = await apiFetch('/api/pantry/eat-me-first');
+      setExpiringItems(pantryData.expiring_items || []);
+
+      setShowScanner(false);
+      setErrorMessage('');
+      setSuccessMessage(
+        `${addedCount} ${addedCount === 1 ? 'ingredient has' : 'ingredients have'} been added to your pantry!`
+      );
+
+    } catch (err) {
+      console.error('Error adding scanned items:', err);
+      setErrorMessage(
+        addedCount > 0
+          ? `${addedCount} of ${scannedItems.length} ingredients were added.`
+          : 'Failed to add scanned ingredients. Please try again.'
+      );
+      setSuccessMessage('');
+      setShowScanner(false);
+    }
+  };
+
+  const handleRecipeImported = (recipe) => {
+    setRecipes(current =>
+      [recipe, ...current.filter(item => item.id !== recipe.id)].slice(0, 6)
+    );
+
+    setShowSocialImporter(false);
+    setSuccessMessage('Recipe imported successfully!');
+    setErrorMessage('');
   };
 
   useEffect(() => {
@@ -121,29 +173,46 @@ export default function Home() {
         What do you want to cook today?
       </h1>
 
-      {/* Shopping List Shortcut */}
-      <button
-        type="button"
-        className="home-shopping-list"
-        onClick={() => navigate('/shopping-list')}
-      >
-        <span className="home-shopping-list__icon" aria-hidden="true">
-          🛒
-        </span>
+      {/* Quick Actions Ribbon */}
+      <div className="home-quick-actions">
 
-        <span className="home-shopping-list__text">
-          <span className="home-shopping-list__title">
-            Shopping List
-          </span>
-          <span className="home-shopping-list__description">
-            Keep track of ingredients you need to buy
-          </span>
-        </span>
+        <button
+          type="button"
+          className="home-quick-actions__item"
+          onClick={() => setShowScanner(true)}
+        >
+          <span className="home-quick-actions__icon">📷</span>
+          <span className="home-quick-actions__label">Scan</span>
+        </button>
 
-        <span className="home-shopping-list__arrow" aria-hidden="true">
-          →
-        </span>
-      </button>
+        <button
+          type="button"
+          className="home-quick-actions__item"
+          onClick={() => navigate('/pantry')}
+        >
+          <span className="home-quick-actions__icon">➕</span>
+          <span className="home-quick-actions__label">Add</span>
+        </button>
+
+        <button
+          type="button"
+          className="home-quick-actions__item"
+          onClick={() => setShowSocialImporter(true)}
+        >
+          <span className="home-quick-actions__icon">📱</span>
+          <span className="home-quick-actions__label">Socials</span>
+        </button>
+
+        <button
+          type="button"
+          className="home-quick-actions__item"
+          onClick={() => navigate('/shopping-list')}
+        >
+          <span className="home-quick-actions__icon">🛒</span>
+          <span className="home-quick-actions__label">Shop</span>
+        </button>
+
+      </div>
 
       {/* Add Ingredient Input */}
       <div className="home-quick-add">
@@ -155,19 +224,6 @@ export default function Home() {
           buttonLabel='+'
           compact
         />
-
-        {successMessage && (
-          <p className="home-success-message">
-            ✓ {successMessage}
-          </p>
-        )}
-
-        {errorMessage && (
-          <p role="alert"
-            className="home-error-message">
-            {errorMessage}
-          </p>
-        )}
 
         <div className="home-fridge-link">
           <p onClick={() => navigate('/fridge')}
@@ -201,7 +257,7 @@ export default function Home() {
               return (
                 <div key={item.id || idx} className="card home-expiring-item">
 
-                  <div lassName="home-expiring-item__details">
+                  <div className="home-expiring-item__details">
 
                     {/* Ingredient Emoji */}
                     <span className="home-expiring-item__emoji">
@@ -254,6 +310,29 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {showScanner && (
+        <ScannerModal
+          onClose={() => setShowScanner(false)}
+          onScanComplete={handleScanComplete}
+        />
+      )}
+
+      {showSocialImporter && (
+        <ImportSocialModal
+          onClose={() => setShowSocialImporter(false)}
+          onRecipeImported={handleRecipeImported}
+        />
+      )}
+
+      <FeedbackMessage
+        message={successMessage || errorMessage}
+        type={errorMessage ? 'error' : 'success'}
+        onClose={() => {
+          setSuccessMessage('');
+          setErrorMessage('');
+        }}
+      />
 
       <TabBar />
     </div >

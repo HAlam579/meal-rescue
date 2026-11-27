@@ -42,6 +42,55 @@
   line-height: 1.1;
 }
 
+/* Quick Actions Ribbon */
+.home-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: var(--oat-100);
+  border: 1px solid var(--oat-300);
+  border-radius: 16px;
+}
+
+.home-quick-actions__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border: none;
+  border-radius: 12px;
+  background-color: white;
+  color: var(--aubergine-900);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.home-quick-actions__item:hover {
+  background-color: var(--oat-300);
+  transform: translateY(-2px);
+}
+
+.home-quick-actions__item:focus-visible {
+  outline: 2px solid var(--terracotta-700);
+  outline-offset: 3px;
+}
+
+.home-quick-actions__icon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.home-quick-actions__label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
 /* Quick add section */
 .home-quick-add {
   margin-bottom: 30px;
@@ -162,5 +211,23 @@
 
   .home-recipe-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .home-quick-actions__item {
+    padding: 12px 4px;
+  }
+
+  .home-quick-actions__icon {
+    font-size: 22px;
+  }
+
+  .home-quick-actions__label {
+    font-size: 12px;
   }
 }
