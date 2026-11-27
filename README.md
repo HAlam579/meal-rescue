@@ -249,8 +249,8 @@ Users can view recipe ingredients and instructions, save favourites and rate rec
 
 ## Team (Fridge Fighters)
 
-- **Humairah:** Lead Engineer (Frontend and Backend)
-- **Sumayya:** Lead Designer (Brand System and Figma)
+- **[Humairah](www.linkedin.com/in/humairahalam):** Lead Engineer (Frontend and Backend)
+- **[Sumayya](www.linkedin.com/in/sumayyatsabitah):** Lead Designer (Brand System and Figma)
 
 ## Tools and Acknowledgements
 
