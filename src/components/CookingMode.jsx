@@ -7,11 +7,6 @@ export default function CookingMode({ recipe, onClose }) {
     const [isFinished, setIsFinished] = useState(false);
 
     // Individual steps
-    // const steps = (recipe.instructions || '')
-    //     .split(/\r?\n/)
-    //     .map(step => step.trim())
-    //     .filter(step => step.length > 0)
-    //     .map(step => step.replace(/^(?:step\s*)?\d+[\).:-]\s*/i, ''));
     const steps = (recipe.instructions || '')
         .replace(/\r?\n/g, ' ')
         .split(/(?<=\.)\s+(?=\d+\.)/)

@@ -1,4 +1,3 @@
-
 export default function DeleteItemModal({ item, onClose, onConfirm }) {
   if (!item) return null;
 

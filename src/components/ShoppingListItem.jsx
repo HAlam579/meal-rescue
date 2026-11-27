@@ -1,4 +1,3 @@
-
 import { getIngredientEmoji } from '../utils/ingredientEmoji';
 
 export default function ShoppingListItem({ item, onToggle, onDelete }) {
