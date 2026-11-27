@@ -175,7 +175,7 @@ Recipes and ratings are publicly viewable, while user-specific records are prote
 
 ## 🧪 Testing
 
-A Postman collection is included in `backend/tests/postman_tests.json`. It contains 16 HTTP requests, including a prerequisite request for getting a Supabase authentication token.
+A Postman collection is included in `backend/tests/postman_tests.json`. It contains 30 HTTP requests, including a prerequisite request for getting a Supabase authentication token.
 
 The collection covers:
 
@@ -184,8 +184,10 @@ The collection covers:
 - Favourites and ratings
 - Ingredient matching algorithm
 - Mock social media importer
+- Shopping List operations and validation
 
-All requests were tested in Postman during development. The collection includes checks for expected HTTP response status codes, with additional response validation for selected endpoints.
+All requests were tested in Postman during development. 
+The collection includes checks for expected HTTP response status codes, with additional response validation for selected endpoints.
 
 The receipt scanner was tested through the web application, including the simulated scanning process and adding the resulting ingredients to the pantry.
 
