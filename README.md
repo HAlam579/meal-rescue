@@ -101,13 +101,12 @@ These features have been implemented as hackathon prototypes, with simulated fun
 
 ### Backend
 - Node.js and Express
-- Supabase (PostgreSQL Database)
 - JWT Authentication Middleware (`requireAuth`)
-- RESTful API with full MVC structure (`config`, `controllers`, `routes`, `middleware`)
+- RESTful API organised into `config`, `controllers`, `routes` and `middleware` dictionaries
 
 ### Database
 
-- **Database:** Supabase (PostgreSQL)
+- **Database:** PostgreSQL (hosted on Supabase)
 - **Authentication:** Supabase Auth
 - **Security:** RLS for user-specific data access
 
@@ -124,10 +123,7 @@ The database schema, including table definitions, constraints, indexes and RLS p
 
 Recipes and ratings are publicly viewable, while user-specific records are protected by RLS policies. This ensures users can only access their own private data.
 
-**Authentication setup:** Enable Google as an authentication provider in Supabase and configure the relevant Google OAuth credentials and redirect URLs.
-
 ## 🚀 Installation and Setup
-
 
 **Prerequisites:**
 
