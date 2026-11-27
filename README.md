@@ -86,9 +86,9 @@ Meal Rescue is designed for busy students, young professionals, families and peo
 
 These features have been implemented as hackathon prototypes, with simulated functionality in place of actual data extraction:
 
-- **Mock Receipt Scanner:** The scanner currently uses simulated results rather than actual image recognition. After a short loading period, it displays four sample ingredients that you can add to your pantry. A future version could integrate receipt recognition to identify ingredients automatically.
+- **Mock Receipt Scanner:** The scanner currently uses simulated results rather than actual image recognition. After a short loading period, it displays four sample ingredients that users can add to their pantry. A future version could integrate receipt recognition to identify ingredients automatically.
 
-- **Social Media Importer:** You can paste a TikTok or Instagram link to simulate importing a recipe. The backend currently returns a predefined recipe rather than extracting information from the original post. In production, this would use a web scraper or an LLM to parse the video data.
+- **Social Media Importer:** Users can paste a TikTok or Instagram link to simulate importing a recipe. The backend currently returns a predefined recipe rather than extracting information from the original post. The simulated recipe is saved to the database and can be viewed in the application. A future version could use web scraping or an LLM to extract recipe information from social media posts.
 
 ## Tech Stack and Architecture
 
