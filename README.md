@@ -25,6 +25,7 @@ Meal Rescue is a web application that helps you make better use of the food you 
     - [Home Dashboard](#home-dashboard)
     - [Fridge-to-Recipe Matcher](#fridge-to-recipe-matcher)
     - [Pantry and Expiry Tracker](#pantry-and-expiry-tracker)
+    - [Shopping List](#shopping-list)
     - [Accessibility Settings](#accessibility-settings)
     - [Recipe Details](#recipe-details)
   - [Future Improvements](#future-improvements)
@@ -214,6 +215,9 @@ Users can select available ingredients and find recipes based on the ingredients
 Users can manage their pantry, record expiry dates and keep track of ingredients.
 
 ![Pantry and Expiry Tracker](screenshots/pantry-tracker.png)
+
+### Shopping List
+
 
 ### Accessibility Settings
 
