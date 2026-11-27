@@ -110,17 +110,18 @@ These features have been implemented as hackathon prototypes, with simulated fun
 - **Authentication:** Supabase Auth
 - **Security:** RLS for user-specific data access
 
-The database contains five main tables:
+The database contains six main tables:
 
 - `profiles` (User profile information and preferences)
 - `recipes` (Recipe details and ingredients)
 - `pantry` (User inventory and expiry dates)
+- `shopping_list` (Shopping items, quantities and checked/bought status)
 - `favourites` (Recipes saved by users)
 - `ratings` (User ratings for recipes)
 
 The database schema, including table definitions, constraints, indexes and RLS policies, is provided in `supabase/schema.sql`.
 
-Recipes are publicly viewable, while user-specific records are protected by RLS policies. This ensures users can only access their own private data.
+Recipes and ratings are publicly viewable, while user-specific records are protected by RLS policies. This ensures users can only access their own private data.
 
 **Authentication setup:** Enable Google as an authentication provider in Supabase and configure the relevant Google OAuth credentials and redirect URLs.
 
