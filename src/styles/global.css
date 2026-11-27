@@ -44,3 +44,32 @@ h3 {
   font-family: var(--font-heading);
   font-weight: normal;
 }
+
+/* Theme-aware form fields */
+input,
+textarea,
+select {
+  background-color: var(--oat-50);
+  color: var(--aubergine-900);
+  border: 1px solid var(--oat-300);
+  font-family: var(--font-body);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--aubergine-700);
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 2px;
+}
+
+input[type="date"] {
+  min-width: 0;
+  color: var(--aubergine-900);
+}
+

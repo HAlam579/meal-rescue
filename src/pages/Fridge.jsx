@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/api';
+import '../styles/pages/fridge.css';
 import TabBar from '../components/TabBar';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
@@ -101,19 +102,19 @@ export default function Fridge() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '100px', maxWidth: '800px', margin: '0 auto', width: '100%', minHeight: '100vh', backgroundColor: 'var(--oat-100)' }}>
+    <div className="fridge-page">
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px' }}>Fridge Matcher</h1>
+      <div className="fridge-header">
+        <h1 className="fridge-title">Fridge Matcher</h1>
         <ProfileButton />
       </div>
 
-      <p style={{ color: 'var(--aubergine-700)', marginBottom: '20px', fontSize: '14px' }}>
+      <p className="fridge-description">
         Tap the ingredients you have, and we'll find recipes you can make right now
       </p>
 
       {/* Ingredient Selection */}
-      <div style={{ marginBottom: '30px' }}>
+      <div className="fridge-selection">
         {Object.entries(INGREDIENT_CATEGORIES).map(([category, ingredients]) => {
           const isOpen = openCategory === category;
           const selectedCount = ingredients.filter(ing =>
@@ -121,30 +122,17 @@ export default function Fridge() {
           ).length;
 
           return (
-            <div
-              key={category}
-              style={{
-                marginBottom: '10px', border: '1px solid var(--aubergine-300)',
-                borderRadius: '12px', overflow: 'hidden', backgroundColor: 'white'
-              }}
-            >
+            <div key={category} className="fridge-category">
+
               <button
                 onClick={() => setOpenCategory(isOpen ? null : category)}
-                style={{
-                  width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  padding: '16px', border: 'none', backgroundColor: 'transparent',
-                  color: 'var(--aubergine-900)', fontFamily: 'var(--font-body)',
-                  fontWeight: 'bold', fontSize: '15px', cursor: 'pointer'
-                }}
+                className="fridge-category-toggle"
               >
                 <span>{category}</span>
 
-                <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span className="fridge-selected-count">
                   {selectedCount > 0 && (
-                    <span style={{
-                      backgroundColor: 'var(--aubergine-900)', color: 'white',
-                      borderRadius: '20px', padding: '3px 9px', fontSize: '12px'
-                    }}>
+                    <span className="fridge-count-badge">
                       {selectedCount} selected
                     </span>
                   )}
@@ -154,7 +142,7 @@ export default function Fridge() {
               </button>
 
               {isOpen && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '0 12px 14px' }}>
+                <div className="fridge-ingredients">
                   {ingredients.map(ing => {
                     const isSelected = selected.includes(ing);
 
@@ -162,18 +150,7 @@ export default function Fridge() {
                       <button
                         key={ing}
                         onClick={() => toggleIngredient(ing)}
-                        style={{
-                          padding: '9px 13px', borderRadius: '20px',
-                          border: '1px solid var(--aubergine-900)',
-                          backgroundColor: isSelected
-                            ? 'var(--aubergine-900)'
-                            : 'transparent',
-                          color: isSelected
-                            ? 'white'
-                            : 'var(--aubergine-900)',
-                          fontFamily: 'var(--font-body)', fontWeight: 'bold', fontSize: '13px',
-                          cursor: 'pointer'
-                        }}
+                        className={`fridge-ingredient ${isSelected ? 'selected' : ''}`}
                       >
                         {ing}
                       </button>
@@ -188,8 +165,7 @@ export default function Fridge() {
 
       <button
         onClick={findRecipes}
-        className="btn-primary"
-        style={{ width: '100%', marginBottom: '30px', opacity: selected.length === 0 ? 0.5 : 1 }}
+        className="btn-primary fridge-search-btn"
         disabled={selected.length === 0 || loading}
       >
         {loading ? 'Searching...' : `Find recipes with ${selected.length} items`}
@@ -198,19 +174,21 @@ export default function Fridge() {
       {/* Results Section */}
       {hasSearched && (
         <div>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '22px', marginBottom: '15px' }}>
+          <h2 className="fridge-results-title">
             {recipes.length > 0 ? `We found ${recipes.length} recipes!` : 'No recipes found'}
           </h2>
 
           {recipes.length === 0 && !loading && (
-            <div className="card" style={{ textAlign: 'center', padding: '30px' }}>
-              <p style={{ fontSize: '30px', marginBottom: '10px' }}>🥺</p>
-              <p style={{ fontWeight: 'bold' }}>We couldn't find any matches.</p>
-              <p style={{ fontSize: '14px', color: 'var(--aubergine-700)' }}>Try adding more ingredients.</p>
+            <div className="card fridge-empty-state">
+              <p className="fridge-empty-emoji">🥺</p>
+              <p className="fridge-empty-message">
+                We couldn't find any matches.
+              </p>
+              <p className="fridge-empty-description">Try adding more ingredients.</p>
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+          <div className="fridge-recipe-grid">
             {recipes.map(recipe => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}
@@ -218,8 +196,9 @@ export default function Fridge() {
         </div>
       )}
 
-      <div style={{ textAlign: 'center', marginTop: '40px' }}>
-        <p onClick={() => navigate('/pantry')} style={{ color: 'var(--terracotta-500)', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}>
+      <div className="fridge-back-container">
+        <p onClick={() => navigate('/pantry')}
+          className="fridge-back-btn">
           ← Back to Pantry
         </p>
       </div>

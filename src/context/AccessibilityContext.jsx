@@ -162,6 +162,7 @@ export function AccessibilityProvider({ children }) {
                 : LIGHT_TEXT_COLOURS.aubergine);
 
         const root = document.documentElement;
+        root.style.colorScheme = background.isDark ? 'dark' : 'light';
 
         // Apply text colours
         root.style.setProperty('--aubergine-900', text.main);
