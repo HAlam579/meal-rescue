@@ -77,7 +77,7 @@ Meal Rescue is designed for busy students, young professionals, and families liv
 
 - **Favourites and Ratings:** You can save recipes and leave 1-5 star ratings. The app calculates an average rating for each recipe.
 
-- **Shopping List:** Add ingredients to a shopping list, record quantities, mark items as checked and remove items when no longer needed.
+- **Shopping List:** Add ingredients with optional quantities, mark items as bought, and remove items when no longer needed. Items are organised into “To buy” and “Bought” sections.
 
 - **Accessibility Suite:** You can customise the reading experience with four text sizes, six background colour themes and adjustable text colours. This includes dark mode options, with text colour choices adapted to the selected background. Preferences are saved automatically to localStorage so they persist between sessions.
 
@@ -132,7 +132,7 @@ Recipes and ratings are publicly viewable, while user-specific records are prote
 
 **Prerequisites:**
 
-- Node.js 18 or higher
+- Node.js 22.12 or higher
 - npm
 - A Supabase account and project
 
