@@ -38,23 +38,14 @@ Meal Rescue is a web application that helps you make better use of the food you 
 |---|---|---|
 | API | Application Programming Interface | Allows different software components to communicate with each other |
 | AI | Artificial Intelligence | Technology that enables computers to perform tasks that typically require human intelligence |
-| CSS | Cascading Style Sheets | A language used to style and format web pages |
-| HTTP | Hypertext Transfer Protocol | A protocol used for communication between web clients and servers |
-| JSON | JavaScript Object Notation | A lightweight data format used to exchange information between systems |
 | JWT | JSON Web Token | A compact token used to securely transmit authentication information |
 | LLM | Large Language Model | An AI model trained to understand and generate human language |
 | localStorage | Local Storage | Browser storage used to save information on a user's device between sessions |
 | MVC | Model-View-Controller | A software architecture pattern that separates application responsibilities into three components |
 | OCR | Optical Character Recognition | Technology used to extract text from images, such as shopping receipts |
-| npm | Node Package Manager | A package manager used to install and manage JavaScript dependencies |
 | PWA | Progressive Web App | A web application that can be installed and accessed like a native application |
 | REST | Representational State Transfer | An architectural style used to design web APIs |
 | RLS | Row Level Security | A database security feature that controls which rows users can access or modify |
-| SQL | Structured Query Language | A language used to manage and query relational databases |
-| UI | User Interface | The visual elements through which users interact with an application |
-| URL | Uniform Resource Locator | The address used to locate a resource on the internet |
-| UX | User Experience | The overall experience a person has when using a product or application |
-| Vite | Vite | A frontend build tool and development server used in the project |
 | WCAG | Web Content Accessibility Guidelines | Guidelines for making web content more accessible to people with disabilities |
 
 ## The Problem
