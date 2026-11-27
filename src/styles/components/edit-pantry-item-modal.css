@@ -1,0 +1,96 @@
+.edit-pantry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.edit-pantry-modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 16px;
+  background-color: var(--oat-100);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.edit-pantry-modal h2 {
+  margin: 0 0 20px;
+  color: var(--aubergine-900);
+  font-family: var(--font-heading);
+  text-align: center;
+}
+
+.edit-pantry-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-pantry-modal label {
+  color: var(--aubergine-700);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-pantry-modal input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--oat-300);
+  border-radius: 10px;
+  background-color: white;
+  color: var(--aubergine-900);
+  font: inherit;
+}
+
+.edit-pantry-modal input:focus {
+  outline: 2px solid var(--terracotta-700);
+  outline-offset: 2px;
+}
+
+.edit-pantry-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.edit-pantry-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.edit-pantry-actions button:first-child {
+  border: 1px solid var(--oat-300);
+  background-color: white;
+  color: var(--aubergine-900);
+}
+
+.edit-pantry-actions button:last-child {
+  border: none;
+  background-color: var(--terracotta-700);
+  color: white;
+}
+
+.edit-pantry-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-pantry-actions button:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 400px) {
+  .edit-pantry-modal {
+    padding: 20px;
+  }
+}

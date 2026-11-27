@@ -5,6 +5,7 @@ import TabBar from '../components/TabBar';
 import '../styles/pages/pantry.css';
 import AddIngredientForm from '../components/AddIngredientForm';
 import DeleteItemModal from '../components/DeleteItemModal';
+import EditPantryItemModal from '../components/EditPantryItemModal';
 import ScannerModal from '../components/ScannerModal';
 import ProfileButton from '../components/ProfileButton';
 import { getIngredientEmoji } from '../utils/ingredientEmoji';
@@ -17,6 +18,8 @@ export default function Pantry() {
 
   const [isAdding, setIsAdding] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
+  const [itemToEdit, setItemToEdit] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
   const [scanResult, setScanResult] = useState(null);
   const ingredientsSectionRef = useRef(null);
@@ -136,6 +139,32 @@ export default function Pantry() {
       setItemToDelete(null);
     }
   }
+
+  const handleEditItem = async ({ id, ingredient_name, expiry_date }) => {
+    setIsEditing(true);
+    setSuccessMessage('');
+    setErrorMessage('');
+
+    try {
+      await apiFetch(`/api/pantry/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ingredient_name, expiry_date })
+      });
+
+      await fetchPantry();
+
+      setItemToEdit(null);
+      setSuccessMessage(`${ingredient_name} updated successfully!`);
+      setTimeout(() => setSuccessMessage(''), 3000);
+
+    } catch (err) {
+      console.error('Error updating pantry item:', err);
+      setErrorMessage('Failed to update item. Please try again.');
+
+    } finally {
+      setIsEditing(false);
+    }
+  };
 
   const groups = [
     { key: 'useSoon', title: '⚠️ Use Soon' },
@@ -272,6 +301,16 @@ export default function Pantry() {
 
                           <button
                             type="button"
+                            onClick={() => setItemToEdit(item)}
+                            title={`Edit ${item.ingredient_name}`}
+                            aria-label={`Edit ${item.ingredient_name}`}
+                            className="pantry-edit-btn"
+                          >
+                            ✏️
+                          </button>
+
+                          <button
+                            type="button"
                             onClick={() => setItemToDelete(item)}
                             title="Remove from pantry"
                             aria-label={`Remove ${item.ingredient_name} from pantry`}
@@ -294,6 +333,13 @@ export default function Pantry() {
         item={itemToDelete}
         onClose={() => setItemToDelete(null)}
         onConfirm={() => handleDeleteItem(itemToDelete.id)}
+      />
+
+      <EditPantryItemModal
+        item={itemToEdit}
+        onClose={() => setItemToEdit(null)}
+        onSave={handleEditItem}
+        isSaving={isEditing}
       />
 
       {
