@@ -50,13 +50,13 @@ Meal Rescue is a web application that helps you make better use of the food you 
 
 ## The Problem
 
-Food waste is a common problem in most households. Food often gets thrown away because we forget what we have in the fridge, ingredients expire before we can use them, or we struggle to decide what to cook with what is available. Buying extra ingredients when suitable food is already at home also increases unnecessary spending.
+Food waste is a common problem in many households. Food often gets thrown away because we forget what we have in the fridge, ingredients expire before we can use them, or we struggle to decide what to cook with what is available. Buying ingredients we already have at home can also lead to unnecessary spending.
 
-Meal Rescue aims to make this easier by giving you a clear view of your pantry and finding recipes that use the food you already own.
+Meal Rescue aims to make this easier by giving users a clear view of their pantry and helping them find recipes that make use of the food they already have.
 
 ## Target Audience
 
-Meal Rescue is designed for busy students, young professionals, and families living in shared housing who want to reduce food waste, save money, and make better use of their groceries. It is particularly useful for people who struggle to track shared fridge contents or lack the confidence to invent meals from random ingredients.
+Meal Rescue is designed for busy students, young professionals, families and people living in shared housing who want to reduce food waste, save money, and make better use of their groceries. It is particularly useful for people who struggle to keep track of shared fridge contents or lack the confidence to create meals from the ingredients they already have.
 
 ## Implemented Features
 
