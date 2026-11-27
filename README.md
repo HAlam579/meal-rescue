@@ -20,6 +20,8 @@ Meal Rescue is a web application that helps you make better use of the food you 
     - [Backend](#backend)
     - [Database](#database)
   - [🚀 Installation and Setup](#-installation-and-setup)
+    - [Prerequisites](#prerequisites)
+    - [Setup Instructions](#setup-instructions)
   - [🧪 Testing](#-testing)
   - [📸 Application Screenshots](#-application-screenshots)
     - [Home Dashboard](#home-dashboard)
@@ -105,7 +107,6 @@ These features have been implemented as hackathon prototypes, with simulated fun
 - RESTful API organised into `config`, `controllers`, `routes` and `middleware` dictionaries
 
 ### Database
-
 - **Database:** PostgreSQL (hosted on Supabase)
 - **Authentication:** Supabase Auth
 - **Security:** RLS for user-specific data access
@@ -125,50 +126,77 @@ Recipes and ratings are publicly viewable, while user-specific records are prote
 
 ## 🚀 Installation and Setup
 
-**Prerequisites:**
-
+### Prerequisites
 - Node.js 22.12 or higher
 - npm
+- Git
 - A Supabase account and project
 
-1. Clone the repository:
+### Setup Instructions
+
+1. **Clone the repository:**
 
    ```bash
    git clone https://github.com/Tech-Sisters/hackathon26-team2.git
    ```
 
-2. Install dependencies:
+2. **Install dependencies:**
 
    ```bash
    npm install
    ```
 
-3. Set up your environment variables.
+3. **Configure environment variables:**
 
-   Copy the example files to create your local environment files:
+   Copy the example files to create your local environment files.
 
-   - **macOS / Linux:** `cp .env.local.example .env.local` and `cp backend/.env.example backend/.env`
-   - **Windows (PowerShell):** `Copy-Item .env.local.example .env.local` and `Copy-Item backend/.env.example backend/.env`
+   - **macOS / Linux:**
+     ```bash
+     cp .env.local.example .env.local
+     cp backend/.env.example backend/.env
+     ```
 
-   Open both new files and fill in your Supabase project URL and publishable key. You can find these in your Supabase dashboard under the API settings.
+   - **Windows (PowerShell):**
+     ```powershell
+     Copy-Item .env.local.example .env.local
+     Copy-Item backend/.env.example backend/.env
+     ```
 
+   Open both files and configure the following variables:
 
-4. Set up your database:
+   - **`.env.local`:**
+     - `VITE_SUPABASE_URL`
+     - `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+   - **`backend/.env`:**
+     - `PORT=5000`
+     - `SUPABASE_URL`
+     - `SUPABASE_PUBLISHABLE_KEY`
+
+   Use your Supabase project URL and publishable key from your Supabase dashboard. Do not commit your environment files to GitHub.
+
+4. **Set up the database:**
 
    These database scripts are intended for a fresh Supabase project.
+   - Create a new Supabase project.
+   - Open the Supabase SQL Editor and run `supabase/schema.sql` to create the tables, constraints, indexes and RLS policies.
+   - Run `supabase/seed_recipes.sql` to insert the 50 preloaded recipes.
 
-   - Create a new Supabase project
-   - Run `supabase/schema.sql` in the Supabase SQL Editor to create the tables, constraints, indexes and RLS policies
-   - Run `supabase/seed_recipes.sql` to insert the 50 preloaded recipes
+5. **Configure Google authentication:**
 
-5. Start both servers:
+   Enable Google as an authentication provider in your Supabase project. Configure the required Google OAuth credentials and redirect URLs in Supabase Authentication settings.
 
-   - Open one terminal and run `npm run server` to start the Express backend
-   - Open a second terminal and run `npm run dev` to start the Vite frontend
+6. **Start both servers:**
 
-   Both servers need to be running at the same time for the application to work.
+   - Open one terminal and run `npm run server` to start the Express backend.
+   - Open a second terminal and run `npm run dev` to start the Vite frontend.
 
-6. Open `http://localhost:5173` in your browser.
+   Both servers must be running at the same time for the application to work.
+
+7. **Open the application:**
+
+   Navigate to `http://localhost:5173` in your browser.
+
 
 ## 🧪 Testing
 
