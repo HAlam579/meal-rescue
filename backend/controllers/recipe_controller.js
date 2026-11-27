@@ -225,7 +225,7 @@ export const importSocialMediaRecipe = async (req, res) => {
 
     res.json({
       success: true,
-      recipe: mockRecipe,
+      recipe: data[0],
       message: "Recipe imported and saved successfully!",
     });
   } catch (error) {
