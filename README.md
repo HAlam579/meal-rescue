@@ -278,15 +278,15 @@ Users can view recipe ingredients and instructions, save favourites and rate rec
 
 - **Full Social Media Recipe Importer:** Develop the mocked social media importer to extract recipe information directly from TikTok and Instagram links, including ingredients, instructions, and images.
 
-- **Enhanced Accessibility:** Expand the accessibility features by introducing Text-to-Speech, allowing you to listen to recipe instructions, and Speech-to-Text, allowing you to enter information using your voice. These features were part of the original plans but were not completed within the hackathon timeframe.
+- **Enhanced Accessibility:** Expand the accessibility features by introducing Text-to-Speech, allowing users to listen to recipe instructions, and Speech-to-Text, allowing users to enter information using their voice.
 
 - **Meal Planning:** Generate weekly meal plans using ingredients approaching their expiry dates.
 
-- **Enhanced Shopping Lists:** Automatically generate shopping lists from ingredients missing from selected recipes, and organise items into categories.
+- **Enhanced Shopping Lists:** Organise shopping list items into categories to make shopping easier and more efficient.
 
-- **Community Recipes:** Improve recipe discovery by allowing users to explore recipes shared by other users, with options to sort and filter by popularity and ratings.
+- **Enhanced Recipe Discovery:** Expand recipe browsing with additional sorting and filtering options, such as popularity and user ratings, to help users discover recipes shared by the community.
 
-- **Budget-Friendly Recipes:** Allow you to set a budget per serving, filter recipes by estimated cost, and discover cheaper ingredient alternatives.
+- **Budget-Friendly Recipes:** Allow users to set a budget per serving, filter recipes by estimated cost, and discover cheaper ingredient alternatives.
 
 ## Team (Fridge Fighters)
 
