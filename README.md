@@ -5,10 +5,16 @@
 
 Meal Rescue is a web application that helps you make better use of the food you already have. It matches your kitchen ingredients with recipes, keeps an eye on items approaching their expiry dates, and helps you reduce avoidable food waste. It is built to answer the question we all ask at 6pm: "What can I actually cook right now?"
 
+## 🌐 Live Application
+
+**Access Meal Rescue:** [https://meal-rescue.onrender.com](https://meal-rescue.onrender.com)
+
+The application is deployed and accessible online.
 
 ## Table of Contents
 
 - [🍱 Meal Rescue](#-meal-rescue)
+  - [🌐 Live Application](#-live-application)
   - [Table of Contents](#table-of-contents)
   - [Abbreviations and Terms](#abbreviations-and-terms)
   - [The Problem](#the-problem)
