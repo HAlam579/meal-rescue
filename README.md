@@ -44,7 +44,6 @@ Meal Rescue is a web application that helps you make better use of the food you 
 | JWT | JSON Web Token | A compact token used to securely transmit authentication information |
 | LLM | Large Language Model | An AI model trained to understand and generate human language |
 | localStorage | Local Storage | Browser storage used to save information on a user's device between sessions |
-| MVC | Model-View-Controller | A software architecture pattern that separates application responsibilities into three components |
 | OCR | Optical Character Recognition | Technology used to extract text from images, such as shopping receipts |
 | PWA | Progressive Web App | A web application that can be installed and accessed like a native application |
 | REST | Representational State Transfer | An architectural style used to design web APIs |
@@ -71,13 +70,13 @@ Meal Rescue is designed for busy students, young professionals, families and peo
 
 - **Pantry Management:** Users can add, edit and delete pantry ingredients, including updating ingredient names and expiry dates.
 
-- **Recipe Management:** Browse 50 preloaded recipes, search by recipe name, filter by dietary requirements, and add custom recipes.
+- **Recipe Management:** Browse 50 preloaded recipes, search by recipe name or cuisine, filter by dietary requirements, and add custom recipes.
 
 - **Favourites and Ratings:** Users can save recipes and leave 1-5 star ratings. The app calculates an average rating for each recipe.
 
 - **Shopping List:** Add ingredients with optional quantities, mark items as bought, and remove items when no longer needed. Items are organised into “To buy” and “Bought” sections.
 
-- **Home Quick Actions:** A set of shortcuts on the Home dashboard provides quick access to the receipt scanner, pantry, social media importer and shopping list.
+- **Home Quick Actions:** A set of shortcuts on the Home dashboard provides quick access to the receipt scanner, recipe creation, social media importer and shopping list.
 
 - **Accessibility Suite:** Users can customise the reading experience with four text sizes, six background colour themes and adjustable text colours. This includes dark mode options, with text colour choices adapted to the selected background. Preferences are saved automatically to `localStorage` so they persist between sessions.
 
@@ -105,7 +104,7 @@ These features have been implemented as hackathon prototypes, with simulated fun
 ### Backend
 - Node.js and Express
 - JWT Authentication Middleware (`requireAuth`)
-- RESTful API organised into `config`, `controllers`, `routes` and `middleware` dictionaries
+- RESTful API organised into `config`, `controllers`, `routes` and `middleware` directories
 
 ### Database
 - **Database:** PostgreSQL (hosted on Supabase)
@@ -241,36 +240,64 @@ The following screenshots showcase the main features and user interface of Meal 
 
 ### Home Dashboard
 
-The main dashboard displays pantry expiry warnings and recipe suggestions to help users make use of ingredients before they expire.
+<p align="center">
+  <img src="screenshots/home-dashboard.png" alt="Meal Rescue Home Dashboard showing pantry expiry warnings and recipe suggestions" width="800">
+</p>
 
-![Meal Rescue Home Dashboard](screenshots/home-dashboard.png)
+<p align="center">
+  <em>Keep track of ingredients and discover recipes from your pantry.</em>
+</p>
 
 ### Fridge-to-Recipe Matcher
 
-Users can select available ingredients and find recipes based on the ingredients they have.
+<p align="center">
+  <img src="screenshots/recipe-matcher.png" alt="Fridge-to-Recipe Matcher displaying recipes matched to selected ingredients" width="800">
+</p>
 
-![Fridge-to-Recipe Matcher](screenshots/recipe-matcher.png)
+<p align="center">
+  <em>Find recipes using ingredients you already have.</em>
+</p>
 
 ### Pantry and Expiry Tracker
 
-Users can manage their pantry, record expiry dates and keep track of ingredients.
+<p align="center">
+  <img src="screenshots/pantry-tracker.png" alt="Meal Rescue Pantry showing ingredients and expiry dates" width="800">
+</p>
 
-![Pantry and Expiry Tracker](screenshots/pantry-tracker.png)
+<p align="center">
+  <em>Manage pantry ingredients and prioritise items approaching expiry.</em>
+</p>
 
 ### Shopping List
 
+<p align="center">
+  <img src="screenshots/shopping-list.png" alt="Meal Rescue Shopping List showing items to buy and bought items" width="800">
+</p>
+
+<p align="center">
+  <em>Organise ingredients and keep track of shopping progress.</em>
+</p>
 
 ### Accessibility Settings
 
-Users can customise text sizes, background themes and text colours to suit their preferences.
+<p align="center">
+  <img src="screenshots/accessibility-settings.png" alt="Meal Rescue accessibility settings for text size, background theme and text colour" width="800">
+</p>
 
-![Accessibility Settings](screenshots/accessibility-settings.png)
+<p align="center">
+  <em>Customise text size, background themes and text colours.</em>
+</p>
 
 ### Recipe Details
 
-Users can view recipe ingredients and instructions, save favourites and rate recipes.
+<p align="center">
+  <img src="screenshots/recipe-details.png" alt="Meal Rescue recipe details showing ingredients and cooking instructions" width="800">
+</p>
 
-![Recipe Details](screenshots/recipe-details.png)
+<p align="center">
+  <em>Follow recipe instructions, check ingredients and add items to your shopping list.</em>
+</p>
+
 
 ## Future Improvements
 
@@ -297,5 +324,5 @@ Users can view recipe ingredients and instructions, save favourites and rate rec
 
 - Built with React, Vite, Express, and Supabase.
 - The accessibility theme system was inspired by WCAG contrast guidelines.
-- AI assistance was used to assist with code scaffolding, debugging, problem-solving, accessibility improvements and icon generation. Suggestions were reviewed, adapted and integrated during development. Testing was carried out throughout the project.
+- AI tools were used to assist with code scaffolding, debugging, problem-solving, accessibility improvements and icon generation. Suggestions were reviewed, adapted and integrated during development. Testing was carried out throughout the project.
 - For more details, see the [AI Usage Log](AI_Log.md).
