@@ -296,5 +296,6 @@ Users can view recipe ingredients and instructions, save favourites and rate rec
 ## Tools and Acknowledgements
 
 - Built with React, Vite, Express, and Supabase.
-- Accessibility theme system inspired by common WCAG contrast guidelines.
-- AI assistance was used to support code scaffolding, debugging and problem-solving. Generated suggestions were reviewed, adapted and integrated by the engineer. Testing was carried out throughout development.
+- The accessibility theme system was inspired by WCAG contrast guidelines.
+- AI assistance was used to assist with code scaffolding, debugging, problem-solving, accessibility improvements and icon generation. Suggestions were reviewed, adapted and integrated during development. Testing was carried out throughout the project.
+- For more details, see the [AI Usage Log](AI_Log.md).
