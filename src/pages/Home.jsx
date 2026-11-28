@@ -7,6 +7,7 @@ import FeedbackMessage from '../components/FeedbackMessage';
 import RecipeCard from '../components/RecipeCard';
 import ProfileButton from '../components/ProfileButton';
 import AddIngredientForm from '../components/AddIngredientForm';
+import AddRecipeModal from '../components/AddRecipeModal';
 import { getIngredientEmoji } from '../utils/ingredientEmoji';
 import { getDaysUntilExpiry, getExpiryMessage } from '../utils/dateUtils';
 import ScannerModal from '../components/ScannerModal';
@@ -31,6 +32,7 @@ export default function Home() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isQuickAdding, setIsQuickAdding] = useState(false);
 
+  const [showAddRecipe, setShowAddRecipe] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
   const [showSocialImporter, setShowSocialImporter] = useState(false);
 
@@ -113,6 +115,16 @@ export default function Home() {
     setErrorMessage('');
   };
 
+  const handleRecipeAdded = (recipe) => {
+    setRecipes(current =>
+      [recipe, ...current.filter(item => item.id !== recipe.id)].slice(0, 6)
+    );
+
+    setShowAddRecipe(false);
+    setSuccessMessage('Recipe added successfully!');
+    setErrorMessage('');
+  };
+
   useEffect(() => {
     async function loadData() {
       try {
@@ -188,7 +200,7 @@ export default function Home() {
         <button
           type="button"
           className="home-quick-actions__item"
-          onClick={() => navigate('/pantry')}
+          onClick={() => setShowAddRecipe(true)}
         >
           <span className="home-quick-actions__icon">➕</span>
           <span className="home-quick-actions__label">Add</span>
@@ -322,6 +334,13 @@ export default function Home() {
         <ImportSocialModal
           onClose={() => setShowSocialImporter(false)}
           onRecipeImported={handleRecipeImported}
+        />
+      )}
+
+      {showAddRecipe && (
+        <AddRecipeModal
+          onClose={() => setShowAddRecipe(false)}
+          onRecipeAdded={handleRecipeAdded}
         />
       )}
 
